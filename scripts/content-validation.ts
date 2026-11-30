@@ -872,12 +872,13 @@ function validateContentFields(
     plains: 'land',
     underwater: 'water',
   } as const
-  if (atmosphereHabitat[definition.atmosphere] !== definition.habitat) {
+  const sceneHabitat = definition.presentation.sceneHabitat ?? definition.habitat
+  if (atmosphereHabitat[definition.atmosphere] !== sceneHabitat) {
     issues.push(
       issue(
         'error',
         'ATMOSPHERE_HABITAT_MISMATCH',
-        `氛围 “${definition.atmosphere}” 与栖息地 “${definition.habitat}” 不匹配。`,
+        `氛围 “${definition.atmosphere}” 与栖息地 “${sceneHabitat}” 不匹配。`,
         context,
       ),
     )

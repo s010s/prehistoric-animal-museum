@@ -472,7 +472,11 @@ export function DirectScaleEncounter({
     captionStart.current = null
     captionMotion.current?.cancel()
     if (start === null || !node || reducedMotion()) return
-    const delta = start - node.getBoundingClientRect().bottom
+    // The arrival caption moves up as the movement controls become available.
+    // Keep every frame of the caption above those controls, including the first.
+    const controls = node.parentElement?.querySelector('.scale-encounter-controls')
+    const visibleStart = Math.min(start, controls?.getBoundingClientRect().top ?? start)
+    const delta = visibleStart - node.getBoundingClientRect().bottom
     if (Math.abs(delta) < 1) return
     captionMotion.current = playMotion(node, [{ translate: `0 ${delta}px` }, { translate: 'none' }],
       { duration: motionTime(420, 280), easing: sheetCurve })

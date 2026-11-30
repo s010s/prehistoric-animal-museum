@@ -287,6 +287,26 @@ describe('portable owner authorization for narration publication', () => {
       for (const entry of record.tracks) await writeFile(join(root, entry.assetPath), audio)
       expect(await verifyNarrationPublicationAuthorization(review, galleryTrack, root)).toBe(true)
       expect(await validateNarrationPublicationAuthorization(root)).toBe(true)
+
+      // A later batch has its own receipt. A new decision cannot invalidate
+      // existing exhibits or borrow their approval for different recordings.
+      const secondDirectory = join(root, 'src/scale-encounter/audio/museum-additions')
+      const secondPath = join(root, 'src/content/museum-narration-publication-authorization.json')
+      const secondTrack = { ...comparisonTrack, animalId: 'second-animal', assetPath: 'src/scale-encounter/audio/museum-additions/second.mp3' }
+      const secondRecord = JSON.stringify({ ...authorization, tracks: [secondTrack] })
+      const secondReview = { ...review, publicationAuthorization: { ...review.publicationAuthorization, recordSha256: sha256(Buffer.from(secondRecord)) } }
+      await mkdir(secondDirectory, { recursive: true })
+      await writeFile(join(root, secondTrack.assetPath), audio)
+      await writeFile(join(secondDirectory, 'manifest.json'), JSON.stringify({
+        tracks: [{ ...secondTrack, ...secondReview, file: 'museum-additions/second.mp3' }],
+      }))
+      expect(await validateNarrationPublicationAuthorization(root)).toBe(false)
+      await writeFile(secondPath, secondRecord)
+      expect(await verifyNarrationPublicationAuthorization(secondReview, secondTrack, root)).toBe(true)
+      expect(await verifyNarrationPublicationAuthorization(review, secondTrack, root)).toBe(false)
+      expect(await verifyNarrationPublicationAuthorization(review, galleryTrack, root)).toBe(true)
+      expect(await validateNarrationPublicationAuthorization(root)).toBe(true)
+
       expect(await verifyNarrationPublicationAuthorization({ ...review, publicationAuthorization: { ...review.publicationAuthorization, recordSha256: 'b'.repeat(64) } }, galleryTrack, root)).toBe(false)
       await writeFile(join(root, comparisonTrack.assetPath), 'changed audio')
       expect(await validateNarrationPublicationAuthorization(root)).toBe(false)

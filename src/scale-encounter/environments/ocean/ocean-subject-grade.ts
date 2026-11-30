@@ -9,6 +9,7 @@ export const OCEAN_SUBJECT_GRADE_REVISION =
   'ocean-authored-albedo-grade-v1' as const
 
 export interface OceanSubjectGradeLease {
+  readonly revision: string
   readonly materialCount: number
   restore(): void
 }
@@ -42,6 +43,56 @@ export function applyOceanSubjectGrade(
 ): OceanSubjectGradeLease {
   const saturation = finiteGradeValue(options.saturation, 1)
   const midtoneExponent = finiteGradeValue(options.midtoneExponent, 1)
+  return patchOceanMaterials(
+    root,
+    OCEAN_SUBJECT_GRADE_REVISION,
+    `${OCEAN_SUBJECT_GRADE_REVISION}|${saturation.toFixed(4)}|${midtoneExponent.toFixed(4)}`,
+    '#include <map_fragment>',
+    `#include <map_fragment>
+          float oceanSubjectLuma = dot(
+            diffuseColor.rgb,
+            vec3(0.2126, 0.7152, 0.0722)
+          );
+          diffuseColor.rgb = mix(
+            vec3(oceanSubjectLuma),
+            diffuseColor.rgb,
+            ${saturation.toFixed(4)}
+          );
+          diffuseColor.rgb = pow(
+            max(diffuseColor.rgb, vec3(0.0)),
+            vec3(${midtoneExponent.toFixed(4)})
+          );`,
+  )
+}
+
+/**
+ * Match the gallery subject under the cooler ocean light. White-balance the
+ * lit result at constant luminance, then reduce exposure before tone mapping.
+ * The texture, environment, diver and distance fog retain their own colours.
+ */
+export function applyOceanAnimalLighting(root: Object3D): OceanSubjectGradeLease {
+  const revision = 'ocean-gallery-light-balance-v1'
+  return patchOceanMaterials(
+    root,
+    revision,
+    revision,
+    '#include <opaque_fragment>',
+    `const vec3 lumaWeights = vec3(0.2126, 0.7152, 0.0722);
+     vec3 balancedLight = outgoingLight * vec3(1.055, 1.0, 0.85);
+     float originalLuminance = dot(outgoingLight, lumaWeights);
+     float balancedLuminance = dot(balancedLight, lumaWeights);
+     outgoingLight = 0.70 * balancedLight * (originalLuminance / max(balancedLuminance, 1e-6));
+     #include <opaque_fragment>`,
+  )
+}
+
+function patchOceanMaterials(
+  root: Object3D,
+  revision: string,
+  key: string,
+  chunk: string,
+  replacement: string,
+): OceanSubjectGradeLease {
   const patches: MaterialPatch[] = []
   const visited = new Set<MeshStandardMaterial>()
 
@@ -70,33 +121,16 @@ export function applyOceanSubjectGrade(
       })
       entry.onBeforeCompile = function onBeforeCompile(shader, renderer) {
         originalOnBeforeCompile.call(this, shader, renderer)
-        shader.fragmentShader = shader.fragmentShader.replace(
-          '#include <map_fragment>',
-          `#include <map_fragment>
-          float oceanSubjectLuma = dot(
-            diffuseColor.rgb,
-            vec3(0.2126, 0.7152, 0.0722)
-          );
-          diffuseColor.rgb = mix(
-            vec3(oceanSubjectLuma),
-            diffuseColor.rgb,
-            ${saturation.toFixed(4)}
-          );
-          diffuseColor.rgb = pow(
-            max(diffuseColor.rgb, vec3(0.0)),
-            vec3(${midtoneExponent.toFixed(4)})
-          );`,
-        )
+        shader.fragmentShader = shader.fragmentShader.replace(chunk, replacement)
       }
-      entry.customProgramCacheKey = () =>
-        `${originalProgramCacheKey.call(entry)}|${OCEAN_SUBJECT_GRADE_REVISION}|` +
-        `${saturation.toFixed(4)}|${midtoneExponent.toFixed(4)}`
+      entry.customProgramCacheKey = () => `${originalProgramCacheKey.call(entry)}|${key}`
       entry.needsUpdate = true
     }
   })
 
   let restored = false
   return {
+    revision,
     materialCount: patches.length,
     restore: () => {
       if (restored) return

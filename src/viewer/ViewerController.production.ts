@@ -32,6 +32,7 @@ import {
   computeCompositionFieldOfView,
   computeCompositionViewOffset,
 } from './camera-fit'
+import { GALLERY_TURNTABLE_DELAY_MS, GALLERY_TURNTABLE_SPEED } from './gallery-turntable'
 import { disposeObject3D } from './dispose'
 import type { ModelCache } from './model-cache'
 import { createModelPreviewPresentationSignature } from './model-preview-contract'
@@ -489,7 +490,7 @@ export class ViewerController {
     this.reducedMotion = this.reducedMotionQuery.matches
     if (this.reducedMotion) this.cameraReframe.finish()
     if (wasReduced && !this.reducedMotion) {
-      this.resumeRotationAt = 0
+      this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
     }
     this.updateAutoRotation()
   }
@@ -505,10 +506,10 @@ export class ViewerController {
   private readonly handleControlStart = () => {
     this.cameraReframe.cancel()
     this.resumeRotationAt = Number.POSITIVE_INFINITY
-    this.controls.autoRotate = false
+    this.updateAutoRotation()
   }
   private readonly handleControlEnd = () => {
-    this.resumeRotationAt = performance.now() + 4_000
+    this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
   }
 
   private current: StagedViewerModel | null = null
@@ -578,7 +579,7 @@ export class ViewerController {
     this.controls.enableDamping = true
     this.controls.dampingFactor = 0.06
     this.controls.enablePan = false
-    this.controls.autoRotateSpeed = 0.52
+    this.controls.autoRotateSpeed = GALLERY_TURNTABLE_SPEED
     this.controls.addEventListener('start', this.handleControlStart)
     this.controls.addEventListener('end', this.handleControlEnd)
     this.updateCameraLighting()
@@ -801,6 +802,7 @@ export class ViewerController {
       this.renderer.domElement.dataset.transitionPhase = 'idle'
       this.updateCameraLighting()
       this.renderer.render(this.scene, this.camera)
+      this.holdVisibleGalleryPose()
     } else {
       this.applyPresentationSettings(staged)
       this.reset()
@@ -853,10 +855,10 @@ export class ViewerController {
     if (!current) {
       return
     }
+    this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
+    this.updateAutoRotation()
     resetStagedModelPose(current)
     this.fitCurrentModel()
-    this.resumeRotationAt = this.reducedMotion ? Number.POSITIVE_INFINITY : 0
-    this.updateAutoRotation()
   }
 
   /**
@@ -884,9 +886,7 @@ export class ViewerController {
         current.mixer.timeScale = 1
         current.action.paused = false
       }
-      this.resumeRotationAt = this.reducedMotion
-        ? Number.POSITIVE_INFINITY
-        : 0
+      this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
       this.updateAutoRotation()
       this.renderer.domElement.dataset.animationPaused = 'false'
       return true
@@ -1139,6 +1139,7 @@ export class ViewerController {
       this.firstFrameConfirmationFrame = window.requestAnimationFrame(() => {
         this.firstFrameConfirmationFrame = null
         if (!this.destroyed && this.current?.animalId === animalId) {
+          this.holdVisibleGalleryPose()
           this.renderer.domElement.dataset.firstFrameRendered = 'true'
           this.options.onModelReady?.(animalId)
         }
@@ -1166,10 +1167,16 @@ export class ViewerController {
       DEFAULT_TONE_MAPPING_EXPOSURE
   }
 
-  private updateAutoRotation(): void {
-    // Keep the authored heading while Idle and manual orbit remain active.
-    this.controls.autoRotate = false
-    this.renderer.domElement.dataset.autoRotate = 'false'
+  private holdVisibleGalleryPose(): void {
+    this.resumeRotationAt = Math.max(this.resumeRotationAt, performance.now() + GALLERY_TURNTABLE_DELAY_MS)
+  }
+
+  private updateAutoRotation(now = performance.now()): void {
+    const active = this.controls.enabled && this.current !== null && !this.transition &&
+      this.firstFrameConfirmationFrame === null && !this.reducedMotion && this.reviewAnimationTime === null &&
+      now >= this.resumeRotationAt && now >= this.initialPoseHoldUntil
+    this.controls.autoRotate = active
+    this.renderer.domElement.dataset.autoRotate = String(active)
   }
 
   private updateCameraLighting(): void {
@@ -1195,6 +1202,7 @@ export class ViewerController {
     this.switchTransitionCamera(transition)
     this.transition = null
     this.disposeStagedModel(transition.outgoing)
+    this.holdVisibleGalleryPose()
     this.clearTransitionOpacity()
     this.renderer.domElement.dataset.transitioning = 'false'
     this.renderer.domElement.dataset.transitionPhase = 'idle'
@@ -1278,12 +1286,7 @@ export class ViewerController {
           : null
       }
       const holdingInitialPose = time < this.initialPoseHoldUntil
-      if (holdingInitialPose) {
-        this.controls.autoRotate = false
-        this.renderer.domElement.dataset.autoRotate = 'false'
-      } else {
-        this.updateAutoRotation()
-      }
+      this.updateAutoRotation(time)
       if (this.current?.mixer && this.current.action) {
         if (this.reviewAnimationTime === null) {
           if (!holdingInitialPose) {
@@ -1338,7 +1341,7 @@ export class ViewerController {
           morphTargetWeights.join(';')
       }
       this.updateTransition(time)
-      if (!this.cameraReframe.update(time)) this.controls.update()
+      if (!this.cameraReframe.update(time)) this.controls.update(deltaSeconds)
       this.updateCameraLighting()
       this.renderer.render(this.scene, this.camera)
     })

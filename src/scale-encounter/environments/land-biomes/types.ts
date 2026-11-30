@@ -3,6 +3,7 @@ import type { ScaleEncounterEnvironmentThemeId } from '../../environment-theme-r
 export const SCALE_ENCOUNTER_PROCEDURAL_LAND_BIOME_THEME_IDS = [
   'gobi',
   'floodplain',
+  'estuary-bank',
   'carboniferous-wetland-forest',
 ] as const satisfies readonly ScaleEncounterEnvironmentThemeId[]
 
@@ -12,6 +13,7 @@ export type ScaleEncounterProceduralLandBiomeThemeId =
 export type ScaleEncounterLandBiomeProfile =
   | 'gobi-braided-basin'
   | 'kayenta-seasonal-floodplain'
+  | 'cretaceous-estuary-bank'
   | 'carboniferous-coal-swamp'
 
 export interface ScaleEncounterLandBiomePalette {

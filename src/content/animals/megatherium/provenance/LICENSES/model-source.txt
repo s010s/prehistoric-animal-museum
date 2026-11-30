@@ -1,0 +1,4 @@
+Source version a4e316f33fa5deacfce79dc037384bc2eb8308db
+Source SHA-256 03f9dc63fb49f47eafe3543d470b354e5e0ebefeff01579b8227dd87f56b0887
+Source size 4994872 bytes
+Stylised reconstruction for educational display.

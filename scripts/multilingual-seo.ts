@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
 import sharp from 'sharp'
@@ -1096,7 +1096,6 @@ export function createMultilingualSeoArtifacts(
 
 export function multilingualSeoPlugin(
   options: MultilingualSeoOptions = {},
-  socialSourceDirectory?: string,
 ): Plugin {
   let isSsrBuild = false
   let localCandidate = false
@@ -1116,12 +1115,15 @@ export function multilingualSeoPlugin(
       const builtAppHtml = await readFile(indexPath, 'utf8')
       const artifacts = new Map(createMultilingualSeoArtifacts(builtAppHtml, options))
       if (localCandidate) artifacts.set('robots.txt', 'User-agent: *\nDisallow: /\n')
-      if (socialSourceDirectory) {
-        const expected = createSeoSocialCardManifest()
-        await mkdir(resolve(outputDirectory, 'social'), { recursive: true })
-        for (const name of ['manifest.json', ...Object.values(expected.cards).map(c => c.fileName)]) {
-          await copyFile(resolve(socialSourceDirectory, name), resolve(outputDirectory, 'social', name))
+      const expectedManifest = createSeoSocialCardManifest()
+      if (localCandidate) {
+        const socialDirectory = resolve(outputDirectory, 'social')
+        await mkdir(socialDirectory, { recursive: true })
+        for (const locale of ['x-default', 'zh-CN', 'en'] as const) {
+          const target = resolve(socialDirectory, expectedManifest.cards[locale].fileName)
+          await writeFile(target, await renderSocialCardPng(locale))
         }
+        await writeFile(resolve(socialDirectory, 'manifest.json'), JSON.stringify(expectedManifest, null, 2) + '\n')
       }
 
       for (const [fileName, source] of artifacts) {
@@ -1130,7 +1132,6 @@ export function multilingualSeoPlugin(
         await writeFile(outputPath, localCandidate ? source.replaceAll('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"') : source, 'utf8')
       }
 
-      const expectedManifest = createSeoSocialCardManifest()
       const manifestPath = resolve(outputDirectory, 'social/manifest.json')
       const actualManifest = JSON.parse(
         await readFile(manifestPath, 'utf8'),

@@ -7,6 +7,7 @@ export const SCALE_ENCOUNTER_ENVIRONMENT_THEME_IDS = [
   'cretaceous-forest',
   'gobi',
   'floodplain',
+  'estuary-bank',
   'carboniferous-wetland-forest',
   'ice-age-steppe',
   'cretaceous-sky',
@@ -110,6 +111,19 @@ export const SCALE_ENCOUNTER_ENVIRONMENT_THEMES: Readonly<
     loadPolicy: 'selected-theme-only',
     revealPolicy: 'keep-current-scene-until-baseline-ready',
   },
+  'estuary-bank': {
+    id: 'estuary-bank',
+    labels: { en: 'Estuary bank', zhCN: '河口浅滩' },
+    rendererFamily: 'forest',
+    runtimePanoramaTheme: null,
+    runtimeKind: 'procedural-biome',
+    assetNamespace: 'estuary-bank',
+    assetStatus: 'active',
+    fallbackThemeId: 'cretaceous-forest',
+    baselineAssetContract: PROCEDURAL_WET_LAND_BASELINE_CONTRACT,
+    loadPolicy: 'selected-theme-only',
+    revealPolicy: 'keep-current-scene-until-baseline-ready',
+  },
   'carboniferous-wetland-forest': {
     id: 'carboniferous-wetland-forest',
     labels: {
@@ -169,7 +183,7 @@ export const SCALE_ENCOUNTER_ENVIRONMENT_THEMES: Readonly<
 
 const TARGET_THEME_OVERRIDES: Readonly<
   Partial<Record<ScaleEncounterAnimalId, ScaleEncounterEnvironmentThemeId>>
-> = { gigantoraptor: 'gobi', dilophosaurus: 'floodplain' }
+> = { gigantoraptor: 'gobi', dilophosaurus: 'floodplain', deinosuchus: 'estuary-bank' }
 
 // The September scene revision restores two dedicated, ground-first habitats.
 // The legacy gobi identifier remains stable; its label describes the evidenced

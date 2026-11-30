@@ -44,10 +44,27 @@ if (!existsSync(root) || !statSync(root).isDirectory()) {
   process.exit(1)
 }
 
-function sendFile(filePath, response, delayMs = 0, statusCode = 200) {
+// Serve a single byte interval. Unknown units and multipart requests can use
+// the full representation. Chrome asks for open-ended ranges when it seeks.
+function audioRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(header ?? '')
+  if (!match || (!match[1] && !match[2])) return null
+
+  if (!match[1]) {
+    return { start: Math.max(0, size - Number(match[2])), end: size - 1 }
+  }
+  const start = Number(match[1])
+  const end = match[2] ? Math.min(Number(match[2]), size - 1) : size - 1
+  return { start, end }
+}
+
+function sendFile(filePath, request, response, delayMs = 0, statusCode = 200) {
+  const size = statSync(filePath).size
+  const extension = extname(filePath).toLowerCase()
   const isHashedAsset = /[/\\]assets[/\\][^/\\]+-[\w-]{8}\.[^/\\]+$/.test(filePath)
-  response.writeHead(statusCode, {
-    'Content-Type': mimeTypes.get(extname(filePath).toLowerCase()) ?? 'application/octet-stream',
+  const headers = {
+    'Content-Length': size,
+    'Content-Type': mimeTypes.get(extension) ?? 'application/octet-stream',
     // This server is only used for local review. Keeping JS, GLB, and audio in
     // Chrome's HTTP cache made a newly synced 4190 build appear to retain old
     // behavior for up to an hour, even though dist had already been replaced.
@@ -57,23 +74,50 @@ function sendFile(filePath, response, delayMs = 0, statusCode = 200) {
       ? 'public, max-age=31536000, immutable'
       : 'no-store',
     'X-Content-Type-Options': 'nosniff',
-  })
-  if (delayMs > 0) {
-    // The opt-in e2e fixture keeps a real network transfer pending long enough
-    // to verify the delayed large-model notice and its cache-hit suppression.
-    response.flushHeaders()
-    setTimeout(() => {
-      createReadStream(filePath).pipe(response)
-    }, delayMs)
+  }
+
+  let range = null
+  if (extension === '.mp3' && statusCode === 200) {
+    headers['Accept-Ranges'] = 'bytes'
+    if (request.method === 'GET' && !request.headers['if-range']) {
+      range = audioRange(request.headers.range, size)
+    }
+    if (range) {
+      if (range.start > range.end || range.start >= size) {
+        response.writeHead(416, { ...headers, 'Content-Length': 0, 'Content-Range': `bytes */${size}` })
+        response.end()
+        return
+      }
+      statusCode = 206
+      headers['Content-Range'] = `bytes ${range.start}-${range.end}/${size}`
+      headers['Content-Length'] = range.end - range.start + 1
+    }
+  }
+
+  response.writeHead(statusCode, headers)
+  if (request.method === 'HEAD') {
+    response.end()
     return
   }
-  createReadStream(filePath).pipe(response)
+  const streamFile = () => {
+    const stream = createReadStream(filePath, range ?? {})
+    response.once('close', () => stream.destroy())
+    stream.on('error', error => response.destroy(error))
+    stream.pipe(response)
+  }
+  if (delayMs > 0) {
+    response.flushHeaders()
+    const timer = setTimeout(streamFile, delayMs)
+    response.once('close', () => clearTimeout(timer))
+  } else {
+    streamFile()
+  }
 }
 
-function sendNotFound(response) {
+function sendNotFound(request, response) {
   const notFoundPath = resolve(root, '404.html')
   if (existsSync(notFoundPath) && statSync(notFoundPath).isFile()) {
-    sendFile(notFoundPath, response, 0, 404)
+    sendFile(notFoundPath, request, response, 0, 404)
     return
   }
 
@@ -109,7 +153,7 @@ const server = createServer((request, response) => {
       extname(requestedPath).toLowerCase() === '.glb'
         ? fixtureModelDelayMs
         : 0
-    sendFile(requestedPath, response, delayMs)
+    sendFile(requestedPath, request, response, delayMs)
     return
   }
 
@@ -124,12 +168,12 @@ const server = createServer((request, response) => {
 
     const directoryIndex = resolve(requestedPath, 'index.html')
     if (existsSync(directoryIndex) && statSync(directoryIndex).isFile()) {
-      sendFile(directoryIndex, response)
+      sendFile(directoryIndex, request, response)
       return
     }
   }
 
-  sendNotFound(response)
+  sendNotFound(request, response)
 })
 
 server.listen(port, host, () => {

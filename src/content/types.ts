@@ -77,6 +77,8 @@ export type AnimalContentZhCN = AnimalContent
 export type AnimalContentEn = AnimalContent
 
 export interface AnimalPresentation {
+  /** Habitat shown on the gallery stage when it differs from the collection habitat. */
+  readonly sceneHabitat?: Habitat
   readonly cameraLightScale?: number
   readonly initialYawDegrees: number
   /** Gallery-only correction about the source model's local Z axis. */
@@ -367,7 +369,21 @@ export interface DraftAnimalPackage extends AnimalPackageCommon {
 }
 
 /** Complete renderable draft; this type never grants production approval. */
-export type ReleaseCandidateAnimalPackage = Omit<PublishedAnimalPackage, 'status'> & {
+export type CandidateNarrationPlans = {
+  readonly [Language in Locale]: ReadyNarrationPlan<Language> & {
+    readonly speaker: 'Serena'
+    readonly language: NarrationLanguage<Language>
+    readonly humanReviewStatus: 'pending' | 'approved'
+  }
+}
+
+export type ReleaseCandidateAnimalPackage = Omit<PublishedAnimalPackage, 'status' | 'narration' | 'assets'> & {
+  readonly narration: CandidateNarrationPlans
+  readonly assets: Omit<PublishedAnimalAssets, 'narration'> & {
+    readonly narration: {
+      readonly [Language in Locale]: CandidateNarrationPlans[Language] & { readonly url: string }
+    }
+  }
   readonly status: 'draft'
   readonly draftNotes: readonly [string, ...string[]]
 }

@@ -1,5 +1,7 @@
 import type {
-  PublishedAnimalPackage,
+  ReadyNarrationPlan,
+  Locale,
+  ReleaseCandidateAnimalPackage,
   PublishedAnimalDefinition,
 } from './types'
 
@@ -16,10 +18,17 @@ export interface PublishedAnimalAssetUrls {
   readonly thumbnail: string
 }
 
-export function createRuntimeAnimal(
-  definition: PublishedAnimalDefinition,
+function localizedAudio<Language extends Locale, Plan extends ReadyNarrationPlan<Language>>(
+  plan: Plan,
+  url: string,
+): Plan & { readonly url: string } {
+  return { ...plan, url }
+}
+
+export function createRuntimeAnimal<Definition extends PublishedAnimalDefinition | Omit<ReleaseCandidateAnimalPackage, 'assets'>>(
+  definition: Definition,
   urls: PublishedAnimalAssetUrls,
-): PublishedAnimalPackage {
+) {
   const modelRecord = definition.provenance.find(
     (record) => record.assetPath === 'model/model.glb',
   )
@@ -40,14 +49,8 @@ export function createRuntimeAnimal(
         portrait: urls.backgroundPortrait,
       },
       narration: {
-        'zh-CN': {
-          ...definition.narration['zh-CN'],
-          url: urls.narration['zh-CN'],
-        },
-        en: {
-          ...definition.narration.en,
-          url: urls.narration.en,
-        },
+        'zh-CN': localizedAudio<'zh-CN', Definition['narration']['zh-CN']>(definition.narration['zh-CN'], urls.narration['zh-CN']),
+        en: localizedAudio<'en', Definition['narration']['en']>(definition.narration.en, urls.narration.en),
       },
     },
   }

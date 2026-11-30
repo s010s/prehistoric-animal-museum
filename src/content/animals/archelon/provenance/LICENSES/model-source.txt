@@ -1,0 +1,4 @@
+Source version a4e316f33fa5deacfce79dc037384bc2eb8308db
+Source SHA-256 c68bcaf0b598863df22a1b1a9509947c0868cb880783a86bd956602f45c694d3
+Source size 1852588 bytes
+Stylized educational Archelon model. Proportions, colour and authored scale are artistic interpretations, without specimen-level or biological-size certification.

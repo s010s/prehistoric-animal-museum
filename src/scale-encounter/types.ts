@@ -53,6 +53,9 @@ export type ReviewScaleEncounterAnimalId =
 export type CanonicalAddedScaleEncounterAnimalId =
   | 'parasaurolophus' | 'dimetrodon' | 'gallimimus' | 'ankylosaurus'
   | 'styxosaurus' | 'livyatan' | 'allosaurus-pandras' | 'xiphactinus'
+  | 'velociraptor' | 'iguanodon' | 'brachiosaurus' | 'protoceratops' | 'oviraptor'
+  | 'smilodon' | 'megatherium' | 'coelodonta' | 'pterodactylus' | 'microraptor'
+  | 'deinosuchus' | 'dunkleosteus' | 'archelon' | 'liopleurodon' | 'basilosaurus'
 
 export type ScaleEncounterAnimalId =
   | ProductionScaleEncounterAnimalId

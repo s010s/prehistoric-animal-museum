@@ -13,6 +13,7 @@ import {
 } from 'three'
 import {
   computeScaleEncounterOrbitedEyePosition,
+  minimumScaleEncounterDistanceForProfile,
   ViewerController,
 } from '../src/viewer/ViewerController'
 import {
@@ -501,6 +502,29 @@ describe('narrow scale encounter overview framing', () => {
 })
 
 describe('grounded scale encounter POV clearance', () => {
+  it('keeps a visitor on the dry bank when backing up with held and tapped controls', () => {
+    const { controller, encounter, placement, avatarEye } = createGroundedPovController(1.6)
+    const start = computeScaleEncounterOrbitedEyePosition(placement, 'land', encounter.observerDistance, 0)
+    const offset = start.clone().sub(placement.orbitCenter)
+    encounter.orbitAngleRadians = Math.PI - Math.atan2(offset.x, offset.z)
+    encounter.targetOrbitAngleRadians = encounter.orbitAngleRadians
+    const shoreFacingStart = computeScaleEncounterOrbitedEyePosition(
+      placement, 'land', encounter.observerDistance, encounter.orbitAngleRadians,
+    )
+    const bankEdge = shoreFacingStart.z - 1.1
+    encounter.environment = { nearBankEdgeZ: () => bankEdge }
+    controller.setScaleEncounterDistanceMotion(-1)
+    const simulation = controller as unknown as { updateScaleEncounterDistance(dt: number, now: number): void }
+    for (let frame = 0; frame < 40; frame++) simulation.updateScaleEncounterDistance(.1, frame * 100)
+    controller.setScaleEncounterDistanceMotion(0)
+    expect(avatarEye.getWorldPosition(new Vector3()).z).toBeCloseTo(bankEdge + .55, 4)
+    Object.assign(controller, { reducedMotion: true })
+    controller.adjustScaleEncounterDistance(-1)
+    expect(avatarEye.getWorldPosition(new Vector3()).z).toBeCloseTo(bankEdge + .55, 4)
+    controller.adjustScaleEncounterDistance(1)
+    expect(avatarEye.getWorldPosition(new Vector3()).z).toBeGreaterThan(bankEdge + .56)
+  })
+
   it.each([
     ['desktop', 1440 / 900],
     ['390 x 844 mobile', 390 / 844],
@@ -686,3 +710,29 @@ it.each(Object.values(SCALE_ENCOUNTER_DEFINITIONS).filter(definition => definiti
     }
   }
 }, 120_000)
+
+it.runIf(SCALE_ENCOUNTER_DEFINITIONS.archelon?.swimmingBounds)(
+  'keeps a turning diver and flippers outside all four full-cycle swimming volumes',
+  () => {
+    const swimmers = Object.values(SCALE_ENCOUNTER_DEFINITIONS).filter(item => item.swimmingBounds)
+    expect(swimmers).toHaveLength(4)
+    for (const definition of swimmers) {
+      const limits = definition.swimmingBounds!
+      const swept = new Box3(new Vector3(...limits.min), new Vector3(...limits.max))
+        .translate(definition.animalPosition)
+      const placement = createScaleEncounterPlacement(definition.id, swept.min, swept.max, 1)
+      for (const approach of ['comfortable', 'close'] as const) {
+        for (const heightCm of [90, 110, 130]) {
+          const profile = { gender: 'girl' as const, approach, heightCm, heightMeters: heightCm / 100 }
+          for (let step = 0; step < 24; step++) {
+            const angle = step * Math.PI / 12
+            const distance = minimumScaleEncounterDistanceForProfile(placement, definition, profile, angle)
+            const eye = computeScaleEncounterOrbitedEyePosition(placement, 'water', distance, angle)
+            expect(swept.distanceToPoint(eye)).toBeGreaterThanOrEqual(profile.heightMeters * 1.13 + 0.05 - 1e-6)
+            expect(distance).toBeLessThan(definition.maximumDistance)
+          }
+        }
+      }
+    }
+  },
+)

@@ -251,6 +251,43 @@ test('phone flight settings and postcards keep the same controls with reduced mo
   }
 })
 
+test('the gallery holds its first view, then orbits only when motion is allowed', async ({ page }) => {
+  test.setTimeout(60_000)
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('./en/animals/stegosaurus/?skyMotionRecord=1', { waitUntil: 'commit' })
+    const samples = await page.evaluate(() => new Promise<{ elapsed: number; yaw: number }[]>((resolve) => {
+      const samples: { elapsed: number; yaw: number }[] = []
+      let firstFrame: number | undefined
+      function sample(now: number) {
+        const canvas = document.querySelector<HTMLCanvasElement>('.viewer-canvas')
+        const camera = canvas?.dataset.reviewMotionCamera
+        if (canvas?.dataset.firstFrameRendered === 'true' && camera) {
+          firstFrame ??= now
+          const { position, target } = JSON.parse(camera) as { position: number[]; target: number[] }
+          const yaw = Math.atan2(position[0]! - target[0]!, position[2]! - target[2]!)
+          samples.push({ elapsed: now - firstFrame, yaw })
+          if (now - firstFrame >= 6_500) return resolve(samples)
+        }
+        requestAnimationFrame(sample)
+      }
+      requestAnimationFrame(sample)
+    }))
+    const travel = (yaw: number) => {
+      const delta = yaw - samples[0]!.yaw
+      return Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta)))
+    }
+    const opening = samples.filter(({ elapsed }) => elapsed <= 3_900)
+    expect(opening.at(-1)!.elapsed).toBeGreaterThan(3_500)
+    expect(Math.max(...opening.map(({ yaw }) => travel(yaw)))).toBeLessThan(0.001)
+    if (reducedMotion === 'reduce') {
+      expect(Math.max(...samples.map(({ yaw }) => travel(yaw)))).toBeLessThan(0.001)
+    } else {
+      expect(travel(samples.at(-1)!.yaw)).toBeGreaterThan(0.02)
+    }
+  }
+})
+
 test('reset view eases around the exhibit from the last dragged frame', async ({ page }, testInfo) => {
   await page.goto('./en/?animal=stegosaurus&skyMotionRecord=1')
   const canvas = page.locator('.viewer-canvas')

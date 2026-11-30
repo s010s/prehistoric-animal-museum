@@ -3,8 +3,8 @@ import {
   Group,
   LoopOnce,
   LoopRepeat,
-  Mesh,
-  SkinnedMesh,
+  type Mesh,
+  type SkinnedMesh,
   Texture,
   type AnimationAction,
   type AnimationClip,
@@ -699,7 +699,11 @@ function cloneMaterial(
 type CandidateMesh = Mesh<BufferGeometry, Material | Material[]>
 
 function isCandidateMesh(object: Object3D): object is CandidateMesh {
-  return object instanceof Mesh
+  return 'isMesh' in object && object.isMesh === true
+}
+
+function isCandidateSkinnedMesh(object: Object3D): object is SkinnedMesh {
+  return 'isSkinnedMesh' in object && object.isSkinnedMesh === true
 }
 
 function cloneCandidateScene(source: Group): {
@@ -718,7 +722,7 @@ function cloneCandidateScene(source: Group): {
           cloneMaterial(material, textureClones, resources),
         )
       : cloneMaterial(object.material, textureClones, resources)
-    if (object instanceof SkinnedMesh) {
+    if (isCandidateSkinnedMesh(object)) {
       resources.skeletons.add(object.skeleton)
     }
   })
@@ -820,7 +824,7 @@ function validateCandidate(
     }
     candidate.scene.updateMatrixWorld(true)
     candidate.scene.traverse((object) => {
-      if (!(object instanceof SkinnedMesh)) return
+      if (!(isCandidateSkinnedMesh(object))) return
       object.skeleton.calculateInverses()
       object.skeleton.update()
     })

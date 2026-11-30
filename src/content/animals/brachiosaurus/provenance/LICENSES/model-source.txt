@@ -1,0 +1,4 @@
+Source version a4e316f33fa5deacfce79dc037384bc2eb8308db
+Source SHA-256 6e89f1f4ae093764ab0896cd1ae8bc33a8c15fc2386590b63ac492b712a497e6
+Source size 2333704 bytes
+Stylized educational Brachiosaurus model. Proportions, colour and authored scale are artistic interpretations, without specimen-level or biological-size certification.

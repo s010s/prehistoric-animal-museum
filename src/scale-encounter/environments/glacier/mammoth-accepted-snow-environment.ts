@@ -1,3 +1,5 @@
+import { snowfieldGroundHeightAtWorld as mammothAcceptedGroundHeightAtWorld } from './snowfield-ground'
+export { mammothAcceptedGroundHeightAtWorld }
 import { applyAuthoredGroundMaterial } from '../../../viewer/scale-encounter-authored-ground'
 import {
   BackSide,
@@ -583,31 +585,6 @@ function tightenHeroShadow(root: Group): void {
     object.shadow.radius = 1.6
     object.shadow.camera.updateProjectionMatrix()
   })
-}
-
-// Broad individually placed drifts form one surface. Keep the animal's feet
-// and the child's observation rail level, then rise gently on both sides.
-const SNOW_DRIFTS = [
-  [-17, -10, 14, 5, 1.05, -0.35],
-  [16, 12, 18, 6, 1.32, -0.46],
-  [28, -22, 23, 8, 1.8, -0.25],
-  [-31, 24, 20, 7, 1.5, -0.55],
-  [-8, -38, 31, 10, 1.7, -0.32],
-  [39, 39, 24, 11, 2.05, -0.6],
-] as const
-
-export function mammothAcceptedGroundHeightAtWorld(x = 0, z = 0): number {
-  let height = 0
-  for (const [cx, cz, width, depth, rise, yaw] of SNOW_DRIFTS) {
-    const dx = x - cx
-    const dz = z - cz
-    const u = (dx * Math.cos(yaw) + dz * Math.sin(yaw)) / width
-    const v = (-dx * Math.sin(yaw) + dz * Math.cos(yaw)) / depth
-    height += rise * Math.exp(-(u * u + v * v) * 2)
-  }
-  const footClearance = smoothstep(3.8, 7.5, Math.abs(z))
-  const outerBlend = 1 - smoothstep(58, 78, Math.hypot(x, z))
-  return -0.035 + height * footClearance * outerBlend
 }
 
 function smoothstep(start: number, end: number, value: number): number {
