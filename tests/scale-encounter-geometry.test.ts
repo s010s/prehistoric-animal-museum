@@ -1,4 +1,4 @@
-import { idleContacts } from 'virtual:canonical-comparison-contacts'
+import { preparePublicIdleContacts, publicIdleContactEntry } from '../src/viewer/public-idle-contacts'
 import { snowfieldGroundHeightAtWorld } from '../src/scale-encounter/environments/glacier/snowfield-ground'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -18,9 +18,10 @@ describe('scale encounter calibration asset integrity', () => {
 
   it.runIf(selectedScaleEncounterAnimalIds.includes('coelodonta'))(
     'keeps all four woolly rhinoceros feet on the rendered snowfield for the complete idle',
-    () => {
+    async () => {
       const placement = SCALE_ENCOUNTER_DEFINITIONS.coelodonta.animalPosition
-      const contacts = idleContacts.coelodonta!
+      await preparePublicIdleContacts('coelodonta')
+      const contacts = publicIdleContactEntry('coelodonta')!
       for (const frame of contacts.frames) {
         expect(frame.feet).toHaveLength(4)
         for (const foot of frame.feet) {

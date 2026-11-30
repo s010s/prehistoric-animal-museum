@@ -1,14 +1,21 @@
 import { CanvasTexture, CircleGeometry, Group, Mesh, MeshBasicMaterial, Vector3, type Matrix4 } from 'three'
-import { idleContacts } from 'virtual:canonical-comparison-contacts'
+import { idleContactLoaders } from 'virtual:canonical-comparison-contacts'
 import type { CanonicalIdleContactSamples } from '../scale-encounter/canonical-extension'
 import type { ScaleEncounterDefinition } from './scale-encounter'
 import type { ScaleEncounterEnvironment } from './scale-encounter-environment'
 
 const groupName = 'animal-idle-contact-shadows'
 
+const contactSamples = new Map<string, CanonicalIdleContactSamples>()
+
+export async function preparePublicIdleContacts(id: string): Promise<void> {
+  const load = idleContactLoaders[id]
+  if (load && !contactSamples.has(id)) contactSamples.set(id, await load())
+}
+
 /** The build resolver exports entries only for the selected canonical catalog. */
 export function publicIdleContactEntry(id: string): CanonicalIdleContactSamples | undefined {
-  return idleContacts[id]
+  return contactSamples.get(id)
 }
 
 export function installPublicIdleContacts(

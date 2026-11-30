@@ -1,3 +1,4 @@
+import { preparePublicIdleContacts } from '../viewer/public-idle-contacts'
 import { loadSkyCoastTemplate } from './environments/sky/sky-coast'
 import {
   ArrowLeft,
@@ -802,8 +803,8 @@ export function DirectScaleEncounter({
             ensureReviewCandidateEnvironment(),
             // Let the owned avatar/environment leases settle before handling
             // a prop failure, so retry and unmount cannot orphan late loads.
-            loadEncounterSceneProps().then(
-              (value) => ({ value }),
+            Promise.all([loadEncounterSceneProps(), preparePublicIdleContacts(animal.id)]).then(
+              ([value]) => ({ value }),
               (error: unknown) => ({ error }),
             ),
           ])

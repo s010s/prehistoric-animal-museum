@@ -163,7 +163,7 @@ export function AnimalCollectionSheet({
             <img
               alt=""
               decoding="async"
-              loading="eager"
+              loading="lazy"
               src={animal.thumbnail}
             />
           </span>

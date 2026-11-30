@@ -1,3 +1,4 @@
+import { readOptionalPreloadPolicy } from '../state/optional-preload-policy'
 import { SCALE_ENCOUNTER_DEFINITIONS } from '../viewer/scale-encounter'
 import {
   SCALE_ENCOUNTER_ENVIRONMENT_VARIANTS,
@@ -14,19 +15,8 @@ import {
   type ScaleEncounterSceneCandidateVariant,
 } from './environments/scene-candidate'
 
-interface NetworkInformationLike {
-  readonly effectiveType?: string
-  readonly saveData?: boolean
-}
-
 export function shouldPreloadScaleEncounterRichAssets(): boolean {
-  const connection = (
-    navigator as Navigator & { readonly connection?: NetworkInformationLike }
-  ).connection
-  return (
-    !connection?.saveData &&
-    !['slow-2g', '2g'].includes(connection?.effectiveType ?? '')
-  )
+  return readOptionalPreloadPolicy() === 'all'
 }
 
 export async function loadReviewCandidateAvatarLease(

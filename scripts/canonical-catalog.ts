@@ -1,4 +1,5 @@
 import { readComparisonAdditionTracks } from './comparison-audio-manifests'
+import type { CreditEntry } from '../src/content/types'
 import type { Plugin } from 'vite'
 import { tsImport } from 'tsx/esm/api'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -7,6 +8,8 @@ import { loadAnimalDefinitions } from './content-data'
 import { buildCreditEntries, renderThirdPartyNotices } from './credits'
 import { releaseCandidateAnimalIds } from '../src/content/release-candidate'
 import { mainCollection } from '../src/content/collections/main'
+
+type ModelCredit = Pick<CreditEntry, 'id' | 'attribution' | 'licenseName' | 'licenseUrl' | 'sourceTitle' | 'sourceUrl'>
 
 export async function canonicalAnimalCatalog(mode: string): Promise<{
   plugin: Plugin
@@ -36,7 +39,9 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
   const id = '\0virtual:canonical-animal-catalog'
   const runtimeId = '\0virtual:canonical-runtime-animal-catalog'
   const contactsId = '\0virtual:canonical-comparison-contacts'
-  const creditsId = '\0virtual:canonical-credits'
+  const contactModulePrefix = 'virtual:canonical-idle-contacts/'
+  const idsModule = '\0virtual:canonical-comparison-ids'
+  const creditsId = '\0virtual:canonical-model-credits'
   return {
     ...(candidate ? { notices: renderThirdPartyNotices(packages, true) } : {}),
     plugin: {
@@ -47,7 +52,9 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
         if (source === 'virtual:canonical-comparison-extension') return extensionId
         if (source === 'virtual:canonical-model-previews') return previewId
         if (source === 'virtual:canonical-comparison-contacts') return contactsId
-        if (source === 'virtual:canonical-credits') return creditsId
+        if (source.startsWith(contactModulePrefix) && Object.hasOwn(contacts, source.slice(contactModulePrefix.length))) return '\0' + source
+        if (source === 'virtual:canonical-comparison-ids') return idsModule
+        if (source === 'virtual:canonical-model-credits') return creditsId
       },
       load(source) {
         if (source === runtimeId) {
@@ -95,6 +102,11 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
         if (source === previewId) {
           return previews.map((p, i) => `import preview${i} from '/src/content/animals/${p.id}/images/${p.file}?url'`).join('\n') + `\nexport const modelPreviewModules={${previews.map((p, i) => `${JSON.stringify(`../content/animals/${p.id}/images/${p.file}`)}:preview${i}`).join(',')}}`
         }
+        if (source.startsWith('\0' + contactModulePrefix)) {
+          const animalId = source.slice(contactModulePrefix.length + 1)
+          return `export default ${JSON.stringify(contacts[animalId])}`
+        }
+        if (source === idsModule) return `export const animalIds=${JSON.stringify(Object.keys(metadata))}`
         if (source === extensionId) {
           const imports = audio.map((t, i) => `import audio${i} from '/src/scale-encounter/audio/${t.file}?url'`)
           const rows: Record<string, Record<string, Record<string, string>>> = {}
@@ -107,10 +119,20 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
           return `${imports.join('\n')}\nexport const comparisonMetadata=${JSON.stringify(metadata)};export const comparisonAudio={${audioObject}}`
         }
         if (source === contactsId) {
-          return `export const idleContacts=${JSON.stringify(contacts)};export const motionFootprints=${JSON.stringify(footprints)}`
+          const contactLoaders = Object.keys(contacts).map(id =>
+            `${JSON.stringify(id)}:()=>import(${JSON.stringify(contactModulePrefix + id)}).then(module=>module.default)`,
+          )
+          return `export const idleContactLoaders={${contactLoaders.join(',')}};export const motionFootprints=${JSON.stringify(footprints)}`
         }
         if (source === creditsId) {
-          return `export const credits=${JSON.stringify(buildCreditEntries(packages, candidate))}`
+          const modelCredits: Record<string, ModelCredit[]> = {}
+          for (const credit of buildCreditEntries(packages, candidate)) {
+            if (credit.assetKind !== 'model') continue
+            const { id, attribution, licenseName, licenseUrl, sourceTitle, sourceUrl } = credit
+            const entries = modelCredits[credit.animalId] ??= []
+            entries.push({ id, attribution, licenseName, licenseUrl, sourceTitle, ...(sourceUrl === undefined ? {} : { sourceUrl }) })
+          }
+          return `export const modelCredits=${JSON.stringify(modelCredits)}`
         }
         if (source !== id) return
         const imports = packages.map(({ definition }, i) =>

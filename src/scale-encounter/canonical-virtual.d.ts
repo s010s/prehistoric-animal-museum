@@ -8,6 +8,6 @@ declare module 'virtual:canonical-comparison-extension' {
 }
 
 declare module 'virtual:canonical-comparison-contacts' {
-  export const idleContacts: Readonly<Record<string, import('./canonical-extension').CanonicalIdleContactSamples>>
+  export const idleContactLoaders: Readonly<Record<string, () => Promise<import('./canonical-extension').CanonicalIdleContactSamples>>>
   export const motionFootprints: Readonly<Record<string, import('./canonical-extension').CanonicalMotionFootprint>>
 }

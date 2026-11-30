@@ -67,7 +67,7 @@ const SkyMotionRecorder = import.meta.env.MODE === 'review' &&
   : null
 import { mainAnimals } from './content/runtime-catalog'
 import { animalSeoDescription, animalSeoTitle } from './content/animal-seo'
-import { credits } from 'virtual:canonical-credits'
+import { modelCredits } from 'virtual:canonical-model-credits'
 import { staticAnimalDetailIds } from './content/static-animal-details'
 import { I18nProvider, useI18n } from './i18n/I18nProvider'
 import { buildLocaleUrl, localeFromPath, type Locale } from './i18n/locale'
@@ -99,6 +99,7 @@ import {
   type ViewerFailure,
   type ViewerModelDescriptor,
 } from 'virtual:viewer-controller'
+import { readOptionalPreloadPolicy } from './state/optional-preload-policy'
 import { ModelCache } from './viewer/model-cache'
 import { createViewerModelDescriptor } from './viewer/create-viewer-model-descriptor'
 import { selectModelPreviewProfile } from './viewer/model-preview-profiles'
@@ -111,7 +112,6 @@ import {
   readScaleEncounterProfile,
   writeScaleEncounterProfile,
 } from './scale-encounter/profile-storage'
-import { sceneCandidateSupportedFor } from './scale-encounter/environments/scene-candidate'
 import type { ScaleEncounterEnvironmentVariant } from './viewer/scale-encounter-environment'
 import { loadDirectScaleEncounter } from 'virtual:scale-encounter-entry'
 import {
@@ -239,7 +239,7 @@ const SCALE_ENCOUNTER_REVIEW_QUERY_KEYS = [
   'ecology-density',
 ] as const
 
-function hasScaleEncounterQuery(animalId: string): boolean {
+async function hasScaleEncounterQuery(animalId: string): Promise<boolean> {
   if (typeof window === 'undefined') return false
   const query = new URLSearchParams(window.location.search)
   if (query.get('experience') === 'flight') return false
@@ -253,8 +253,8 @@ function hasScaleEncounterQuery(animalId: string): boolean {
   // candidates behave like the dedicated mammoth and forest prototype routes.
   return (
     isScaleEncounterAnimal(animalId) &&
-    sceneCandidateSupportedFor(animalId) &&
-    ['A', 'B', 'C', 'D'].includes(query.get('scene-variant') ?? '')
+    ['A', 'B', 'C', 'D'].includes(query.get('scene-variant') ?? '') &&
+    (await import('./scale-encounter/environments/scene-candidate')).sceneCandidateSupportedFor(animalId)
   )
 }
 
@@ -422,15 +422,7 @@ function toRuntimeAnimal(
     (animal.id === 'stegosaurus'
       ? { strong: '#a85f2f', soft: '#f2d1a5' }
       : { strong: '#356859', soft: '#d9e6d8' })
-  const assetCredits: ParentFacts['assetCredits'] = credits
-    .filter((credit) => credit.animalId === animal.id && credit.assetKind === 'model')
-    .map((credit) => ({
-      attribution: credit.attribution,
-      licenseName: credit.licenseName,
-      licenseUrl: credit.licenseUrl,
-      sourceTitle: credit.sourceTitle,
-      ...('sourceUrl' in credit ? { sourceUrl: credit.sourceUrl } : {}),
-    }))
+  const assetCredits: ParentFacts['assetCredits'] = [...(modelCredits[animal.id] ?? [])]
   const draftModelCredit = animal.review?.modelCredit ?? ('modelCredit' in animal ? animal.modelCredit : undefined)
   if (draftModelCredit) {
     assetCredits.push({ ...draftModelCredit })
@@ -641,47 +633,8 @@ function waitForFixture(
   })
 }
 
-const INITIAL_PRESENTATION_MINIMUM_MS = 900
-const REDUCED_MOTION_INITIAL_MINIMUM_MS = 180
-
 function abortError(): DOMException {
   return new DOMException('请求已取消。', 'AbortError')
-}
-
-function waitForInitialMinimum(
-  startedAt: number,
-  signal: AbortSignal,
-): Promise<void> {
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches
-  const minimum =
-    import.meta.env.MODE === 'test'
-      ? 0
-      : reducedMotion
-        ? REDUCED_MOTION_INITIAL_MINIMUM_MS
-        : INITIAL_PRESENTATION_MINIMUM_MS
-  const remaining = Math.max(0, minimum - (performance.now() - startedAt))
-  if (remaining === 0) {
-    signal.throwIfAborted()
-    return Promise.resolve()
-  }
-
-  return new Promise((resolve, reject) => {
-    const timer = window.setTimeout(() => {
-      signal.removeEventListener('abort', handleAbort)
-      resolve()
-    }, remaining)
-    const handleAbort = () => {
-      window.clearTimeout(timer)
-      reject(abortError())
-    }
-    if (signal.aborted) {
-      handleAbort()
-      return
-    }
-    signal.addEventListener('abort', handleAbort, { once: true })
-  })
 }
 
 function preloadImageAsset(
@@ -1223,6 +1176,8 @@ function MuseumApp({
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'hidden' || flightOpenRef.current) {
+        scaleEncounterPreloadRef.current?.abort.abort()
+        scaleEncounterPreloadRef.current = null
         idlePreloadCoordinatorRef.current?.cancelAll()
         return
       }
@@ -1281,6 +1236,7 @@ function MuseumApp({
       const currentNarration = narration.getSnapshot()
       if (
         document.visibilityState !== 'hidden' &&
+        readOptionalPreloadPolicy() === 'all' &&
         currentLoad?.phase === 'idle' &&
         currentLoad.readyAnimalId === activeAnimal.id &&
         currentNarration.animalId === activeAnimal.id
@@ -1450,6 +1406,8 @@ function MuseumApp({
       initialRequestToken: requestTokenRef.current,
       load: async (animalId, context: AnimalLoadContext) => {
         idlePreloadCoordinator.cancelAll()
+        scaleEncounterPreloadRef.current?.abort.abort()
+        scaleEncounterPreloadRef.current = null
         clearLargeModelNotice()
         const animal = animalIndexRef.current.get(animalId)
         if (!animal) {
@@ -1472,8 +1430,6 @@ function MuseumApp({
           }
           ignoreAbort = behavior?.ignoreAbort ?? false
         }
-        const shouldHoldInitial = initialPresentationPendingRef.current
-        const startedAt = performance.now()
         const reportModelProgress = (progress: ModelLoadProgress) => {
           if (context.signal.aborted) {
             return
@@ -1569,14 +1525,6 @@ function MuseumApp({
           throw backgroundResult.reason
         }
 
-        if (shouldHoldInitial) {
-          try {
-            await waitForInitialMinimum(startedAt, context.signal)
-          } catch (error: unknown) {
-            controller.disposeStagedModel(staged)
-            throw error
-          }
-        }
         return { animal, staged }
       },
       commit: ({ animal, staged }) => {
@@ -2017,6 +1965,7 @@ function MuseumApp({
     ) {
       return
     }
+    if (readOptionalPreloadPolicy() !== 'all') return
     const modulePromise = preloadDirectScaleEncounterModule()
     if (!modulePromise) return
     const animalId = activeAnimal.id
@@ -2189,7 +2138,6 @@ function MuseumApp({
   useEffect(() => {
     if (
       scaleEncounterQueryAppliedRef.current ||
-      !hasScaleEncounterQuery(activeAnimal.id) ||
       !DIRECT_SCALE_ENCOUNTER_ENABLED ||
       !modelReady ||
       loadSnapshot.phase !== 'idle' ||
@@ -2199,8 +2147,14 @@ function MuseumApp({
       return
     }
 
-    scaleEncounterQueryAppliedRef.current = true
-    openScaleEncounter()
+    let current = true
+    void hasScaleEncounterQuery(activeAnimal.id).then(requested => {
+      if (current && requested && !scaleEncounterQueryAppliedRef.current) {
+        scaleEncounterQueryAppliedRef.current = true
+        openScaleEncounter()
+      }
+    }).catch(error => console.warn('Could not open the requested scene variant.', error))
+    return () => { current = false }
   }, [
     activeAnimal.id,
     loadSnapshot.phase,
