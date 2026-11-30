@@ -1,0 +1,35 @@
+name: Museum CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: museum-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+      - name: Verify model optimization
+        run: npm run verify:model-optimization
+      - name: Run tests
+        run: npm test -- --run --maxWorkers=1
+      - name: Build production site
+        run: npm run build
