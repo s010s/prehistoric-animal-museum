@@ -1,3 +1,4 @@
+import * as environmentRuntime from '../src/scale-encounter/environment-runtime'
 import { createEncounterMotionFootprint } from '../src/viewer/scale-encounter-motion-footprint'
 import { clearsAnimalGroundFootprint } from '../src/viewer/scale-encounter-ground-footprint'
 import { loadTexturelessAnimal } from './helpers/load-textureless-animal'
@@ -125,6 +126,7 @@ function createGroundedPovController(
     setSize: vi.fn(),
   }
   const encounter = {
+    environmentRuntime,
     actionBoostActive: false,
     actionBoostMultiplier: 1,
     avatar: {

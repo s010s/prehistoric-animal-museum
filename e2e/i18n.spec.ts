@@ -194,7 +194,7 @@ test('switches language, stops narration, and remembers the chosen language', as
   await waitForMuseumShell(page, '长毛猛犸象')
 
   const narration = page.locator('.narration-button')
-  await expect(narration).toHaveAccessibleName('听它的介绍')
+  await expect(narration).toHaveAccessibleName('听介绍')
   await expect(narration).toBeEnabled()
   await narration.click()
   await expect(narration).toHaveAccessibleName('暂停介绍')
@@ -312,8 +312,8 @@ test('keeps an open drawer and model focus mode during an in-place language swit
   expect(response?.ok()).toBe(true)
   await waitForMuseumShell(page, '剑龙')
 
-  await page.getByRole('button', { name: '给家长的资料' }).click()
-  const chineseGuide = page.getByRole('dialog', { name: '给家长的资料' })
+  await page.getByRole('button', { name: '家长资料' }).click()
+  const chineseGuide = page.getByRole('dialog', { name: '家长资料' })
   await chineseGuide
     .getByRole('button', { name: '切换语言，当前简体中文' })
     .click()

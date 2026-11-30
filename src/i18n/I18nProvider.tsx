@@ -132,6 +132,9 @@ export function I18nProvider({
   }, [])
 
   useEffect(() => {
+    if (state.locale === 'zh-CN') {
+      void import('./chinese-fonts.css').catch(() => { /* System fonts remain available offline. */ })
+    }
     document.documentElement.lang = state.locale
     document.documentElement.dataset.locale = state.locale
   }, [state.locale])

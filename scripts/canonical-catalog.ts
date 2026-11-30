@@ -35,6 +35,7 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
   const extensionId = '\0virtual:canonical-comparison-extension'
   const id = '\0virtual:canonical-animal-catalog'
   const runtimeId = '\0virtual:canonical-runtime-animal-catalog'
+  const contactsId = '\0virtual:canonical-comparison-contacts'
   const creditsId = '\0virtual:canonical-credits'
   return {
     ...(candidate ? { notices: renderThirdPartyNotices(packages, true) } : {}),
@@ -45,6 +46,7 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
         if (source === 'virtual:canonical-runtime-animal-catalog') return runtimeId
         if (source === 'virtual:canonical-comparison-extension') return extensionId
         if (source === 'virtual:canonical-model-previews') return previewId
+        if (source === 'virtual:canonical-comparison-contacts') return contactsId
         if (source === 'virtual:canonical-credits') return creditsId
       },
       load(source) {
@@ -102,7 +104,10 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
             phases[t.phase] = `{url:audio${i},script:${JSON.stringify(t.script)},sha256:${JSON.stringify(t.sha256)},durationMs:${t.durationMs}}`
           })
           const audioObject = Object.entries(rows).map(([id, locales]) => `${JSON.stringify(id)}:{${Object.entries(locales).map(([locale, phases]) => `${JSON.stringify(locale)}:{${Object.entries(phases).map(([phase, value]) => `${JSON.stringify(phase)}:${value}`).join(',')}}`).join(',')}}`).join(',')
-          return `${imports.join('\n')}\nexport const comparisonMetadata=${JSON.stringify(metadata)};export const comparisonAudio={${audioObject}};export const idleContacts=${JSON.stringify(contacts)};export const motionFootprints=${JSON.stringify(footprints)}`
+          return `${imports.join('\n')}\nexport const comparisonMetadata=${JSON.stringify(metadata)};export const comparisonAudio={${audioObject}}`
+        }
+        if (source === contactsId) {
+          return `export const idleContacts=${JSON.stringify(contacts)};export const motionFootprints=${JSON.stringify(footprints)}`
         }
         if (source === creditsId) {
           return `export const credits=${JSON.stringify(buildCreditEntries(packages, candidate))}`

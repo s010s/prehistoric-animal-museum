@@ -105,7 +105,7 @@ describe('localized museum prerender document', () => {
           document
             .querySelector('[data-museum-return]')
             ?.getAttribute('href'),
-        ).toBe(`../../../${locale}/?animal=${animalId}`)
+        ).toBe(`../../../${locale}/`)
         const exhibitLinks = Array.from(
           document.querySelectorAll('a[data-animal-detail-link]'),
           (link) => [link.getAttribute('data-animal-id'), link.getAttribute('href')],

@@ -1,4 +1,4 @@
-import { motionFootprints } from 'virtual:canonical-comparison-extension'
+import { motionFootprints } from 'virtual:canonical-comparison-contacts'
 import { Vector3, type Object3D } from 'three'
 import { convexGroundFootprint, createAnimalGroundFootprint } from './scale-encounter-ground-footprint'
 import footprints from './scale-encounter-motion-footprints.json'

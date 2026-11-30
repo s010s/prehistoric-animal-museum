@@ -24,7 +24,6 @@ import {
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
-  type RefObject,
   useEffect,
   useEffectEvent,
   useId,
@@ -350,60 +349,6 @@ function SceneBackground({
         src={animal.assets.backgroundLandscape}
       />
     </picture>
-  )
-}
-
-function RailThumbnail({
-  priority,
-  rootRef,
-  src,
-}: {
-  readonly priority: boolean
-  readonly rootRef: RefObject<HTMLDivElement | null>
-  readonly src: string
-}) {
-  const imageRef = useRef<HTMLImageElement>(null)
-  const [shouldLoad, setShouldLoad] = useState(priority)
-  const loadImage = priority || shouldLoad
-
-  useEffect(() => {
-    if (loadImage) {
-      return
-    }
-    const image = imageRef.current
-    const root = rootRef.current
-    if (!image || !root || typeof IntersectionObserver === 'undefined') {
-      setShouldLoad(true)
-      return
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true)
-          observer.disconnect()
-        }
-      },
-      {
-        root,
-        rootMargin: '0px 180px',
-        threshold: 0.01,
-      },
-    )
-    observer.observe(image)
-    return () => {
-      observer.disconnect()
-    }
-  }, [loadImage, rootRef])
-
-  return (
-    <img
-      alt=""
-      decoding="async"
-      fetchPriority="low"
-      loading="lazy"
-      ref={imageRef}
-      src={loadImage && src ? src : undefined}
-    />
   )
 }
 
@@ -893,6 +838,7 @@ function MuseumApp({
 
   const viewerControllerRef = useRef<ViewerController | null>(null)
   const coordinatorRef = useRef<AnimalLoadCoordinator<LoadedRuntimeAnimal> | null>(null)
+  const hasSelectedExhibit = useRef(false)
   const idlePreloadCoordinatorRef = useRef<IdlePreloadCoordinator | null>(null)
   const attemptsRef = useRef(new Map<string, number>())
   const activeAnimalRef = useRef(initialAnimal)
@@ -1492,6 +1438,7 @@ function MuseumApp({
     }
 
     const idlePreloadCoordinator = new IdlePreloadCoordinator({
+      hasSelectedExhibit: () => hasSelectedExhibit.current,
       isImageInMemory: (url) => preloadedImagesRef.current.has(url),
       modelCache,
       targets: idlePreloadTargets,
@@ -1658,7 +1605,9 @@ function MuseumApp({
           setModelLoadingProgress(null)
         }
         setViewerFailure(null)
-        replaceAnimalUrl(localizedAnimal.id, pageKindRef.current)
+        if (hasSelectedExhibit.current || new URLSearchParams(window.location.search).has('animal')) {
+          replaceAnimalUrl(localizedAnimal.id, pageKindRef.current)
+        }
         narration.commit({
           animalId: localizedAnimal.id,
           source: localizedAnimal.assets.narration,
@@ -1909,6 +1858,7 @@ function MuseumApp({
       leaveAnimalDetailRoute(animalId)
     }
     idlePreloadCoordinatorRef.current?.cancelAll()
+    hasSelectedExhibit.current = true
     clearLargeModelNotice()
     setLiveMessage(messages.loading.preparingExhibit)
     void coordinator.request(animalId)
@@ -2110,40 +2060,6 @@ function MuseumApp({
       scaleEncounterPreloadRef.current = null
     }
   }, [activeAnimal.id])
-
-  useEffect(() => {
-    if (
-      !DIRECT_SCALE_ENCOUNTER_ENABLED ||
-      !modelReady ||
-      loadSnapshot.phase !== 'idle' ||
-      !isScaleEncounterAnimal(activeAnimal.id) ||
-      document.visibilityState === 'hidden'
-    ) {
-      return
-    }
-    const idleWindow = window as typeof window & WindowWithIdleCallback
-    let idleHandle: number | null = null
-    const timer = window.setTimeout(() => {
-      if (document.visibilityState === 'hidden') return
-      const warmModule = () => {
-        idleHandle = null
-        void preloadDirectScaleEncounterModule()
-      }
-      if (idleWindow.requestIdleCallback) {
-        idleHandle = idleWindow.requestIdleCallback(warmModule, {
-          timeout: 1_000,
-        })
-      } else {
-        warmModule()
-      }
-    }, 2_000)
-    return () => {
-      window.clearTimeout(timer)
-      if (idleHandle !== null) {
-        idleWindow.cancelIdleCallback?.(idleHandle)
-      }
-    }
-  }, [activeAnimal.id, loadSnapshot.phase, modelReady])
 
   const openFlight = useCallback((pushHistory = true) => {
     if (!loadFlightExperience || !modelReady || !flightCapabilities.some(p=>p.id===activeAnimal.id) ||
@@ -2523,7 +2439,7 @@ function MuseumApp({
             <div className="title-lockup" key={`title-${activeAnimal.id}`}>
               <div className="animal-copy">
                 <div className="animal-eyebrow">
-                  <span>{messages.todayMeet}</span>
+                  <span>{pageKind === 'museum' && !localReviewMode ? messages.collectionCount(animals.length) : messages.todayMeet}</span>
                   <span className="classification-chip">
                     {activeAnimal.classification}
                   </span>
@@ -2609,7 +2525,7 @@ function MuseumApp({
                 aria-label={messages.returnToMuseum}
                 className="collection-open-button"
                 data-museum-return=""
-                href={museumExhibitHref(locale, activeAnimal.id)}
+                href={`../../../${locale}/`}
                 onClick={(event) => {
                   if (
                     event.button !== 0 ||
@@ -2831,13 +2747,14 @@ function MuseumApp({
               const cardContents = (
                 <>
                   <span className="thumbnail-frame">
-                    <RailThumbnail
-                      priority={
-                        animal.id === activeAnimal.id ||
-                        animal.id === loadSnapshot.requestedAnimalId
-                      }
-                      rootRef={railRef}
-                      src={animal.assets.thumbnail}
+                    <img
+                      alt=""
+                      decoding="async"
+                      fetchPriority="low"
+                      width={320}
+                      height={320}
+                      loading="lazy"
+                      src={animal.assets.thumbnail || undefined}
                     />
                     {localReviewMode && animal.review ? (
                       <span
@@ -3044,6 +2961,7 @@ function MuseumApp({
       />
       </main>
       <ParentDrawer
+        includeClosedFacts={pageKind === 'animal-detail'}
         localeHrefs={localeHrefs}
         facts={activeAnimal.facts}
         motionOrigin={drawerOrigin}

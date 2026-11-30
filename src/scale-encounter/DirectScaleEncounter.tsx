@@ -49,9 +49,8 @@ import {
   parseScaleEncounterEcologyDensity,
   type ScaleEncounterEcologyDensity,
 } from '../viewer/scale-encounter-ecology-density'
-import {
-  type ScaleEncounterEnvironmentVariant,
-} from '../viewer/scale-encounter-environment'
+import * as environmentRuntime from './environment-runtime'
+import type { ScaleEncounterEnvironmentVariant } from '../viewer/scale-encounter-environment'
 import {
   scaleEncounterContentFor,
   type ChildProfile,
@@ -855,7 +854,7 @@ export function DirectScaleEncounter({
           )
         }
         controller.setScaleEncounterEnvironmentVariant(environmentVariant)
-        const began = controller.beginScaleEncounter(nextProfile)
+        const began = controller.beginScaleEncounter(nextProfile, environmentRuntime)
         if (!began) {
           releaseCandidateLease(true)
           releaseEnvironmentLease()

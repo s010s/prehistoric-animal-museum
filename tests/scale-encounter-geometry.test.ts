@@ -1,4 +1,4 @@
-import { idleContacts } from 'virtual:canonical-comparison-extension'
+import { idleContacts } from 'virtual:canonical-comparison-contacts'
 import { snowfieldGroundHeightAtWorld } from '../src/scale-encounter/environments/glacier/snowfield-ground'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'

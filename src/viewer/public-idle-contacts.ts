@@ -1,5 +1,5 @@
 import { CanvasTexture, CircleGeometry, Group, Mesh, MeshBasicMaterial, Vector3, type Matrix4 } from 'three'
-import { idleContacts } from 'virtual:canonical-comparison-extension'
+import { idleContacts } from 'virtual:canonical-comparison-contacts'
 import type { CanonicalIdleContactSamples } from '../scale-encounter/canonical-extension'
 import type { ScaleEncounterDefinition } from './scale-encounter'
 import type { ScaleEncounterEnvironment } from './scale-encounter-environment'

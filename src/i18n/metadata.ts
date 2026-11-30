@@ -178,6 +178,8 @@ function updateMuseumStructuredData({
     description,
     inLanguage: locale,
     isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0 },
+    image: new URL(`social/museum.${locale}.png`, root).href,
     isPartOf: {
       '@type': 'WebSite',
       '@id': `${personalSite}#website`,

@@ -5,6 +5,9 @@
 declare module 'virtual:canonical-comparison-extension' {
   export const comparisonMetadata: Readonly<Record<string, import('./canonical-extension').CanonicalComparisonMetadata>>
   export const comparisonAudio: Readonly<Record<string, Readonly<Record<import('../content/types').Locale, Readonly<Record<'intro' | 'transition' | 'arrival', import('./canonical-extension').CanonicalComparisonAudio>>>>>>
+}
+
+declare module 'virtual:canonical-comparison-contacts' {
   export const idleContacts: Readonly<Record<string, import('./canonical-extension').CanonicalIdleContactSamples>>
   export const motionFootprints: Readonly<Record<string, import('./canonical-extension').CanonicalMotionFootprint>>
 }

@@ -98,7 +98,7 @@ for (const detailCase of noJsDetailCases) {
 
       await expect(page.locator('[data-museum-return]')).toHaveAttribute(
         'href',
-        `../../../${detailCase.locale}/?animal=${detailCase.animalId}`,
+        `../../../${detailCase.locale}/`,
       )
       await expect(
         page.locator(
@@ -284,7 +284,7 @@ test('returns from a direct detail deep link to the matching museum exhibit and 
   const returnLink = page.locator('a[data-museum-return]')
   await expect(returnLink).toHaveAttribute(
     'href',
-    '../../../en/?animal=mosasaurus',
+    '../../../en/',
   )
   await returnLink.click()
 

@@ -32,7 +32,7 @@ export function AboutDrawer({
   motionOrigin,
   returnFocusTo,
 }: AboutDrawerProps) {
-  const { messages } = useI18n()
+  const { locale, messages } = useI18n()
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLElement>(null)
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -80,8 +80,10 @@ export function AboutDrawer({
     }
   }, [open, returnFocusTo])
 
+  if (!present) return null
+
   return (
-    <div className="drawer-layer" hidden={!present} data-exiting={exiting || undefined}>
+    <div className="drawer-layer" data-exiting={exiting || undefined}>
       <div
         aria-hidden="true"
         className="drawer-backdrop"
@@ -151,6 +153,12 @@ export function AboutDrawer({
               >
                 <span>{messages.about.licensing}</span>
                 <ExternalLink aria-hidden="true" size={16} strokeWidth={2} />
+              </a>
+              <a className="about-link about-link--secondary" href="https://leon-made-this.work/privacy/">
+                {locale === 'en' ? 'Privacy (in Chinese)' : '隐私说明'}
+              </a>
+              <a className="about-link about-link--secondary" href="https://leon-made-this.work/legal/">
+                {locale === 'en' ? 'Licensing and contact (in Chinese)' : '许可与联系'}
               </a>
             </div>
             </div>

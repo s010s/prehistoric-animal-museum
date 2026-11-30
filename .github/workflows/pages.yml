@@ -35,6 +35,10 @@ jobs:
       - name: Product, domain and release assumptions
         run: npm test -- --run --maxWorkers=1
       - run: npm run build
+      - name: Keep the official GitHub Pages mirror out of search results
+        if: github.repository == 's010s/prehistoric-animal-museum'
+        run: |
+          find dist -name '*.html' -exec sed -i 's/name="robots" content="index, follow/name="robots" content="noindex, follow/g' {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
