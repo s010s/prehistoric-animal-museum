@@ -1,0 +1,4 @@
+OpenAI ImageGen habitat illustrations. Project artwork licensed under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+landscape: original SHA-256 eadd14106866357b768dcc5affe58356408a1ecc4070341ce8eee5ec14769f56, WebP SHA-256 ebe1f4e000d1450bac2b63d76197f96c6a2c46037a78b8356efff3d9d2b81c30
+portrait: original SHA-256 0194e135e2c8cdb7290504995117400a00405210a10bbf6384579107089e29d5, WebP SHA-256 8ccabc77273cdd93e9ff486233b37d8e724d80c846d4f826063a51588a0423b2

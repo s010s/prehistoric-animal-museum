@@ -388,6 +388,7 @@ export default defineConfig(async ({ command, mode }) => {
       __MUSEUM_SKY_EXPANSION_REVIEW__: command === 'serve' && mode === 'review' && process.env.MUSEUM_SKY_EXPANSION_REVIEW === '1',
     },
     resolve: {
+      dedupe: ['three'],
       alias: {
         'virtual:flight-experience-entry': fileURLToPath(new URL(
           env.MUSEUM_FLIGHT_PUBLIC==='1'
@@ -407,7 +408,7 @@ export default defineConfig(async ({ command, mode }) => {
         scaleEncounterEnabledModes.has(mode) ? 'bundled' : 'disabled',
       ),
       bundledNotices(mode === 'e2e' || env.MUSEUM_FLIGHT === '1', canonicalCatalog.notices),
-      multilingualSeoPlugin({}, mode === 'release-candidate' ? resolve('.handoff/expansion-12/release-fix/integration/candidate-social') : undefined),
+      multilingualSeoPlugin(),
       privateLocalMaterialGuard(),
       localReview(
         command === 'serve' &&

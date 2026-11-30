@@ -37,6 +37,7 @@ export type NarrationPlayResult =
   | { readonly status: 'playing' }
   | { readonly status: 'paused' }
   | { readonly status: 'stale' }
+  | { readonly status: 'retryable'; readonly error: Error }
   | {
       readonly status: 'unavailable'
       readonly availability: Exclude<NarrationAvailability, 'available'>
@@ -79,6 +80,9 @@ function normalizeError(error: unknown): Error {
     error instanceof DOMException
   ) {
     return error
+  }
+  if (error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {
+    return new Error(error.message)
   }
   return new Error(typeof error === 'string' ? error : 'Unknown narration error')
 }
@@ -213,17 +217,7 @@ export class NarrationController {
     try {
       browserPlay = listeners.media.play()
     } catch (error: unknown) {
-      const normalizedError = normalizeError(error)
-      this.markUndecodable(
-        listeners.media,
-        listeners.generation,
-        normalizedError,
-      )
-      return Promise.resolve({
-        status: 'unavailable',
-        availability: 'undecodable',
-        error: normalizedError,
-      })
+      return Promise.resolve(this.handleMediaFailure(listeners.media, listeners.generation, error))
     }
 
     const promise = Promise.resolve(browserPlay).then(
@@ -238,18 +232,7 @@ export class NarrationController {
         if (!this.isCurrentOperation(listeners, operation)) {
           return { status: 'stale' }
         }
-        this.activePlay = null
-        const normalizedError = normalizeError(error)
-        this.markUndecodable(
-          listeners.media,
-          listeners.generation,
-          normalizedError,
-        )
-        return {
-          status: 'unavailable',
-          availability: 'undecodable',
-          error: normalizedError,
-        }
+        return this.handleMediaFailure(listeners.media, listeners.generation, error)
       },
     )
     // A media implementation may synchronously emit an error (or user code may
@@ -365,7 +348,7 @@ export class NarrationController {
       this.handleEnded(media, generation)
     }
     const error = () => {
-      this.handleMediaError(media, generation)
+      this.handleMediaFailure(media, generation, media.error)
     }
     media.addEventListener('ended', ended)
     media.addEventListener('error', error)
@@ -373,36 +356,31 @@ export class NarrationController {
     return this.mediaListeners
   }
 
-  private handleMediaError(
+  private handleMediaFailure(
     media: NarrationMedia,
     generation: number,
-  ): void {
-    const error = normalizeError(
-      media.error ?? new Error('The narration audio could not be decoded'),
-    )
-    this.markUndecodable(media, generation, error)
-  }
-
-  private markUndecodable(
-    media: NarrationMedia,
-    generation: number,
-    error: Error,
-  ): void {
-    if (!this.isCurrentMedia(media, generation)) {
-      return
-    }
-
+    reason: unknown,
+  ): NarrationPlayResult {
+    if (!this.isCurrentMedia(media, generation)) return { status: 'stale' }
+    const cause = media.error ?? reason
+    const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : null
+    const error = normalizeError(cause)
+    // HTMLMediaElement codes 1 and 2 mean aborted or interrupted transport.
+    // Drop the failed element so the next explicit click can fetch a fresh one.
+    const retryable = code === 1 || code === 2 || error.name === 'AbortError'
     ++this.operation
     this.activePlay = null
-    this.safePause(media)
-    this.safeRewind(media)
     this.detachMediaListeners()
+    this.safePause(media)
     this.setSnapshot({
       ...this.snapshot,
-      availability: 'undecodable',
+      availability: retryable ? 'available' : 'undecodable',
       playback: 'stopped',
       error,
     })
+    return retryable
+      ? { status: 'retryable', error }
+      : { status: 'unavailable', availability: 'undecodable', error }
   }
 
   private isCurrentOperation(
@@ -457,7 +435,7 @@ export class NarrationController {
 
   private safeRewind(media: NarrationMedia): void {
     try {
-      media.currentTime = 0
+      if (media.currentTime !== 0) media.currentTime = 0
     } catch {
       // Some media implementations are not seekable before metadata is ready.
     }

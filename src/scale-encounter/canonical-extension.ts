@@ -5,6 +5,7 @@ export interface CanonicalIdleContactSamples {
   readonly clip: 'Idle'
   readonly duration: number
   readonly sampleRate: number
+  readonly shadowFringeMeters?: number
   readonly meters: number
   readonly frames: readonly {
     readonly time: number
@@ -25,6 +26,14 @@ export interface CanonicalComparisonMetadata {
   readonly modelSha256: string
   readonly meters: number
   readonly modelYawRadians: number
+  readonly environmentTheme?: 'glacier' | 'estuary-bank'
+  readonly animalLightPreset?: 'ocean-contrast' | 'mammoth-fur' | 'ocean-gallery-match'
+  /** Animated world-axis bounds in meters, relative to the calibrated first-frame center. */
+  readonly swimmingBounds?: {
+    readonly min: readonly [number, number, number]
+    readonly max: readonly [number, number, number]
+  }
+  readonly galleryFrameTimes?: readonly number[]
   readonly measurement?: 'body-length' | 'wingspan' | 'shoulder-height' | 'standing-height'
   readonly measurementAxis?: 'x' | 'y' | 'z'
 }

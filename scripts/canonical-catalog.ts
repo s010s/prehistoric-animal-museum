@@ -1,3 +1,4 @@
+import { readComparisonAdditionTracks } from './comparison-audio-manifests'
 import type { Plugin } from 'vite'
 import { tsImport } from 'tsx/esm/api'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -11,14 +12,16 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
   plugin: Plugin
   notices?: string
 }> {
-  const candidate = mode === 'release-candidate'
+  const candidate = mode === 'release-candidate' ||
+    ((mode === 'model-still' || mode === 'test') && process.env.MUSEUM_RELEASE_CANDIDATE === '1')
   const allowed = new Set<string>(releaseCandidateAnimalIds)
   const packages = (await loadAnimalDefinitions(mainCollection.animalIds, moduleUrl => tsImport(moduleUrl, { parentURL: import.meta.url }))).filter(({ definition }) =>
     definition.status === 'published' || (candidate && allowed.has(definition.id)),
   )
   if (candidate && (process.env.MUSEUM_RELEASE_CANDIDATE !== '1' ||
-      packages.length !== 36 || ![...allowed].every(id => packages.some(p => p.definition.id === id)))) {
-    throw new Error('Use build:release-candidate with all12complete canonical packages.')
+      packages.length !== mainCollection.animalIds.length ||
+      ![...allowed].every(id => packages.some(p => p.definition.id === id && p.definition.status === 'draft')))) {
+    throw new Error('The selected candidate collection must include every declared canonical draft.')
   }
   const selectedIds = new Set(packages.map(p => p.definition.id))
   const readJson = (file: string) => JSON.parse(readFileSync(resolve('src/scale-encounter', file), 'utf8')) as Record<string, unknown>
@@ -26,8 +29,7 @@ export async function canonicalAnimalCatalog(mode: string): Promise<{
   const metadata = select(readJson('canonical-comparison-metadata.json'))
   const contacts = select(readJson('canonical-idle-contacts.json'))
   const footprints = select(readJson('canonical-motion-footprints.json'))
-  const audioManifest = JSON.parse(readFileSync(resolve('src/scale-encounter/audio/additions-manifest.json'), 'utf8')) as { tracks: { animalId: string; locale: string; phase: string; file: string; script: string; sha256: string; durationMs: number }[] }
-  const audio = audioManifest.tracks.filter(t => selectedIds.has(t.animalId))
+  const audio = readComparisonAdditionTracks().filter(track => selectedIds.has(track.animalId))
   const previewId = '\0virtual:canonical-model-previews'
   const previews = packages.flatMap(({ definition }) => readdirSync(resolve('src/content/animals', definition.id, 'images'), { withFileTypes: true }).filter(f => f.isFile() && /^preview-.*\.webp$/.test(f.name)).map(f => ({id:definition.id,file:f.name})))
   const extensionId = '\0virtual:canonical-comparison-extension'

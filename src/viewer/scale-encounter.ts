@@ -1,3 +1,5 @@
+import { snowfieldGroundHeightAtWorld } from '../scale-encounter/environments/glacier/snowfield-ground'
+import type { CanonicalComparisonMetadata } from '../scale-encounter/canonical-extension'
 import { comparisonMetadata } from 'virtual:canonical-comparison-extension'
 import {
   Box3,
@@ -156,6 +158,8 @@ export interface ScaleEncounterDefinition {
   readonly environmentTheme: ScaleEncounterEnvironmentTheme
   readonly avatarProfile: ScaleEncounterAvatarPresentationProfile
   readonly avatarMotionPolicy: ScaleEncounterAvatarMotionPolicy
+  /** Opt in only when a species has been calibrated for the encounter light. */
+  readonly animalLightPreset?: CanonicalComparisonMetadata['animalLightPreset']
   readonly calibratedModelSha256: string
   readonly displayedMeters: number
   readonly scaleConfidence: ScaleEncounterScaleConfidence
@@ -167,6 +171,12 @@ export interface ScaleEncounterDefinition {
   readonly defaultDistance: number
   readonly minimumDistance: number
   readonly maximumDistance: number
+  readonly swimmingBounds?: CanonicalComparisonMetadata['swimmingBounds']
+  readonly landObserverRail?: {
+    readonly azimuthDegrees: number
+    readonly targetLengthFraction: number
+    readonly targetHeightFraction: number
+  }
   readonly overviewFieldOfView: number
   readonly povFieldOfView: number
   readonly overviewDirection: Readonly<Vector3>
@@ -354,6 +364,7 @@ const productionScaleEncounterDefinitions: Readonly<
   },
   ichthyosaur: {
     id: 'ichthyosaur',
+    animalLightPreset: 'ocean-contrast',
     habitat: 'water',
     environmentTheme: 'ocean',
     avatarProfile: 'water-diver',
@@ -501,6 +512,7 @@ const productionScaleEncounterDefinitions: Readonly<
   },
   plesiosaurus: {
     id: 'plesiosaurus',
+    animalLightPreset: 'ocean-contrast',
     habitat: 'water',
     environmentTheme: 'ocean',
     avatarProfile: 'water-diver',
@@ -588,6 +600,7 @@ const productionScaleEncounterDefinitions: Readonly<
   },
   mammoth: {
     id: 'mammoth',
+    animalLightPreset: 'mammoth-fur',
     habitat: 'land',
     environmentTheme: 'glacier',
     avatarProfile: 'snow-expedition',
@@ -626,6 +639,7 @@ const productionScaleEncounterDefinitions: Readonly<
   },
   megalodon: {
     id: 'megalodon',
+    animalLightPreset: 'ocean-contrast',
     habitat: 'water',
     environmentTheme: 'ocean',
     avatarProfile: 'water-diver',
@@ -753,6 +767,7 @@ const productionScaleEncounterDefinitions: Readonly<
   },
   mosasaurus: {
     id: 'mosasaurus',
+    animalLightPreset: 'ocean-contrast',
     habitat: 'water',
     environmentTheme: 'ocean',
     avatarProfile: 'water-diver',
@@ -919,6 +934,7 @@ const productionScaleEncounterDefinitions: Readonly<
   },
   anomalocaris: {
     id: 'anomalocaris',
+    animalLightPreset: 'ocean-contrast',
     habitat: 'water',
     environmentTheme: 'ocean',
     avatarProfile: 'water-diver',
@@ -948,24 +964,36 @@ const productionScaleEncounterDefinitions: Readonly<
 for (const [id, item] of Object.entries(comparisonMetadata)) {
   const water = item.habitat === 'water'
   const air = item.habitat === 'air'
+  const glacier = item.environmentTheme === 'glacier'
+  const estuary = item.environmentTheme === 'estuary-bank'
+  const smallGroundedAnimal = item.habitat === 'land' && item.meters < 1
   Object.defineProperty(productionScaleEncounterDefinitions, id, { enumerable: true,
     value: Object.freeze({
       id: id as ScaleEncounterAnimalId, habitat: item.habitat,
-      environmentTheme: water ? 'ocean' : air ? 'sky' : 'forest',
-      avatarProfile: water ? 'water-diver' : air ? 'air-wingsuit' : 'land-explorer',
+      environmentTheme: water ? 'ocean' : air ? 'sky' : glacier ? 'glacier' : 'forest',
+      avatarProfile: water ? 'water-diver' : air ? 'air-wingsuit' : glacier ? 'snow-expedition' : 'land-explorer',
       avatarMotionPolicy: water ? 'swim' : air ? 'glide' : 'adaptive-land',
       calibratedModelSha256: item.modelSha256,
       displayedMeters: item.meters, scaleConfidence: 'representative',
       measurement: item.measurement ?? 'body-length',
       measurementAxis: item.measurementAxis ?? 'x', modelYawRadians: item.modelYawRadians,
       support: water || air ? 'centre' : 'ground',
-      animalPosition: new Vector3(water ? 0.8 : air ? 0 : 2.2, water ? 1.25 : air ? 3.8 : 0, 0),
-      defaultDistance: Math.max(3, item.meters * (air || (water && id === 'dakosaurus') ? 1.1 : .65)),
-      minimumDistance: Math.max(1.2, item.meters * (air ? .5 : .25)),
+      animalPosition: new Vector3(
+        water ? 0.8 : air ? 0 : 2.2,
+        water ? 1.25 : air ? 3.8 : glacier ? snowfieldGroundHeightAtWorld(2.2, 0) : 0,
+        0,
+      ),
+      defaultDistance: smallGroundedAnimal ? 1.7 : Math.max(3, item.meters * (air || (water && id === 'dakosaurus') ? 1.1 : .65)),
+      minimumDistance: smallGroundedAnimal ? .95 : Math.max(1.2, item.meters * (air ? .5 : .25)),
+      ...(item.animalLightPreset ? { animalLightPreset: item.animalLightPreset } : {}),
+      ...(item.swimmingBounds ? { swimmingBounds: item.swimmingBounds } : {}),
+      ...(smallGroundedAnimal
+        ? { landObserverRail: { azimuthDegrees: 62, targetLengthFraction: .44, targetHeightFraction: .6 } }
+        : {}),
       maximumDistance: Math.max(12, item.meters * 3), overviewFieldOfView: air ? 32 : 36, povFieldOfView: air ? 60 : 58,
       overviewDirection: air
         ? new Vector3(Math.cos(70 * Math.PI / 180), Math.sin(70 * Math.PI / 180), 0)
-        : new Vector3(0, .035, 1).normalize(),
+        : new Vector3(0, estuary ? .14 : .035, 1).normalize(),
       overviewUp: air
         ? new Vector3(-Math.sin(70 * Math.PI / 180), Math.cos(70 * Math.PI / 180), 0)
         : new Vector3(0, 1, 0),
@@ -1183,11 +1211,12 @@ export function createScaleEncounterPlacement(
   let observerRailDirection: Vector3
 
   if (definition.habitat === 'land') {
+    const authoredRail = definition.landObserverRail
     target = pointInBounds(
       boundsMinimum,
       boundsMaximum,
-      animalId === 'tyrannosaurus-rex' ? 0.19 : 0.1,
-      animalId === 'tyrannosaurus-rex' ? 0.58 : 0.72,
+      authoredRail?.targetLengthFraction ?? (animalId === 'tyrannosaurus-rex' ? 0.19 : 0.1),
+      authoredRail?.targetHeightFraction ?? (animalId === 'tyrannosaurus-rex' ? 0.58 : 0.72),
       0.5,
     )
     const verticalOffset = childGroundedEyeHeightMeters - target.y
@@ -1198,15 +1227,16 @@ export function createScaleEncounterPlacement(
     // toward +Z so eye view reads as a calm three-quarter head view. Forty-two
     // degrees also carries more of the child-to-animal gap into screen depth,
     // keeping the long animal and child balanced on wide and phone overviews.
-    const railAzimuthRadians =
+    const defaultAzimuthDegrees =
       animalId === 'spinosaurus'
-        ? MathUtils.degToRad(42)
+        ? 42
         : animalId === 'archaeopteryx'
           // Keep the complete beak-to-tail profile broadside to the overview,
           // but place the child partly in screen depth so a phone does not
           // pin the two true-scale subjects to opposite edges.
-          ? MathUtils.degToRad(30)
+          ? 30
           : 0
+    const railAzimuthRadians = MathUtils.degToRad(authoredRail?.azimuthDegrees ?? defaultAzimuthDegrees)
     observerRailDirection = new Vector3(
       -horizontalDistance * Math.cos(railAzimuthRadians),
       verticalOffset,

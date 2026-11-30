@@ -7015,7 +7015,7 @@ html[data-locale="en"] .collection-card__copy strong {
   color: #24463a;
   background: rgb(255 253 247 / 91%);
   box-shadow: 0 20px 58px rgb(14 35 27 / 28%);
-  pointer-events: auto;
+  pointer-events: none;
   transform: translateX(-50%);
   opacity: 1;
   transition:
@@ -7028,6 +7028,34 @@ html[data-locale="en"] .collection-card__copy strong {
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 14px);
+}
+
+/* In the rear view the child stands directly above the bottom controls. */
+.scale-encounter-shell[data-perspective="child-rear"] .scale-encounter-caption {
+  top: clamp(150px, 22vh, 186px);
+  right: max(16px, env(safe-area-inset-right));
+  bottom: auto;
+  left: auto;
+  width: min(365px, calc(100% - 32px));
+  min-height: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  transform: none;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .scale-encounter-shell[data-perspective="child-rear"] .scale-encounter-caption {
+    top: max(126px, calc(env(safe-area-inset-top) + 122px));
+  }
+  .scale-encounter-shell[data-perspective="child-rear"]:has(.scale-encounter-caption[data-visible="true"]) .scale-encounter-scene-heading {
+    visibility: hidden;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .scale-encounter-shell[data-perspective="child-rear"] .scale-encounter-caption {
+    top: 115px;
+    width: min(320px, 40vw);
+  }
 }
 
 .scale-encounter-shell[data-phase="intro"] .scale-encounter-caption,
@@ -7079,6 +7107,10 @@ html[data-locale="en"] .collection-card__copy strong {
   font-size: clamp(0.86rem, 1.65vw, 1.04rem);
   font-weight: 680;
   line-height: 1.54;
+}
+
+.scale-encounter-caption[data-visible="true"] > button {
+  pointer-events: auto;
 }
 
 .scale-encounter-caption > button {
@@ -7466,12 +7498,31 @@ html[data-locale="en"] .collection-card__copy strong {
     border-radius: 16px;
   }
 
+  .scale-encounter-shell[data-animal-id="microraptor"] .scale-encounter-orbit-button {
+    top: 65%;
+  }
+
   .scale-encounter-orbit-button--left {
     left: max(8px, env(safe-area-inset-left));
   }
 
   .scale-encounter-orbit-button--right {
     right: max(8px, env(safe-area-inset-right));
+  }
+}
+
+/* Keep the touch arrows within reach and below the diver's flippers when
+   circling in a narrow rear view. The bottom movement controls keep their row. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .scale-encounter-shell[data-perspective="child-rear"]:is(
+    [data-animal-id="archelon"],
+    [data-animal-id="dunkleosteus"],
+    [data-animal-id="liopleurodon"],
+    [data-animal-id="basilosaurus"]
+  ) .scale-encounter-orbit-button {
+    top: auto;
+    bottom: max(84px, calc(env(safe-area-inset-bottom) + 80px));
+    transform: none;
   }
 }
 

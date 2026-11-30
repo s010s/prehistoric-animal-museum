@@ -849,6 +849,119 @@ export const credits = [
     ]
   },
   {
+    "id": "archelon:audio/narration.en.mp3",
+    "animalId": "archelon",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Archelon English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "archelon:audio/narration.zh-CN.mp3",
+    "animalId": "archelon",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Archelon Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "archelon:backgrounds/landscape.webp",
+    "animalId": "archelon",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Archelon habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "archelon:backgrounds/portrait.webp",
+    "animalId": "archelon",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Archelon habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "archelon:images/poster-portrait.webp",
+    "animalId": "archelon",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Archelon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "archelon:images/poster.webp",
+    "animalId": "archelon",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Archelon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "archelon:images/thumbnail.webp",
+    "animalId": "archelon",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Archelon collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "archelon:model/model.glb",
+    "animalId": "archelon",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Archelon 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/archelon/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
     "id": "baryonyx:audio/narration.en.mp3",
     "animalId": "baryonyx",
     "assetPath": "audio/narration.en.mp3",
@@ -970,6 +1083,232 @@ export const credits = [
     ]
   },
   {
+    "id": "basilosaurus:audio/narration.en.mp3",
+    "animalId": "basilosaurus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Basilosaurus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "basilosaurus:audio/narration.zh-CN.mp3",
+    "animalId": "basilosaurus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Basilosaurus Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "basilosaurus:backgrounds/landscape.webp",
+    "animalId": "basilosaurus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Basilosaurus habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "basilosaurus:backgrounds/portrait.webp",
+    "animalId": "basilosaurus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Basilosaurus habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "basilosaurus:images/poster-portrait.webp",
+    "animalId": "basilosaurus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Basilosaurus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "basilosaurus:images/poster.webp",
+    "animalId": "basilosaurus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Basilosaurus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "basilosaurus:images/thumbnail.webp",
+    "animalId": "basilosaurus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Basilosaurus collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "basilosaurus:model/model.glb",
+    "animalId": "basilosaurus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Basilosaurus 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/basilosaurus/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
+    "id": "brachiosaurus:audio/narration.en.mp3",
+    "animalId": "brachiosaurus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Brachiosaurus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "brachiosaurus:audio/narration.zh-CN.mp3",
+    "animalId": "brachiosaurus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Brachiosaurus Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "brachiosaurus:backgrounds/landscape.webp",
+    "animalId": "brachiosaurus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Brachiosaurus habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "brachiosaurus:backgrounds/portrait.webp",
+    "animalId": "brachiosaurus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Brachiosaurus habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "brachiosaurus:images/poster-portrait.webp",
+    "animalId": "brachiosaurus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Brachiosaurus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "brachiosaurus:images/poster.webp",
+    "animalId": "brachiosaurus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Brachiosaurus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "brachiosaurus:images/thumbnail.webp",
+    "animalId": "brachiosaurus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Brachiosaurus collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "brachiosaurus:model/model.glb",
+    "animalId": "brachiosaurus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Brachiosaurus 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/brachiosaurus/phase4-smooth-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
     "id": "carnotaurus:audio/narration.en.mp3",
     "animalId": "carnotaurus",
     "assetPath": "audio/narration.en.mp3",
@@ -1088,6 +1427,119 @@ export const credits = [
     "modifications": [
       "Removed the separate rock, calibrated both feet to a grounded pose, and compressed the model for browser delivery.",
       "Retained the original left forelimb, adjusted the original right forelimb, bound lower teeth to the jaw, kept the tongue independent, and authored a closed eight-second jaw-and-tail Idle."
+    ]
+  },
+  {
+    "id": "coelodonta:audio/narration.en.mp3",
+    "animalId": "coelodonta",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Coelodonta English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "coelodonta:audio/narration.zh-CN.mp3",
+    "animalId": "coelodonta",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Coelodonta Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "coelodonta:backgrounds/landscape.webp",
+    "animalId": "coelodonta",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Coelodonta habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "coelodonta:backgrounds/portrait.webp",
+    "animalId": "coelodonta",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Coelodonta habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "coelodonta:images/poster-portrait.webp",
+    "animalId": "coelodonta",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Coelodonta gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "coelodonta:images/poster.webp",
+    "animalId": "coelodonta",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Coelodonta gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "coelodonta:images/thumbnail.webp",
+    "animalId": "coelodonta",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Coelodonta collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "coelodonta:model/model.glb",
+    "animalId": "coelodonta",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Woolly rhinoceros 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/coelodonta/phase4-smooth-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -1315,6 +1767,119 @@ export const credits = [
     "attribution": "Model by Julian Johnson-Mortimer (FreddyFoxFreddy); museum preparation by Leon Made This.",
     "modifications": [
       "Mesh decimation, texture repacking, existing Idle, static normalization; existing warm skin colour retained."
+    ]
+  },
+  {
+    "id": "deinosuchus:audio/narration.en.mp3",
+    "animalId": "deinosuchus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Deinosuchus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "deinosuchus:audio/narration.zh-CN.mp3",
+    "animalId": "deinosuchus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Deinosuchus Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "deinosuchus:backgrounds/landscape.webp",
+    "animalId": "deinosuchus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Deinosuchus habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "deinosuchus:backgrounds/portrait.webp",
+    "animalId": "deinosuchus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Deinosuchus habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "deinosuchus:images/poster-portrait.webp",
+    "animalId": "deinosuchus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Deinosuchus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "deinosuchus:images/poster.webp",
+    "animalId": "deinosuchus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Deinosuchus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "deinosuchus:images/thumbnail.webp",
+    "animalId": "deinosuchus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Deinosuchus collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "deinosuchus:model/model.glb",
+    "animalId": "deinosuchus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Deinosuchus 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/deinosuchus/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -1561,6 +2126,119 @@ export const credits = [
     "modifications": [
       "Prepared a self-contained glTF derivative with calibrated material, coordinates and budget.",
       "Authored an eight-second standing Idle with a larger flexible tail sway and compatible tail-follow joints; preserved the complete Walk deformation and original skin weights."
+    ]
+  },
+  {
+    "id": "dunkleosteus:audio/narration.en.mp3",
+    "animalId": "dunkleosteus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Dunkleosteus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "dunkleosteus:audio/narration.zh-CN.mp3",
+    "animalId": "dunkleosteus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Dunkleosteus Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "dunkleosteus:backgrounds/landscape.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Dunkleosteus habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "dunkleosteus:backgrounds/portrait.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Dunkleosteus habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "dunkleosteus:images/poster-portrait.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Dunkleosteus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "dunkleosteus:images/poster.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Dunkleosteus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "dunkleosteus:images/thumbnail.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Dunkleosteus collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "dunkleosteus:model/model.glb",
+    "animalId": "dunkleosteus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Dunkleosteus 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/dunkleosteus/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -2055,6 +2733,232 @@ export const credits = [
       "Shifted the Idle to begin at exactly zero seconds, made every rotation track close on the same quaternion, and periodically smoothed the head, neck, and body tracks so loop wraparound cannot produce a sudden head shake.",
       "Cleared stale normalized flags after promoting repaired quaternion accessors to floating point so the runtime GLTF loader receives spec-valid animation data.",
       "Normalized the derivative to one closed-loop Idle, repacked it, validated it with zero Khronos errors and warnings before runtime compression, and reviewed it in the shared museum viewer."
+    ]
+  },
+  {
+    "id": "iguanodon:audio/narration.en.mp3",
+    "animalId": "iguanodon",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Iguanodon English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "iguanodon:audio/narration.zh-CN.mp3",
+    "animalId": "iguanodon",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Iguanodon Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "iguanodon:backgrounds/landscape.webp",
+    "animalId": "iguanodon",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Iguanodon habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "iguanodon:backgrounds/portrait.webp",
+    "animalId": "iguanodon",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Iguanodon habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "iguanodon:images/poster-portrait.webp",
+    "animalId": "iguanodon",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Iguanodon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "iguanodon:images/poster.webp",
+    "animalId": "iguanodon",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Iguanodon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "iguanodon:images/thumbnail.webp",
+    "animalId": "iguanodon",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Iguanodon collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "iguanodon:model/model.glb",
+    "animalId": "iguanodon",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Iguanodon 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/iguanodon/phase4-t01-polish-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
+    "id": "liopleurodon:audio/narration.en.mp3",
+    "animalId": "liopleurodon",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Liopleurodon English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "liopleurodon:audio/narration.zh-CN.mp3",
+    "animalId": "liopleurodon",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Liopleurodon Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "liopleurodon:backgrounds/landscape.webp",
+    "animalId": "liopleurodon",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Liopleurodon habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "liopleurodon:backgrounds/portrait.webp",
+    "animalId": "liopleurodon",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Liopleurodon habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "liopleurodon:images/poster-portrait.webp",
+    "animalId": "liopleurodon",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Liopleurodon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "liopleurodon:images/poster.webp",
+    "animalId": "liopleurodon",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Liopleurodon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "liopleurodon:images/thumbnail.webp",
+    "animalId": "liopleurodon",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Liopleurodon collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "liopleurodon:model/model.glb",
+    "animalId": "liopleurodon",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Liopleurodon 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/liopleurodon/phase4-smooth-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -2800,6 +3704,232 @@ export const credits = [
     ]
   },
   {
+    "id": "megatherium:audio/narration.en.mp3",
+    "animalId": "megatherium",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Megatherium English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "megatherium:audio/narration.zh-CN.mp3",
+    "animalId": "megatherium",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Megatherium Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "megatherium:backgrounds/landscape.webp",
+    "animalId": "megatherium",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Megatherium habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "megatherium:backgrounds/portrait.webp",
+    "animalId": "megatherium",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Megatherium habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "megatherium:images/poster-portrait.webp",
+    "animalId": "megatherium",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Megatherium gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "megatherium:images/poster.webp",
+    "animalId": "megatherium",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Megatherium gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "megatherium:images/thumbnail.webp",
+    "animalId": "megatherium",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Megatherium collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "megatherium:model/model.glb",
+    "animalId": "megatherium",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Megatherium 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/megatherium/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
+    "id": "microraptor:audio/narration.en.mp3",
+    "animalId": "microraptor",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Microraptor English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "microraptor:audio/narration.zh-CN.mp3",
+    "animalId": "microraptor",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Microraptor Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "microraptor:backgrounds/landscape.webp",
+    "animalId": "microraptor",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Microraptor habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "microraptor:backgrounds/portrait.webp",
+    "animalId": "microraptor",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Microraptor habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "microraptor:images/poster-portrait.webp",
+    "animalId": "microraptor",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Microraptor gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "microraptor:images/poster.webp",
+    "animalId": "microraptor",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Microraptor gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "microraptor:images/thumbnail.webp",
+    "animalId": "microraptor",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Microraptor collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "microraptor:model/model.glb",
+    "animalId": "microraptor",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Microraptor 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/microraptor/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
     "id": "mosasaurus:audio/narration.en.mp3",
     "animalId": "mosasaurus",
     "assetPath": "audio/narration.en.mp3",
@@ -3045,6 +4175,119 @@ export const credits = [
     "modifications": [
       "Prepared a self-contained budgeted derivative preserving existing segmentation and appendages.",
       "Authored a closed eight-second Idle with a clearly visible tail-fan sweep, retaining the segmented body and appendage motion."
+    ]
+  },
+  {
+    "id": "oviraptor:audio/narration.en.mp3",
+    "animalId": "oviraptor",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Oviraptor English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "oviraptor:audio/narration.zh-CN.mp3",
+    "animalId": "oviraptor",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Oviraptor Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "oviraptor:backgrounds/landscape.webp",
+    "animalId": "oviraptor",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Oviraptor habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "oviraptor:backgrounds/portrait.webp",
+    "animalId": "oviraptor",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Oviraptor habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "oviraptor:images/poster-portrait.webp",
+    "animalId": "oviraptor",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Oviraptor gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "oviraptor:images/poster.webp",
+    "animalId": "oviraptor",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Oviraptor gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "oviraptor:images/thumbnail.webp",
+    "animalId": "oviraptor",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Oviraptor collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "oviraptor:model/model.glb",
+    "animalId": "oviraptor",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Oviraptor 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/oviraptor/phase4-smooth-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -3530,6 +4773,119 @@ export const credits = [
     ]
   },
   {
+    "id": "protoceratops:audio/narration.en.mp3",
+    "animalId": "protoceratops",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Protoceratops English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "protoceratops:audio/narration.zh-CN.mp3",
+    "animalId": "protoceratops",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Protoceratops Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "protoceratops:backgrounds/landscape.webp",
+    "animalId": "protoceratops",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Protoceratops habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "protoceratops:backgrounds/portrait.webp",
+    "animalId": "protoceratops",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Protoceratops habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "protoceratops:images/poster-portrait.webp",
+    "animalId": "protoceratops",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Protoceratops gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "protoceratops:images/poster.webp",
+    "animalId": "protoceratops",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Protoceratops gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "protoceratops:images/thumbnail.webp",
+    "animalId": "protoceratops",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Protoceratops collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "protoceratops:model/model.glb",
+    "animalId": "protoceratops",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Protoceratops 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/protoceratops/ws3-compress-20261125/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+    ]
+  },
+  {
     "id": "pteranodon:audio/narration.en.mp3",
     "animalId": "pteranodon",
     "assetPath": "audio/narration.en.mp3",
@@ -3651,6 +5007,119 @@ export const credits = [
       "Used Blender 5.2 to transfer the source flying action onto the normalized runtime rig, rebase the root to the museum rest origin, and reduce its translation to 3.5%.",
       "Retained the repaired in-place flight loop as the single Idle clip.",
       "Deduplicated, pruned, repacked, validated, and reviewed the derivative."
+    ]
+  },
+  {
+    "id": "pterodactylus:audio/narration.en.mp3",
+    "animalId": "pterodactylus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Pterodactylus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "pterodactylus:audio/narration.zh-CN.mp3",
+    "animalId": "pterodactylus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Pterodactylus Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "pterodactylus:backgrounds/landscape.webp",
+    "animalId": "pterodactylus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Pterodactylus habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "pterodactylus:backgrounds/portrait.webp",
+    "animalId": "pterodactylus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Pterodactylus habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "pterodactylus:images/poster-portrait.webp",
+    "animalId": "pterodactylus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Pterodactylus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "pterodactylus:images/poster.webp",
+    "animalId": "pterodactylus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Pterodactylus gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "pterodactylus:images/thumbnail.webp",
+    "animalId": "pterodactylus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Pterodactylus collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "pterodactylus:model/model.glb",
+    "animalId": "pterodactylus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Pterodactylus 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/pterodactylus/phase4-smooth-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -4255,6 +5724,119 @@ export const credits = [
       "Align length to X, center the visible bounds, and apply habitat grounding. Operation: canonical-transform.",
       "Export one traceable, closed-loop, in-place project Idle. Operation: replace-runtime-animation.",
       "Authored and validator-checked one closed eight-second land-breathe-tail Idle for the shared museum viewer."
+    ]
+  },
+  {
+    "id": "smilodon:audio/narration.en.mp3",
+    "animalId": "smilodon",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Smilodon English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "smilodon:audio/narration.zh-CN.mp3",
+    "animalId": "smilodon",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Smilodon Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "smilodon:backgrounds/landscape.webp",
+    "animalId": "smilodon",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Smilodon habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "smilodon:backgrounds/portrait.webp",
+    "animalId": "smilodon",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Smilodon habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "smilodon:images/poster-portrait.webp",
+    "animalId": "smilodon",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Smilodon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "smilodon:images/poster.webp",
+    "animalId": "smilodon",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Smilodon gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "smilodon:images/thumbnail.webp",
+    "animalId": "smilodon",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Smilodon collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "smilodon:model/model.glb",
+    "animalId": "smilodon",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Smilodon 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/smilodon/phase4-smooth-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {
@@ -5351,6 +6933,119 @@ export const credits = [
       "Reweighted the integrated outer lower-jaw skin and split the shared mouth lining between head and jaw, with smooth hinge and mouth-edge transitions so the skin, lower teeth, and tongue remain together throughout both opening-and-closing pulses.",
       "Matched both 33-vertex hip seam rings to the torso spine weights, then blended each upper leg back to its stationary leg bone over 0.16 model units so the hips remain closed while both feet stay planted.",
       "Normalized the Blender export to one closed-loop Idle clip with ten rotation-only channels, then validator-checked and reviewed the derivative in the shared museum viewer."
+    ]
+  },
+  {
+    "id": "velociraptor:audio/narration.en.mp3",
+    "animalId": "velociraptor",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Velociraptor English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "velociraptor:audio/narration.zh-CN.mp3",
+    "animalId": "velociraptor",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Velociraptor Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Museum narration by Leon Made This using the Serena voice.",
+    "modifications": [
+      "Generated offline using the project script and encoded the recording as MP3."
+    ]
+  },
+  {
+    "id": "velociraptor:backgrounds/landscape.webp",
+    "animalId": "velociraptor",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Velociraptor habitat, landscape",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "velociraptor:backgrounds/portrait.webp",
+    "animalId": "velociraptor",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Velociraptor habitat, portrait",
+    "author": "OpenAI ImageGen",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Habitat illustration generated for Leon Made This.",
+    "modifications": [
+      "Prepared a WebP of the independently composed habitat illustration."
+    ]
+  },
+  {
+    "id": "velociraptor:images/poster-portrait.webp",
+    "animalId": "velociraptor",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Velociraptor gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees for the transparent portrait poster."
+    ]
+  },
+  {
+    "id": "velociraptor:images/poster.webp",
+    "animalId": "velociraptor",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "Velociraptor gallery poster",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees for the transparent landscape poster."
+    ]
+  },
+  {
+    "id": "velociraptor:images/thumbnail.webp",
+    "animalId": "velociraptor",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "Velociraptor collection card",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.",
+    "modifications": [
+      "Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees and composited the model over its landscape habitat."
+    ]
+  },
+  {
+    "id": "velociraptor:model/model.glb",
+    "animalId": "velociraptor",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Velociraptor 3D model",
+    "author": "Leon Made This / s010s",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/velociraptor/phase3-metric-yaw-20261126/model.glb",
+    "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
+    "modifications": [
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
     ]
   },
   {

@@ -134,6 +134,11 @@ ${records}`
     ? readFileSync(resolve('src/scale-encounter/audio/sky-additions/RIGHTS.md'), 'utf8')
     : ''
 
+  const museumComparisonRights = packages.some(({ definition }) =>
+    definition.id === 'velociraptor' && (includeCompleteDrafts || definition.status === 'published'))
+    ? readFileSync(resolve('src/scale-encounter/audio/museum-additions/RIGHTS.md'), 'utf8')
+    : ''
+
   return `# Third-party notices
 
 This file is generated from the typed animal-package provenance records by
@@ -171,5 +176,5 @@ content, contributions, and Brand Assets follow the separate scopes in
   and encoded as Ogg Vorbis. Runtime SHA-256:
   \`79d427b3d82a6d73b560eb01f3b62ba1b014b718b2ff68724aee446e7d1c497d\`.
 
-${sections}${additionalComparisonRights ? `\n\n${additionalComparisonRights}` : ''}${skyComparisonRights ? `\n\n${skyComparisonRights}` : ''}`.trimEnd() + '\n'
+${sections}${additionalComparisonRights ? `\n\n${additionalComparisonRights}` : ''}${skyComparisonRights ? `\n\n${skyComparisonRights}` : ''}${museumComparisonRights ? `\n\n${museumComparisonRights}` : ''}`.trimEnd() + '\n'
 }

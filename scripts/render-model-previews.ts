@@ -33,23 +33,22 @@ const animalIds = await resolveRequestedAnimalIds(
 )
 
 let server: ViteDevServer | undefined
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: !arguments_.includes('--headed') })
 
 try {
   server = await createServer({
     configFile: resolve(repositoryRoot, 'vite.config.ts'),
     mode: target === 'review' ? 'review' : 'model-still',
+    ...(target === 'production' && process.env.MUSEUM_RELEASE_CANDIDATE === '1'
+      ? { define: { __MUSEUM_RELEASE_CANDIDATE__: 'true' } }
+      : {}),
     server: {
       host: '127.0.0.1',
       port: 0,
       strictPort: false,
-      watch: {
-        ignored: [
-          '**/images/preview-*.webp',
-          '**/model-preview.manifest.json',
-          '**/assets/review-generated/model-previews/**',
-        ],
-      },
+      // Keep the loaded model stable while other exhibits are being prepared.
+      watch: null,
+      hmr: false,
     },
   })
   await server.listen()
@@ -68,6 +67,8 @@ try {
   const page = await context.newPage()
 
   for (const animalId of animalIds) {
+    const modelPath = modelPreviewSourceModel(target, animalId)
+    const sourceModel = await fileFingerprint(modelPath)
     const firstProfile = modelPreviewProfiles[0]
     await page.setViewportSize({
       width: firstProfile.referenceWidth,
@@ -89,6 +90,7 @@ try {
         html,
         body,
         #root,
+        .museum-page,
         .museum-experience,
         .stage-panel,
         .viewer-stage,
@@ -134,18 +136,19 @@ try {
             ?.getAttribute('data-preview-profile') === expectedProfile,
         profile.key,
       )
-      const frozen = await page
-        .locator('.viewer-canvas')
-        .evaluate(
-          (canvas: HTMLCanvasElement & {
-            __museumReviewSetAnimationTime?: (time: number | null) => boolean
-          }) => canvas.__museumReviewSetAnimationTime?.(0) ?? false,
-        )
-      if (!frozen) {
-        throw new Error(
-          `${animalId}: deterministic first-frame hook is unavailable.`,
-        )
-      }
+      await page.waitForFunction((id) => {
+        const canvas = document.querySelector<HTMLCanvasElement>('.viewer-canvas') as
+          | (HTMLCanvasElement & { __museumReviewSetAnimationTime?: (time: number) => boolean })
+          | null
+        return document.querySelector('#museum-experience')?.getAttribute('data-ready-animal-id') === id &&
+          canvas?.__museumReviewSetAnimationTime?.(0)
+      }, animalId, { timeout: 60_000 }).catch(async (cause: unknown) => {
+        const diagnostic = await page.locator('.viewer-canvas').evaluate((canvas: HTMLCanvasElement) => ({
+          state: { ...canvas.dataset },
+          hasFreezeHook: '__museumReviewSetAnimationTime' in canvas,
+        })).catch(() => 'Canvas unavailable.')
+        throw new Error(`${animalId}: could not freeze the rendered model: ${JSON.stringify(diagnostic)}`, { cause })
+      })
       await page.waitForFunction(() => {
         const canvas = document.querySelector<HTMLCanvasElement>('.viewer-canvas')
         const compositionFrame = document.querySelector<HTMLElement>(
@@ -187,6 +190,10 @@ try {
         .resize(profile.width, profile.height, { fit: 'fill' })
         .webp({ effort: 6, lossless: true })
         .toBuffer()
+      const image = sharp(encoded)
+      if (!(await image.metadata()).hasAlpha || (await image.stats()).channels[3]?.min !== 0) {
+        throw new Error(`${animalId}/${profile.fileName}: the model capture has an opaque background.`)
+      }
       const outputPath = resolve(outputDirectory, profile.fileName)
       await writeFile(outputPath, encoded)
       profileEntries.push([
@@ -204,15 +211,16 @@ try {
     if (!presentationSignature) {
       throw new Error(`${animalId}: no previews were generated.`)
     }
+    if ((await fileFingerprint(modelPath)).sha256 !== sourceModel.sha256) {
+      throw new Error(`${animalId}: the source model changed during capture. Regenerate these profiles.`)
+    }
     const manifest: ModelPreviewManifest = {
       animalId,
       contractVersion: MODEL_PREVIEW_CONTRACT_VERSION,
       generatedAt: new Date().toISOString(),
       presentationSignature,
       profiles: Object.fromEntries(profileEntries) as ModelPreviewManifest['profiles'],
-      sourceModel: await fileFingerprint(
-        modelPreviewSourceModel(target, animalId),
-      ),
+      sourceModel,
       target,
     }
     await writeFile(

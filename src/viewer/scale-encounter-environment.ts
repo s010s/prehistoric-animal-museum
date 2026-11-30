@@ -141,6 +141,8 @@ export interface ScaleEncounterEnvironment {
   readonly environmentMap?: Texture | null
   readonly fog: Fog | FogExp2 | null
   readonly groundHeightAtWorld?: (x: number, z: number) => number
+  /** On a near-bank terrace, visitors stay on the positive-Z side of this edge. */
+  readonly nearBankEdgeZ?: (worldX: number) => number
   readonly ownsLighting: boolean
   readonly panoramaTexture: Texture | null
   readonly root: Group

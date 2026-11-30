@@ -1,0 +1,851 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-publication-authorization",
+  "scope": "owner-publication-authorized",
+  "owner": "Leon",
+  "recordedOn": "2026-12-01",
+  "action": "public-distribution",
+  "completeListening": "unverified",
+  "tracks": [
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/velociraptor/audio/narration.zh-CN.mp3",
+      "sha256": "db054415c42d507c023285d639c14ade050af6e4bd058c9da540eb5bd3ff9500"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "d58e09243782f09a9baf1e044e436e394fe2767fc924d7752fcf50ce4b72e08b",
+      "assetPath": "src/scale-encounter/audio/museum-additions/velociraptor/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "12639842b9664157d6c7eecbbf7466a7d562fc1b55e115237aa8946922963e46",
+      "assetPath": "src/scale-encounter/audio/museum-additions/velociraptor/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "34bc1220a449da1d396a979fa52b0c3976c776e6f5dd3310b0d70ee256671c9d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/velociraptor/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/velociraptor/audio/narration.en.mp3",
+      "sha256": "a8454e39bf9e763282092324458e8e4e2e97c326d5158164c24c692ea40ec59d"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "202ec301aaae19398e57d2484e5fb4918ef9dba3eacc735ef258ea4350b69e5a",
+      "assetPath": "src/scale-encounter/audio/museum-additions/velociraptor/intro.en.mp3"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "65d56c3672bb7f45be56ec919f8977ed1baec449fccfd5ec4b1a7651c122611a",
+      "assetPath": "src/scale-encounter/audio/museum-additions/velociraptor/transition.en.mp3"
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "64d7da2537d3495532362f70db952633b401c13106ac2ba627fd1bdb4bc4b226",
+      "assetPath": "src/scale-encounter/audio/museum-additions/velociraptor/arrival.en.mp3"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/iguanodon/audio/narration.zh-CN.mp3",
+      "sha256": "834f304de9d1301f310945a2d19f62c941d32f2ab8be9396bc94851e335f8369"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "5b0be89b7e9037d2974e82ace23a5e1fa39b76ad9f28925cddd9998545174d9d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/iguanodon/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "206c8ab4db3f59ba2e586ae58f83f25f1419d32beaf5d6e54002058800f9eb4d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/iguanodon/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "a348cc39d187d37b7a2fc714baf468e95d9f31e4871dc2a61e76659834fa0a03",
+      "assetPath": "src/scale-encounter/audio/museum-additions/iguanodon/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/iguanodon/audio/narration.en.mp3",
+      "sha256": "8448a967627e39dfda01d927d85c616bc68ab8abe30126dd087f1f88ac1a07a4"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "135a4be14c96f31c5acd233c05013b42dcd1b207cb33b8fde474f1c33950df8b",
+      "assetPath": "src/scale-encounter/audio/museum-additions/iguanodon/intro.en.mp3"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "3f3caad382cff2c58882374eaa4fdce8f34e1c15505a9ab78a576f29e8fa8378",
+      "assetPath": "src/scale-encounter/audio/museum-additions/iguanodon/transition.en.mp3"
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "5f0c731e68b5cda306eb8d4066b659a3fbda63adfe2abb5677b4fbb103273f53",
+      "assetPath": "src/scale-encounter/audio/museum-additions/iguanodon/arrival.en.mp3"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/brachiosaurus/audio/narration.zh-CN.mp3",
+      "sha256": "3e7411714a577a2976123954e468f2e2e4ad71121655a9770370e3f62693f980"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "bd4b1a578551185c12f8ce4fe689ee280845af5ccb134757ca218d6828475949",
+      "assetPath": "src/scale-encounter/audio/museum-additions/brachiosaurus/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "e0de604049c1576773f67b95cde9484618e9be7ea145a522f0e8d173047f5fb4",
+      "assetPath": "src/scale-encounter/audio/museum-additions/brachiosaurus/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "9cc4a49ec8c340ea44dc59e7111832c223338bfa167979a4ecf5e237172767a0",
+      "assetPath": "src/scale-encounter/audio/museum-additions/brachiosaurus/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/brachiosaurus/audio/narration.en.mp3",
+      "sha256": "3868c61611deabdf956738b35de9e7bf661a339d82fd414b1908962146ea3708"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "0b6c178c09b121654ef1069e3fc97ee9c600e7981c16809f4f54b52ac3bb49d7",
+      "assetPath": "src/scale-encounter/audio/museum-additions/brachiosaurus/intro.en.mp3"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "e898d1e150a9252616f728b58910faad778e0280085e558adc443f8c9b7b2dcd",
+      "assetPath": "src/scale-encounter/audio/museum-additions/brachiosaurus/transition.en.mp3"
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "dd41c02e6774b3126e99f7571cadac36a83953dc44740078309114e1c9917ec0",
+      "assetPath": "src/scale-encounter/audio/museum-additions/brachiosaurus/arrival.en.mp3"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/protoceratops/audio/narration.zh-CN.mp3",
+      "sha256": "08a4b8efdbf07fde2e644839c28870646fe28bd74be1ebbb72db89243c191290"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "2487bd864d3bbe1920eaa283a107cf05badf2215c8eb93685479579279ef3674",
+      "assetPath": "src/scale-encounter/audio/museum-additions/protoceratops/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "516688297225b205424fc30d63dc96c0e1114a6079a56e19b3c3a08c361da293",
+      "assetPath": "src/scale-encounter/audio/museum-additions/protoceratops/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "4922337b5ca9e0deade9fc921e239cb500ef028156b78fd6be5af9a3d58caffd",
+      "assetPath": "src/scale-encounter/audio/museum-additions/protoceratops/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/protoceratops/audio/narration.en.mp3",
+      "sha256": "e4facae4d2fda77116b3da985f0d0886e7fafe4ebfefa28e559ff0fbfa088a58"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "e85d9d1347227c3cdd5a437a7c7409f049218b3a6014001124ada162e1e8aab9",
+      "assetPath": "src/scale-encounter/audio/museum-additions/protoceratops/intro.en.mp3"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "3d2d4edc71acc4252e1bbb712272771a14b717aa4974b9a8a450ab3bb4cd2b70",
+      "assetPath": "src/scale-encounter/audio/museum-additions/protoceratops/transition.en.mp3"
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "5f0ae9f8fa0963e16a091b7880bfd7cba0e74592f44dbaf93daec7151fdf90c1",
+      "assetPath": "src/scale-encounter/audio/museum-additions/protoceratops/arrival.en.mp3"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/oviraptor/audio/narration.zh-CN.mp3",
+      "sha256": "d7270186de8e1c31b8442c0785d73c30e2cfa54bd6c36bcae6289f2003778cfa"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "f37460445c49670059c425e4b64a5753598dad271ddfeb7c14f8dbd0fbf8d59b",
+      "assetPath": "src/scale-encounter/audio/museum-additions/oviraptor/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "81ef4dc2747283579bf6e5b1a8a6131052dbea560d80d3575385fc7f0bfdbc78",
+      "assetPath": "src/scale-encounter/audio/museum-additions/oviraptor/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "9c391e4fc9464611526cb7a8333e970bec606ae1ee375b85931eed1c66688d1a",
+      "assetPath": "src/scale-encounter/audio/museum-additions/oviraptor/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/oviraptor/audio/narration.en.mp3",
+      "sha256": "4184705a3d9cc7efc28bba5cfa89cdbd15d6a81ae191e064aff5f2b0e62730a7"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "a2a86cbcfd3b0c370f4744da1c67c47607dbce6c6d5201b193d954490b3cee3c",
+      "assetPath": "src/scale-encounter/audio/museum-additions/oviraptor/intro.en.mp3"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "7df19d7be6758f30f18b77ec59802d1f8146819a681880fe371aa8c1e6fa8dfd",
+      "assetPath": "src/scale-encounter/audio/museum-additions/oviraptor/transition.en.mp3"
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "c165c07e7b7fdd0bce98aa59cc97e85352677b16dfc15448244fac5e1ac59db5",
+      "assetPath": "src/scale-encounter/audio/museum-additions/oviraptor/arrival.en.mp3"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/smilodon/audio/narration.zh-CN.mp3",
+      "sha256": "507ba3864d4a0278d9a16d3e648aec6def195339b5d4b62ba6c8c78bf173edd8"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "c8a0fad667e9f78a4bb718fd8c29b1f960f06ca032c1c3c85391db5a78a997a6",
+      "assetPath": "src/scale-encounter/audio/museum-additions/smilodon/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "c55f762a34a67ff7b0d542f35324d8e1d5e63ebe59e6a157cbbf8ae4f056baa1",
+      "assetPath": "src/scale-encounter/audio/museum-additions/smilodon/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "18c4a222a87c646a4347dbbe88b7fc8f02788c3a40f9de34c9be36c7ea7f1ea8",
+      "assetPath": "src/scale-encounter/audio/museum-additions/smilodon/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/smilodon/audio/narration.en.mp3",
+      "sha256": "0657bbb695b644c6da5e549f9f0a35c68ec760139181364051650f3cfa0968b1"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "c7d24dbf69db834bfdf54dae6658d4c6fe5f7ce89adf83bb3faf8b36d013b87c",
+      "assetPath": "src/scale-encounter/audio/museum-additions/smilodon/intro.en.mp3"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "2b443b7b1564f754b4714fd468950f240c35d1b32fc09923f4dfcc8ffe487db4",
+      "assetPath": "src/scale-encounter/audio/museum-additions/smilodon/transition.en.mp3"
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "356383ab80de89a8bbb9a3e25090ba9eb230e8d822bdb3cff0cd077bb74196f4",
+      "assetPath": "src/scale-encounter/audio/museum-additions/smilodon/arrival.en.mp3"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/megatherium/audio/narration.zh-CN.mp3",
+      "sha256": "0a662d917e794a1f6d9f4b0dd61693a5b6cd98edb65bb6a351b125e9c3f68c99"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "83237691b12e057f73f48722400a67195c90ea9c403a919245fb183c538221de",
+      "assetPath": "src/scale-encounter/audio/museum-additions/megatherium/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "3eb5014fd9786aea1fd575646b037f5e17c0652ccdc0fab4cf11279e7c204e8a",
+      "assetPath": "src/scale-encounter/audio/museum-additions/megatherium/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "7bb9568d9a90f84442a06b908f336dbc27c23f6b87b46315d7af341f90d59886",
+      "assetPath": "src/scale-encounter/audio/museum-additions/megatherium/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/megatherium/audio/narration.en.mp3",
+      "sha256": "1f026b68e8c817e88e339b0b69037a76e021a7baea7b687b78c81ccd7689e7bf"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "2753150e8dead01e7e657bbfa2983606b085de569501148fbe5751e1164494e7",
+      "assetPath": "src/scale-encounter/audio/museum-additions/megatherium/intro.en.mp3"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "41c2c9adf9fea3fb06c37b5f2be878c48737d8c0a0dec82025561b5e8237bf1c",
+      "assetPath": "src/scale-encounter/audio/museum-additions/megatherium/transition.en.mp3"
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "888bc0736e92fe904849c653bbf66c81feff0adf2454bb7a345da9d5f6688242",
+      "assetPath": "src/scale-encounter/audio/museum-additions/megatherium/arrival.en.mp3"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/coelodonta/audio/narration.zh-CN.mp3",
+      "sha256": "e86c2a7be21614b0b650c038c29a00a6912aace1afb93b2aeecf31104ed316c6"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "07440f8cb21752ef7ceada507e85f0df654ff80d3c55f1556300e65a091a7b97",
+      "assetPath": "src/scale-encounter/audio/museum-additions/coelodonta/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "762dde42d83024fbc7e7aa9f393235edbf40f45493a1cdfeedf533178f7dbd53",
+      "assetPath": "src/scale-encounter/audio/museum-additions/coelodonta/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "2623f9fc7d0b3987331f55596955f71f396bf7fd78b23950db65404bbf44df96",
+      "assetPath": "src/scale-encounter/audio/museum-additions/coelodonta/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/coelodonta/audio/narration.en.mp3",
+      "sha256": "6746e5b77229e2d0c5cb4609a654f89fc79b711a3e3c1b3933a7e757cfe740de"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "4f31c474ff8d1a3c9a99345f9835cf609a58f8bb0108c154a7614b0cd0592c23",
+      "assetPath": "src/scale-encounter/audio/museum-additions/coelodonta/intro.en.mp3"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "923fa389449a96d4c6f0bd27181b9f68c36c8f6d9d459e8c036fd747706622e7",
+      "assetPath": "src/scale-encounter/audio/museum-additions/coelodonta/transition.en.mp3"
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "d4ae17809adb72d0120dca173471b60d395c6dd03c5d406c19cb86d7edb2ee3d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/coelodonta/arrival.en.mp3"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/pterodactylus/audio/narration.zh-CN.mp3",
+      "sha256": "6803048bcc346b2f90de329392463eff8503e5a90bde1a9548d31d6d762a13c5"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "5be32f53c40033d2f485ef377a8d0e291e28c6cd491911b8d9db330085a1cebe",
+      "assetPath": "src/scale-encounter/audio/museum-additions/pterodactylus/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "54c1d30e8e3669d7846caf24ac85843ce7bfce98ab0a7deb39f3fd55fdbb977f",
+      "assetPath": "src/scale-encounter/audio/museum-additions/pterodactylus/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "927d60b844797b820d0ebf1a822ece49b2058abdc92c25a8be02f88243346fa5",
+      "assetPath": "src/scale-encounter/audio/museum-additions/pterodactylus/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/pterodactylus/audio/narration.en.mp3",
+      "sha256": "4853c2f98c3a9645d82f13146cf48576603ef241292501172b957fc92925dc0c"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "b3543f5b9598f1d03805f718752b357f20a3ba8cf00355872d2636cbb0955d79",
+      "assetPath": "src/scale-encounter/audio/museum-additions/pterodactylus/intro.en.mp3"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "6c197c14d11b80c39b3f571e276b05ceed0a1ba59475cd6d7d8f5e8f5990d475",
+      "assetPath": "src/scale-encounter/audio/museum-additions/pterodactylus/transition.en.mp3"
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "f3c866bd95d206cb4981f446694be5e21aa86a6dd27d5ef54b2db8d9dc3a7c0d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/pterodactylus/arrival.en.mp3"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/microraptor/audio/narration.zh-CN.mp3",
+      "sha256": "d64246cbf63f1f8e81d9178c27480734552df109356847818a8634e2d6f67e6f"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "e8253b190ca951d573536a04cb56786e24e148f8f400a811e7cee089eb4911cf",
+      "assetPath": "src/scale-encounter/audio/museum-additions/microraptor/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "a6b867a0dce7d77476a43289a2703c31799a3fcc9a0d3e7bdad1110fb60c3733",
+      "assetPath": "src/scale-encounter/audio/museum-additions/microraptor/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "5e0cd8c5a3d4882dd23f7d298b475f4b2286d25d2fee896018d37c59c2d5f6aa",
+      "assetPath": "src/scale-encounter/audio/museum-additions/microraptor/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/microraptor/audio/narration.en.mp3",
+      "sha256": "05b202f67b155d4f14bbc857f3e041e75ad550dd47488e57beff74ed773755cc"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "cd57259d0eaeb919891ea427ae180ea0f1776d16116f8c945bf8a3c499554268",
+      "assetPath": "src/scale-encounter/audio/museum-additions/microraptor/intro.en.mp3"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "09a22d820e2657983f47f60b405c671ffd48763391fe39c72a1f8b94d95c1196",
+      "assetPath": "src/scale-encounter/audio/museum-additions/microraptor/transition.en.mp3"
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "130f64533c7c0f0a7acd9c423dfba94480bd24b76cc7a4c09df86e4739470002",
+      "assetPath": "src/scale-encounter/audio/museum-additions/microraptor/arrival.en.mp3"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/deinosuchus/audio/narration.zh-CN.mp3",
+      "sha256": "71979d6f103f95b58e4c3b5c010c2184f3bc0928da42eed4d9b82a5b51253bf7"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "4a45596d7d065ba581f1660210cb2676942d451be225c0721e6279c16aa2634d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/deinosuchus/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "b999c73a927e3a5ab3701163526130ec8ffa73cccf1931b7ed9946eeef20a449",
+      "assetPath": "src/scale-encounter/audio/museum-additions/deinosuchus/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "fc2789cda086ea110c78d273d2aa6d8c68b8d8322383c75ee8b9946cacd47731",
+      "assetPath": "src/scale-encounter/audio/museum-additions/deinosuchus/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/deinosuchus/audio/narration.en.mp3",
+      "sha256": "af8b3174f68d25fc22542ea61d0c96594d89cba07f10ddc85905be8bae82cb89"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "cb61612f99cde7a067536f3f8d83b4007233b77fb66be438069863114e03251d",
+      "assetPath": "src/scale-encounter/audio/museum-additions/deinosuchus/intro.en.mp3"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "f619c55b0f11c8b19f4a67b012d18bc3950a569206331f431c109470d6b9106f",
+      "assetPath": "src/scale-encounter/audio/museum-additions/deinosuchus/transition.en.mp3"
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "6f6435ea2da390d5c5042000e1e8592c4229018685793057cc30928fd2f458af",
+      "assetPath": "src/scale-encounter/audio/museum-additions/deinosuchus/arrival.en.mp3"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/dunkleosteus/audio/narration.zh-CN.mp3",
+      "sha256": "a989cb7af24f0d119d0c712a591d2b695c2dc001c9e6e217f0ae643ac34797f0"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "a8cd841d830c2188a49c04377480231f6fefa1ae8195fd2a3105a1021b9e38f4",
+      "assetPath": "src/scale-encounter/audio/museum-additions/dunkleosteus/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "242ff947893f0123e4d1d6442eef2610757d1e40b842266840729c5c8c8b23e3",
+      "assetPath": "src/scale-encounter/audio/museum-additions/dunkleosteus/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "53b63e9c36b3285797915a9290bd06b472391a33da07ede248a457dc178cc7b5",
+      "assetPath": "src/scale-encounter/audio/museum-additions/dunkleosteus/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/dunkleosteus/audio/narration.en.mp3",
+      "sha256": "94f95dd412902fe2f1f491f355ab342924c531b29720c74d7aecfe2cdd4523cd"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "32c27e9aa1c6ed7fc81e6a5733b21515300ff5154f4987897924e9b9bc7e5e19",
+      "assetPath": "src/scale-encounter/audio/museum-additions/dunkleosteus/intro.en.mp3"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "0af868bd4f95a9975e4f67c9f6b51a89969a7f5514ba488c657a2e198e158588",
+      "assetPath": "src/scale-encounter/audio/museum-additions/dunkleosteus/transition.en.mp3"
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "340470b8556821f9b8ed109951a58e5611ba453796eeb17c685b35ca599b5304",
+      "assetPath": "src/scale-encounter/audio/museum-additions/dunkleosteus/arrival.en.mp3"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/archelon/audio/narration.zh-CN.mp3",
+      "sha256": "3d107b4730c52d77abdf59909cbfb3f1b79a9cf07fc65cf3d2a03e6c83383a66"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "04f007e9b8f020d1df8d638906dcb3694fa406d1d75605ed86db6b4110a36841",
+      "assetPath": "src/scale-encounter/audio/museum-additions/archelon/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "08da3c8dac53acef61f23a0a3350714f89264f1e47f18d91122c14ffe44836de",
+      "assetPath": "src/scale-encounter/audio/museum-additions/archelon/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "bea3bbc847360564b810a97d9d20c88c2ed00c5fc72dee9481bf2d1aa5b4e8d3",
+      "assetPath": "src/scale-encounter/audio/museum-additions/archelon/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/archelon/audio/narration.en.mp3",
+      "sha256": "fc84c84976c03cd6a1bf30579d7b4313d53b7cf5296ce7c322869ef168b1a237"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "937dd9237f1386628f0dbff73ebb95e98ceb9dd63c922b3cecc55fb8d9e61415",
+      "assetPath": "src/scale-encounter/audio/museum-additions/archelon/intro.en.mp3"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "dd58573ae241fbacaf0c48e876669c09d407f950b2c2e8a6fc63709084499453",
+      "assetPath": "src/scale-encounter/audio/museum-additions/archelon/transition.en.mp3"
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "4f58583117c8d0d6b23dea0675f0dca28f0838b976b71fe746c8ee954b76b2f4",
+      "assetPath": "src/scale-encounter/audio/museum-additions/archelon/arrival.en.mp3"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/liopleurodon/audio/narration.zh-CN.mp3",
+      "sha256": "6cc18f0c90bf2cfca0023feb97bf00a43a52e381f6c8853411a89c29b53dc04e"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "55c1f5eb5c46462e5bd51df22d7434af84c5b31c97d75fbc04242023494561fc",
+      "assetPath": "src/scale-encounter/audio/museum-additions/liopleurodon/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "38f51cb7acc6d22f0cb909edd188ca54c7b81e69a7e0ba07ca426f34c9c74b63",
+      "assetPath": "src/scale-encounter/audio/museum-additions/liopleurodon/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "58457c91561e2827adc0082171c280763c71c284dcad6514011f70e99178fb5b",
+      "assetPath": "src/scale-encounter/audio/museum-additions/liopleurodon/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/liopleurodon/audio/narration.en.mp3",
+      "sha256": "c6880d8e8e78688b2a03060e1dada9c552e041e468bb84b295f818886c0397fb"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "03bcd9ee7639c4f154c93945e9f42218282abfcad2bebeb6dbcbb1b6c28f0271",
+      "assetPath": "src/scale-encounter/audio/museum-additions/liopleurodon/intro.en.mp3"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "3a21ed1a59c77d06377ad3f11394e8102e4139358da08420596ac17a960ef8de",
+      "assetPath": "src/scale-encounter/audio/museum-additions/liopleurodon/transition.en.mp3"
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "e3e77573acc2b7973f42e05be65a85f779ef0653ecc2b79617e4065d8502d7b3",
+      "assetPath": "src/scale-encounter/audio/museum-additions/liopleurodon/arrival.en.mp3"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/basilosaurus/audio/narration.zh-CN.mp3",
+      "sha256": "6c0769cab9577b4b0963c22538ccd190c1c2ef12ec88c79e94dc44c5a5422556"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "sha256": "9788367ea8a2350738dd41538edfc14ca142ecc8979606afcebadb8745e0f07b",
+      "assetPath": "src/scale-encounter/audio/museum-additions/basilosaurus/intro.zh-CN.mp3"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "sha256": "8a601fc1743bb39f96583f5d62e5a5f5987f6a9b9a5fbad1a3426e078dfa25c2",
+      "assetPath": "src/scale-encounter/audio/museum-additions/basilosaurus/transition.zh-CN.mp3"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "sha256": "17ed788a06d2984bb4c04cab716b0eff6d900202b87c7698b18839962aded889",
+      "assetPath": "src/scale-encounter/audio/museum-additions/basilosaurus/arrival.zh-CN.mp3"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "gallery",
+      "assetPath": "src/content/animals/basilosaurus/audio/narration.en.mp3",
+      "sha256": "9f75d123b1bedd5f3fd6e166c691741dcd5987a5071580bfd2bfbe67af276d27"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "intro",
+      "sha256": "bcd4d22c273e659a5e53caf9f208f030eb8baa3856a9bec9d8116f07128d8251",
+      "assetPath": "src/scale-encounter/audio/museum-additions/basilosaurus/intro.en.mp3"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "transition",
+      "sha256": "79eb08fbcc0a45ecb365813d08fe1bb41e9f66fb19ddda2a1770cca9e4f6ad65",
+      "assetPath": "src/scale-encounter/audio/museum-additions/basilosaurus/transition.en.mp3"
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "arrival",
+      "sha256": "c8309559030cf858fdf9ea029273f70df3262c0cfd01159b218f2a8dc0804c06",
+      "assetPath": "src/scale-encounter/audio/museum-additions/basilosaurus/arrival.en.mp3"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ function currentConnection(): NetworkInformationLike | undefined {
 
 /**
  * Every direct import is a separate Vite chunk. Calling this switch requests
- * only the selected theme; the other two preset modules remain untouched.
+ * only the selected theme; the other preset modules remain untouched.
  */
 export async function loadPreparedScaleEncounterLandBiome(
   themeId: ScaleEncounterProceduralLandBiomeThemeId,
@@ -32,6 +32,8 @@ export async function loadPreparedScaleEncounterLandBiome(
       return (await import('./gobi')).default
     case 'floodplain':
       return (await import('./floodplain')).default
+    case 'estuary-bank':
+      return (await import('./estuary-bank')).default
     case 'carboniferous-wetland-forest':
       return (await import('./carboniferous-wetland-forest')).default
   }

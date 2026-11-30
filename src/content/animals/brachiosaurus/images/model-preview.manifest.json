@@ -1,0 +1,55 @@
+{
+  "animalId": "brachiosaurus",
+  "contractVersion": 3,
+  "generatedAt": "2026-11-30T15:53:45.787Z",
+  "presentationSignature": "{\"contractVersion\":3,\"renderer\":{\"cameraFieldOfViewDegrees\":34,\"maxPixelRatio\":2},\"layout\":{\"coordinateSystem\":\"fixed-fullscreen-canvas+composition-frame-v1\",\"phonePortraitModelScale\":1.15,\"previewObjectFit\":\"contain\",\"referenceViewports\":[{\"key\":\"landscapeCompact\",\"width\":844,\"height\":390},{\"key\":\"desktopWide\",\"width\":1280,\"height\":720},{\"key\":\"phonePortraitCompact\",\"width\":360,\"height\":640},{\"key\":\"phonePortraitTall\",\"width\":390,\"height\":844},{\"key\":\"tabletPortrait\",\"width\":768,\"height\":1024},{\"key\":\"desktopStandard\",\"width\":1440,\"height\":900}]},\"animation\":{\"clip\":\"Idle\",\"loop\":\"repeat\",\"speed\":1},\"presentation\":{\"cameraLightScale\":1,\"horizontalOffset\":{\"landscape\":0,\"portrait\":0},\"initialYawDegrees\":22,\"preciseBounds\":true,\"safeAreaPadding\":{\"landscape\":0.13,\"portrait\":0.16},\"shadow\":{\"depthOffset\":0,\"depthScale\":1,\"horizontalOffset\":0,\"opacity\":0.3,\"scale\":0.62,\"yOffset\":0},\"toneMappingExposure\":1.1,\"verticalOffset\":{\"landscape\":0,\"portrait\":0}}}",
+  "profiles": {
+    "landscapeCompact": {
+      "bytes": 164106,
+      "fileName": "preview-landscape-compact.webp",
+      "height": 650,
+      "sha256": "2a3395a2e7e12a33ffa5e1bebe5afcd8393e8aa540a62a6203075de27615ac57",
+      "width": 1250
+    },
+    "desktopWide": {
+      "bytes": 178894,
+      "fileName": "preview-desktop-wide.webp",
+      "height": 800,
+      "sha256": "a8fa6a8912ca9d8d12891040514dafcbb9b95edfd98abcd8f5307ef07ba0d536",
+      "width": 1200
+    },
+    "phonePortraitCompact": {
+      "bytes": 102174,
+      "fileName": "preview-phone-compact.webp",
+      "height": 1000,
+      "sha256": "5727f75a68e18817008af0e917580c23bb9e3946ea22c358bddc01dd900d10e1",
+      "width": 875
+    },
+    "phonePortraitTall": {
+      "bytes": 71452,
+      "fileName": "preview-phone-tall.webp",
+      "height": 1000,
+      "sha256": "58709ace13395cb2d8cb6672b862f90cf6d992d7fadbc6c66deb88c7cb4fbc74",
+      "width": 640
+    },
+    "tabletPortrait": {
+      "bytes": 103044,
+      "fileName": "preview-tablet-portrait.webp",
+      "height": 960,
+      "sha256": "b6da9d31bbd97ef43b23c2fb668266056888dfb3205a818656309c4639f8ea32",
+      "width": 900
+    },
+    "desktopStandard": {
+      "bytes": 185576,
+      "fileName": "preview-desktop-standard.webp",
+      "height": 960,
+      "sha256": "4be47b0c2dc9afa25f5b0150d97c1f45f64ae1d572124d656a0368098e8f7929",
+      "width": 1200
+    }
+  },
+  "sourceModel": {
+    "bytes": 6617412,
+    "sha256": "621fb3b5252d18e856632221a3917b75e67d09bfdff351e51ca95c9b7ab9fe9c"
+  },
+  "target": "production"
+}

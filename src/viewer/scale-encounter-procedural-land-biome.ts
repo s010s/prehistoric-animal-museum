@@ -94,6 +94,9 @@ function channelHalfWidth(
   if (profile === 'gobi-braided-basin') {
     return 7.5 + 3.6 * Math.exp(-(((longitudinal + 18) / 24) ** 2))
   }
+  if (profile === 'cretaceous-estuary-bank') {
+    return 12.25 + 1.3 * Math.cos(longitudinal * 0.042)
+  }
   return 5.5 + (Math.cos(longitudinal * 0.043) + 1) * 2.4
 }
 
@@ -112,6 +115,19 @@ function gobiRiverCentreZ(x: number): number {
     + 5 * Math.exp(-(((x - 24) / 20) ** 2))
 }
 
+function riverCentreZ(
+  profile: ScaleEncounterPreparedLandBiome['profile'],
+  x: number,
+): number {
+  if (profile === 'gobi-braided-basin') return gobiRiverCentreZ(x)
+  if (profile === 'cretaceous-estuary-bank') {
+    // The comparison camera and observer stay on the dry terrace in front
+    // of the animal. The near waterline runs beyond the far side of both.
+    return -19 + 1.4 * Math.sin(x * 0.043) + 0.65 * Math.tanh(x / 30)
+  }
+  return floodplainRiverCentreZ(x)
+}
+
 function channelCoordinates(
   profile: ScaleEncounterPreparedLandBiome['profile'],
   longitudinal: number,
@@ -120,7 +136,7 @@ function channelCoordinates(
   if (profile !== 'carboniferous-coal-swamp') {
     return {
       x: longitudinal,
-      z: (profile === 'gobi-braided-basin' ? gobiRiverCentreZ(longitudinal) : floodplainRiverCentreZ(longitudinal)) + lateral,
+      z: riverCentreZ(profile, longitudinal) + lateral,
     }
   }
   return {
@@ -134,11 +150,9 @@ function channelDistanceAt(
   x: number,
   z: number,
 ): number {
-  return profile === 'kayenta-seasonal-floodplain'
-    ? Math.abs(z - floodplainRiverCentreZ(x))
-    : profile === 'gobi-braided-basin'
-      ? Math.abs(z - gobiRiverCentreZ(x))
-    : Math.abs(x - channelCentreX(profile, z))
+  return profile === 'carboniferous-coal-swamp'
+    ? Math.abs(x - channelCentreX(profile, z))
+    : Math.abs(z - riverCentreZ(profile, x))
 }
 
 function wetlandPoolInfluenceAt(x: number, z: number): number {
@@ -207,7 +221,7 @@ function createHeightSampler(
       return terrace * (1 - channel) - 0.68 * channel
     }
 
-    if (biome.profile === 'kayenta-seasonal-floodplain') {
+    if (biome.profile === 'kayenta-seasonal-floodplain' || biome.profile === 'cretaceous-estuary-bank') {
       const channelDistance = channelDistanceAt(biome.profile, x, z)
       const channel = 1 - smoothstep(0.35, 1,
         channelDistance / (channelHalfWidth(biome.profile, x) + 2.5),
@@ -253,7 +267,7 @@ function terrainColourAt(
   if (biome.profile === 'gobi-braided-basin') {
     const swale = Math.abs(z - (-36 + Math.sin(x * 0.017) * 19))
     if (swale < 17) result.lerp(dark, (1 - swale / 17) * 0.28)
-  } else if (biome.profile === 'kayenta-seasonal-floodplain') {
+  } else if (biome.profile === 'kayenta-seasonal-floodplain' || biome.profile === 'cretaceous-estuary-bank') {
     const channel = channelDistanceAt(biome.profile, x, z)
     const longitudinal = x
     const width = channelHalfWidth(biome.profile, longitudinal) + 3.5
@@ -2448,7 +2462,7 @@ export function createScaleEncounterProceduralLandBiome(
   let waterNormalTexture: DataTexture | null = null
   if (biome.profile !== 'carboniferous-coal-swamp' && biome.palette.water) {
     river = createRiverWater(heightAtWorld,
-      biome.profile === 'gobi-braided-basin' ? gobiRiverCentreZ : floodplainRiverCentreZ,
+      x => riverCentreZ(biome.profile, x),
       waterLevelFor(biome),
     )
     river.name = `scale-encounter-${biome.themeId}-seasonal-channel-water`
@@ -2505,7 +2519,7 @@ export function createScaleEncounterProceduralLandBiome(
       options.matureTreeAtlas,
     )
   }
-  if (biome.profile === 'gobi-braided-basin' && options.matureTreeAtlas) {
+  if ((biome.profile === 'gobi-braided-basin' || biome.profile === 'cretaceous-estuary-bank') && options.matureTreeAtlas) {
     addFloodplainRiparianWoodland(root, biome, options.ecologyDensity, heightAtWorld, options.matureTreeAtlas)
   }
   if (
@@ -2641,6 +2655,10 @@ export function createScaleEncounterProceduralLandBiome(
       biome.atmosphere.fogFarMeters,
     ),
     groundHeightAtWorld: heightAtWorld,
+    ...(biome.profile === 'cretaceous-estuary-bank' ? {
+      nearBankEdgeZ: (x: number) =>
+        riverCentreZ(biome.profile, x) + channelHalfWidth(biome.profile, x),
+    } : {}),
     ownsLighting: true,
     panoramaTexture,
     root,

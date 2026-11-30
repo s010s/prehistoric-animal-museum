@@ -1,0 +1,1983 @@
+{
+  "schemaVersion": 1,
+  "engine": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+  "speaker": "Serena",
+  "humanReviewStatus": "pending",
+  "tracks": [
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/velociraptor/intro.zh-CN.mp3",
+      "script": "伶盗龙连尾巴一起量，差不多一米八。",
+      "sha256": "d58e09243782f09a9baf1e044e436e394fe2767fc924d7752fcf50ce4b72e08b",
+      "durationMs": 3166,
+      "masterSha256": "d1c30711627766aebd3e05252039284a11cdfa554b51e04f295b5fd67cea540c",
+      "sampleRange": null,
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/velociraptor/transition.zh-CN.mp3",
+      "script": "我们走到侧面，看看它的尾巴占了多少。",
+      "sha256": "12639842b9664157d6c7eecbbf7466a7d562fc1b55e115237aa8946922963e46",
+      "durationMs": 3372,
+      "masterSha256": "83755a7857d3b889e6479abe025a5fa18d01aa5bc6ada771eb3e458294451f3e",
+      "sampleRange": [
+        204913,
+        366777
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/velociraptor/arrival.zh-CN.mp3",
+      "script": "现在看脚。那根弯爪翘在其他脚趾上方。",
+      "sha256": "34bc1220a449da1d396a979fa52b0c3976c776e6f5dd3310b0d70ee256671c9d",
+      "durationMs": 3975,
+      "masterSha256": "83755a7857d3b889e6479abe025a5fa18d01aa5bc6ada771eb3e458294451f3e",
+      "sampleRange": [
+        366777,
+        557576
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/velociraptor/intro.en.mp3",
+      "script": "Velociraptor is about one point eight metres from nose to tail.",
+      "sha256": "202ec301aaae19398e57d2484e5fb4918ef9dba3eacc735ef258ea4350b69e5a",
+      "durationMs": 4407,
+      "masterSha256": "73c7185721dc4475815da7d5eb771ceaf4d0c764a869b8bd7ab94236745426b8",
+      "sampleRange": [
+        0,
+        211541
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/velociraptor/transition.en.mp3",
+      "script": "Move to its side to see how much of that length is tail.",
+      "sha256": "65d56c3672bb7f45be56ec919f8977ed1baec449fccfd5ec4b1a7651c122611a",
+      "durationMs": 3692,
+      "masterSha256": "73c7185721dc4475815da7d5eb771ceaf4d0c764a869b8bd7ab94236745426b8",
+      "sampleRange": [
+        211541,
+        388739
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "velociraptor",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/velociraptor/arrival.en.mp3",
+      "script": "Notice how the curved claw sits above the other toes.",
+      "sha256": "64d7da2537d3495532362f70db952633b401c13106ac2ba627fd1bdb4bc4b226",
+      "durationMs": 3646,
+      "masterSha256": "73c7185721dc4475815da7d5eb771ceaf4d0c764a869b8bd7ab94236745426b8",
+      "sampleRange": [
+        388739,
+        563768
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/iguanodon/intro.zh-CN.mp3",
+      "script": "这只禽龙从头到尾约十米长。",
+      "sha256": "5b0be89b7e9037d2974e82ace23a5e1fa39b76ad9f28925cddd9998545174d9d",
+      "durationMs": 2915,
+      "masterSha256": "097561ff3051600f80bc708856e3ec182eeae953eb138badf204cd1692eff0f8",
+      "sampleRange": [
+        0,
+        139921
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/iguanodon/transition.zh-CN.mp3",
+      "script": "沿着它身体的侧面过去，前腿会越来越清楚。",
+      "sha256": "206c8ab4db3f59ba2e586ae58f83f25f1419d32beaf5d6e54002058800f9eb4d",
+      "durationMs": 4130,
+      "masterSha256": "097561ff3051600f80bc708856e3ec182eeae953eb138badf204cd1692eff0f8",
+      "sampleRange": [
+        139921,
+        338175
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/iguanodon/arrival.zh-CN.mp3",
+      "script": "你能在它的手掌旁找到那根拇指刺吗？",
+      "sha256": "a348cc39d187d37b7a2fc714baf468e95d9f31e4871dc2a61e76659834fa0a03",
+      "durationMs": 3577,
+      "masterSha256": "097561ff3051600f80bc708856e3ec182eeae953eb138badf204cd1692eff0f8",
+      "sampleRange": [
+        338175,
+        509882
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/iguanodon/intro.en.mp3",
+      "script": "This Iguanodon measures about ten metres from nose to tail.",
+      "sha256": "135a4be14c96f31c5acd233c05013b42dcd1b207cb33b8fde474f1c33950df8b",
+      "durationMs": 5258,
+      "masterSha256": "fae034296d0b8b954aa27880ae581101d9727e1bc031b0351b109204ffbbf59d",
+      "sampleRange": [
+        0,
+        252406
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/iguanodon/transition.en.mp3",
+      "script": "As we move beside it, the front legs come into view.",
+      "sha256": "3f3caad382cff2c58882374eaa4fdce8f34e1c15505a9ab78a576f29e8fa8378",
+      "durationMs": 4277,
+      "masterSha256": "fae034296d0b8b954aa27880ae581101d9727e1bc031b0351b109204ffbbf59d",
+      "sampleRange": [
+        252406,
+        457683
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "iguanodon",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/iguanodon/arrival.en.mp3",
+      "script": "Can you find the thumb spike on the inside of its hand?",
+      "sha256": "5f0c731e68b5cda306eb8d4066b659a3fbda63adfe2abb5677b4fbb103273f53",
+      "durationMs": 4027,
+      "masterSha256": "fae034296d0b8b954aa27880ae581101d9727e1bc031b0351b109204ffbbf59d",
+      "sampleRange": [
+        457683,
+        650972
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/brachiosaurus/intro.zh-CN.mp3",
+      "script": "腕龙从头到尾大约二十一米。",
+      "sha256": "bd4b1a578551185c12f8ce4fe689ee280845af5ccb134757ca218d6828475949",
+      "durationMs": 4768,
+      "masterSha256": "05a5bd4683b563edb0ac06264f8c1ff4aadee4a258349f8bd5574f5c9d2ce59e",
+      "sampleRange": [
+        0,
+        228849
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/brachiosaurus/transition.zh-CN.mp3",
+      "script": "先看脚，再把目光往上抬。",
+      "sha256": "e0de604049c1576773f67b95cde9484618e9be7ea145a522f0e8d173047f5fb4",
+      "durationMs": 3671,
+      "masterSha256": "05a5bd4683b563edb0ac06264f8c1ff4aadee4a258349f8bd5574f5c9d2ce59e",
+      "sampleRange": [
+        228849,
+        405037
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/brachiosaurus/arrival.zh-CN.mp3",
+      "script": "它的肩比臀部高，你找到前腿的最上端了吗？",
+      "sha256": "9cc4a49ec8c340ea44dc59e7111832c223338bfa167979a4ecf5e237172767a0",
+      "durationMs": 5141,
+      "masterSha256": "05a5bd4683b563edb0ac06264f8c1ff4aadee4a258349f8bd5574f5c9d2ce59e",
+      "sampleRange": [
+        405037,
+        651788
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/brachiosaurus/intro.en.mp3",
+      "script": "This Brachiosaurus is about twenty-one metres long.",
+      "sha256": "0b6c178c09b121654ef1069e3fc97ee9c600e7981c16809f4f54b52ac3bb49d7",
+      "durationMs": 4351,
+      "masterSha256": "c7738872facb7186ad10233ee35264365797274970a6366e9e9f184a0198575a",
+      "sampleRange": [
+        0,
+        208865
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/brachiosaurus/transition.en.mp3",
+      "script": "Start with its feet and slowly look up.",
+      "sha256": "e898d1e150a9252616f728b58910faad778e0280085e558adc443f8c9b7b2dcd",
+      "durationMs": 2921,
+      "masterSha256": "c7738872facb7186ad10233ee35264365797274970a6366e9e9f184a0198575a",
+      "sampleRange": [
+        208865,
+        349079
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "brachiosaurus",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/brachiosaurus/arrival.en.mp3",
+      "script": "Its shoulders are higher than its hips. See where the front legs reach the body?",
+      "sha256": "dd41c02e6774b3126e99f7571cadac36a83953dc44740078309114e1c9917ec0",
+      "durationMs": 5684,
+      "masterSha256": "c7738872facb7186ad10233ee35264365797274970a6366e9e9f184a0198575a",
+      "sampleRange": [
+        349079,
+        621908
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/protoceratops/intro.zh-CN.mp3",
+      "script": "原角龙的头和颈盾在大约一米八长的身体前端。",
+      "sha256": "2487bd864d3bbe1920eaa283a107cf05badf2215c8eb93685479579279ef3674",
+      "durationMs": 4607,
+      "masterSha256": "8e7017309c05fa071293594bdf7ce4251f7b8d8d947c73e3d79117f0d978c2df",
+      "sampleRange": [
+        0,
+        221118
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/protoceratops/transition.zh-CN.mp3",
+      "script": "往前挪一点，就能看清它脸旁的宽边。",
+      "sha256": "516688297225b205424fc30d63dc96c0e1114a6079a56e19b3c3a08c361da293",
+      "durationMs": 3589,
+      "masterSha256": "8e7017309c05fa071293594bdf7ce4251f7b8d8d947c73e3d79117f0d978c2df",
+      "sampleRange": [
+        221118,
+        393379
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/protoceratops/arrival.zh-CN.mp3",
+      "script": "现在从短喙看过去，颈盾在它头顶后面展开了。",
+      "sha256": "4922337b5ca9e0deade9fc921e239cb500ef028156b78fd6be5af9a3d58caffd",
+      "durationMs": 4139,
+      "masterSha256": "8e7017309c05fa071293594bdf7ce4251f7b8d8d947c73e3d79117f0d978c2df",
+      "sampleRange": [
+        393379,
+        592074
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/protoceratops/intro.en.mp3",
+      "script": "The head and frill sit at the front of this one-point-eight-metre animal.",
+      "sha256": "e85d9d1347227c3cdd5a437a7c7409f049218b3a6014001124ada162e1e8aab9",
+      "durationMs": 4959,
+      "masterSha256": "c859e0bb50395fbcc2cd3ac60ad74abb9d1f62eb1498104f909a93e56686671e",
+      "sampleRange": [
+        0,
+        238030
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/protoceratops/transition.en.mp3",
+      "script": "A little closer, and the wide edge of its frill comes into view.",
+      "sha256": "3d2d4edc71acc4252e1bbb712272771a14b717aa4974b9a8a450ab3bb4cd2b70",
+      "durationMs": 5087,
+      "masterSha256": "c859e0bb50395fbcc2cd3ac60ad74abb9d1f62eb1498104f909a93e56686671e",
+      "sampleRange": [
+        238030,
+        482205
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "protoceratops",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/protoceratops/arrival.en.mp3",
+      "script": "Follow its short beak back to where the frill opens out behind the head.",
+      "sha256": "5f0ae9f8fa0963e16a091b7880bfd7cba0e74592f44dbaf93daec7151fdf90c1",
+      "durationMs": 4971,
+      "masterSha256": "c859e0bb50395fbcc2cd3ac60ad74abb9d1f62eb1498104f909a93e56686671e",
+      "sampleRange": [
+        482205,
+        720830
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/oviraptor/intro.zh-CN.mp3",
+      "script": "这只窃蛋龙加上尾巴，约有一米八长。",
+      "sha256": "f37460445c49670059c425e4b64a5753598dad271ddfeb7c14f8dbd0fbf8d59b",
+      "durationMs": 3518,
+      "masterSha256": "606f60c79a8ffb1b4758f9b190dc0219cc08c9645730a425814b32bed6ab9940",
+      "sampleRange": [
+        0,
+        168878
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/oviraptor/transition.zh-CN.mp3",
+      "script": "一起靠近一点，看看它怎样把两条胳膊收在身体两侧。",
+      "sha256": "81ef4dc2747283579bf6e5b1a8a6131052dbea560d80d3575385fc7f0bfdbc78",
+      "durationMs": 5372,
+      "masterSha256": "606f60c79a8ffb1b4758f9b190dc0219cc08c9645730a425814b32bed6ab9940",
+      "sampleRange": [
+        168878,
+        426714
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/oviraptor/arrival.zh-CN.mp3",
+      "script": "喙的边缘光光的，你能看到它没有牙吗？",
+      "sha256": "9c391e4fc9464611526cb7a8333e970bec606ae1ee375b85931eed1c66688d1a",
+      "durationMs": 3671,
+      "masterSha256": "606f60c79a8ffb1b4758f9b190dc0219cc08c9645730a425814b32bed6ab9940",
+      "sampleRange": [
+        426714,
+        602944
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/oviraptor/intro.en.mp3",
+      "script": "Oviraptor is about one point eight metres long, tail included.",
+      "sha256": "a2a86cbcfd3b0c370f4744da1c67c47607dbce6c6d5201b193d954490b3cee3c",
+      "durationMs": 4888,
+      "masterSha256": "7fb0a0787e42cce3478519c241c07a600bd2c2d0701314775eb1a9f41dfd9bfc",
+      "sampleRange": [
+        0,
+        234644
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/oviraptor/transition.en.mp3",
+      "script": "Move a little closer and look for the arms tucked along its sides.",
+      "sha256": "7df19d7be6758f30f18b77ec59802d1f8146819a681880fe371aa8c1e6fa8dfd",
+      "durationMs": 4791,
+      "masterSha256": "7fb0a0787e42cce3478519c241c07a600bd2c2d0701314775eb1a9f41dfd9bfc",
+      "sampleRange": [
+        234644,
+        464609
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "oviraptor",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/oviraptor/arrival.en.mp3",
+      "script": "See the smooth edge of its short, toothless beak?",
+      "sha256": "c165c07e7b7fdd0bce98aa59cc97e85352677b16dfc15448244fac5e1ac59db5",
+      "durationMs": 3156,
+      "masterSha256": "7fb0a0787e42cce3478519c241c07a600bd2c2d0701314775eb1a9f41dfd9bfc",
+      "sampleRange": [
+        464609,
+        616114
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/smilodon/intro.zh-CN.mp3",
+      "script": "眼前这只大剑齿虎，鼻尖到尾尖约两米。",
+      "sha256": "c8a0fad667e9f78a4bb718fd8c29b1f960f06ca032c1c3c85391db5a78a997a6",
+      "durationMs": 4379,
+      "masterSha256": "3fc0e42ff265aebe73b4fd2ae0760eff3df091f0e7236191b06f0459183e2e7e",
+      "sampleRange": [
+        0,
+        210176
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/smilodon/transition.zh-CN.mp3",
+      "script": "我们在前腿旁停一下，看看它的肩有多宽。",
+      "sha256": "c55f762a34a67ff7b0d542f35324d8e1d5e63ebe59e6a157cbbf8ae4f056baa1",
+      "durationMs": 4145,
+      "masterSha256": "3fc0e42ff265aebe73b4fd2ae0760eff3df091f0e7236191b06f0459183e2e7e",
+      "sampleRange": [
+        210176,
+        409142
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/smilodon/arrival.zh-CN.mp3",
+      "script": "从侧面看，长牙像两片扁扁的小刀，牙尖朝下。",
+      "sha256": "18c4a222a87c646a4347dbbe88b7fc8f02788c3a40f9de34c9be36c7ea7f1ea8",
+      "durationMs": 5417,
+      "masterSha256": "3fc0e42ff265aebe73b4fd2ae0760eff3df091f0e7236191b06f0459183e2e7e",
+      "sampleRange": [
+        409142,
+        669172
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/smilodon/intro.en.mp3",
+      "script": "This large Smilodon is about two metres long in our reconstruction.",
+      "sha256": "c7d24dbf69db834bfdf54dae6658d4c6fe5f7ce89adf83bb3faf8b36d013b87c",
+      "durationMs": 4553,
+      "masterSha256": "2c42763ab9f80b29fa0690a00546fc987ea045a27cd3aada63a9bf6f499e0891",
+      "sampleRange": [
+        0,
+        218549
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/smilodon/transition.en.mp3",
+      "script": "Pause beside its front legs and notice how broad the shoulders are.",
+      "sha256": "2b443b7b1564f754b4714fd468950f240c35d1b32fc09923f4dfcc8ffe487db4",
+      "durationMs": 4395,
+      "masterSha256": "2c42763ab9f80b29fa0690a00546fc987ea045a27cd3aada63a9bf6f499e0891",
+      "sampleRange": [
+        218549,
+        429508
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "smilodon",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/smilodon/arrival.en.mp3",
+      "script": "From the side you can see the long teeth are flat, with their points facing down.",
+      "sha256": "356383ab80de89a8bbb9a3e25090ba9eb230e8d822bdb3cff0cd077bb74196f4",
+      "durationMs": 5503,
+      "masterSha256": "2c42763ab9f80b29fa0690a00546fc987ea045a27cd3aada63a9bf6f499e0891",
+      "sampleRange": [
+        429508,
+        693636
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/megatherium/intro.zh-CN.mp3",
+      "script": "这只大地懒从鼻尖到尾端约五米长。",
+      "sha256": "83237691b12e057f73f48722400a67195c90ea9c403a919245fb183c538221de",
+      "durationMs": 3430,
+      "masterSha256": "1d62d654a8f407924c5949e382426e25c517d0e5de50c7c1cec3ef5235027ba4",
+      "sampleRange": [
+        0,
+        164635
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/megatherium/transition.zh-CN.mp3",
+      "script": "它的身体抬起来了，我们可以从下面看到两只前脚。",
+      "sha256": "3eb5014fd9786aea1fd575646b037f5e17c0652ccdc0fab4cf11279e7c204e8a",
+      "durationMs": 4648,
+      "masterSha256": "1d62d654a8f407924c5949e382426e25c517d0e5de50c7c1cec3ef5235027ba4",
+      "sampleRange": [
+        164635,
+        387737
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/megatherium/arrival.zh-CN.mp3",
+      "script": "看脚尖的弯爪，再找找哪一段尾巴贴着地。",
+      "sha256": "7bb9568d9a90f84442a06b908f336dbc27c23f6b87b46315d7af341f90d59886",
+      "durationMs": 3772,
+      "masterSha256": "1d62d654a8f407924c5949e382426e25c517d0e5de50c7c1cec3ef5235027ba4",
+      "sampleRange": [
+        387737,
+        568816
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/megatherium/intro.en.mp3",
+      "script": "This giant ground sloth is about five metres from nose to tail.",
+      "sha256": "2753150e8dead01e7e657bbfa2983606b085de569501148fbe5751e1164494e7",
+      "durationMs": 4088,
+      "masterSha256": "29eebda5fd689f96613a6314f800cfcb677d3c387cc0a730bae336e4e3841a98",
+      "sampleRange": [
+        0,
+        196204
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/megatherium/transition.en.mp3",
+      "script": "With the body raised, we can look up at both front feet.",
+      "sha256": "41c2c9adf9fea3fb06c37b5f2be878c48737d8c0a0dec82025561b5e8237bf1c",
+      "durationMs": 4077,
+      "masterSha256": "29eebda5fd689f96613a6314f800cfcb677d3c387cc0a730bae336e4e3841a98",
+      "sampleRange": [
+        196204,
+        391909
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "megatherium",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/megatherium/arrival.en.mp3",
+      "script": "Notice the curved claws, then find the part of the tail resting on the ground.",
+      "sha256": "888bc0736e92fe904849c653bbf66c81feff0adf2454bb7a345da9d5f6688242",
+      "durationMs": 5116,
+      "masterSha256": "29eebda5fd689f96613a6314f800cfcb677d3c387cc0a730bae336e4e3841a98",
+      "sampleRange": [
+        391909,
+        637468
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/coelodonta/intro.zh-CN.mp3",
+      "script": "这只披毛犀约三米半长。",
+      "sha256": "07440f8cb21752ef7ceada507e85f0df654ff80d3c55f1556300e65a091a7b97",
+      "durationMs": 2434,
+      "masterSha256": "0db86b7e0412fe6a13f10921cc83f5b01b02e600bd728c1b516c6cb5c17a4897",
+      "sampleRange": [
+        0,
+        116839
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/coelodonta/transition.zh-CN.mp3",
+      "script": "朝肩膀这边走，能看到长毛在背上向下垂。",
+      "sha256": "762dde42d83024fbc7e7aa9f393235edbf40f45493a1cdfeedf533178f7dbd53",
+      "durationMs": 4274,
+      "masterSha256": "0db86b7e0412fe6a13f10921cc83f5b01b02e600bd728c1b516c6cb5c17a4897",
+      "sampleRange": [
+        116839,
+        321989
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/coelodonta/arrival.zh-CN.mp3",
+      "script": "它低着头。两根角里，你先看到哪一根？",
+      "sha256": "2623f9fc7d0b3987331f55596955f71f396bf7fd78b23950db65404bbf44df96",
+      "durationMs": 4111,
+      "masterSha256": "0db86b7e0412fe6a13f10921cc83f5b01b02e600bd728c1b516c6cb5c17a4897",
+      "sampleRange": [
+        321989,
+        519314
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/coelodonta/intro.en.mp3",
+      "script": "This woolly rhinoceros is about three and a half metres long.",
+      "sha256": "4f31c474ff8d1a3c9a99345f9835cf609a58f8bb0108c154a7614b0cd0592c23",
+      "durationMs": 4518,
+      "masterSha256": "b104b04843fcba58833dc4f36f21b4ea0ee2061d43c965f64a2b2c33b31d35d7",
+      "sampleRange": [
+        0,
+        216869
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/coelodonta/transition.en.mp3",
+      "script": "Move towards the shoulder to see the fur hanging from its back.",
+      "sha256": "923fa389449a96d4c6f0bd27181b9f68c36c8f6d9d459e8c036fd747706622e7",
+      "durationMs": 4657,
+      "masterSha256": "b104b04843fcba58833dc4f36f21b4ea0ee2061d43c965f64a2b2c33b31d35d7",
+      "sampleRange": [
+        216869,
+        440419
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "coelodonta",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/coelodonta/arrival.en.mp3",
+      "script": "Its head is low. Which of the two horns can you see first?",
+      "sha256": "d4ae17809adb72d0120dca173471b60d395c6dd03c5d406c19cb86d7edb2ee3d",
+      "durationMs": 3880,
+      "masterSha256": "b104b04843fcba58833dc4f36f21b4ea0ee2061d43c965f64a2b2c33b31d35d7",
+      "sampleRange": [
+        440419,
+        626670
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/pterodactylus/intro.zh-CN.mp3",
+      "script": "眼前这只翼手龙收着翅膀，显得很小。",
+      "sha256": "5be32f53c40033d2f485ef377a8d0e291e28c6cd491911b8d9db330085a1cebe",
+      "durationMs": 3965,
+      "masterSha256": "be9f52ede9af49f41793b194805f028006e61e5fd559bf46696d6e27d502995a",
+      "sampleRange": [
+        0,
+        190330
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/pterodactylus/transition.zh-CN.mp3",
+      "script": "靠近一点，看看它抬头时，两只前手怎样撑着地。",
+      "sha256": "54c1d30e8e3669d7846caf24ac85843ce7bfce98ab0a7deb39f3fd55fdbb977f",
+      "durationMs": 5686,
+      "masterSha256": "be9f52ede9af49f41793b194805f028006e61e5fd559bf46696d6e27d502995a",
+      "sampleRange": [
+        190330,
+        463253
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/pterodactylus/arrival.zh-CN.mp3",
+      "script": "从前手沿着翼膜往后看，能找到一根长长的翼指。",
+      "sha256": "927d60b844797b820d0ebf1a822ece49b2058abdc92c25a8be02f88243346fa5",
+      "durationMs": 5019,
+      "masterSha256": "be9f52ede9af49f41793b194805f028006e61e5fd559bf46696d6e27d502995a",
+      "sampleRange": [
+        463253,
+        704172
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/pterodactylus/intro.en.mp3",
+      "script": "With its wings folded, this Pterodactylus looks quite small.",
+      "sha256": "b3543f5b9598f1d03805f718752b357f20a3ba8cf00355872d2636cbb0955d79",
+      "durationMs": 4646,
+      "masterSha256": "23620d32d13598f7ab3db52deaa8c203b7ce012c808eacb4ebc399583f286372",
+      "sampleRange": [
+        0,
+        223010
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/pterodactylus/transition.en.mp3",
+      "script": "As we move closer, watch its front hands brace as it lifts its head.",
+      "sha256": "6c197c14d11b80c39b3f571e276b05ceed0a1ba59475cd6d7d8f5e8f5990d475",
+      "durationMs": 5535,
+      "masterSha256": "23620d32d13598f7ab3db52deaa8c203b7ce012c808eacb4ebc399583f286372",
+      "sampleRange": [
+        223010,
+        488694
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "pterodactylus",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/pterodactylus/arrival.en.mp3",
+      "script": "Follow the membrane back from the hand to find the long wing finger.",
+      "sha256": "f3c866bd95d206cb4981f446694be5e21aa86a6dd27d5ef54b2db8d9dc3a7c0d",
+      "durationMs": 5053,
+      "masterSha256": "23620d32d13598f7ab3db52deaa8c203b7ce012c808eacb4ebc399583f286372",
+      "sampleRange": [
+        488694,
+        731224
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/microraptor/intro.zh-CN.mp3",
+      "script": "小盗龙连尾巴一起量，大约八十厘米。",
+      "sha256": "e8253b190ca951d573536a04cb56786e24e148f8f400a811e7cee089eb4911cf",
+      "durationMs": 3888,
+      "masterSha256": "b9ad3507ebe94340e4243992954d099765715e798c442b1fa5a23739b66229ee",
+      "sampleRange": [
+        0,
+        186605
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/microraptor/transition.zh-CN.mp3",
+      "script": "等它把前肢张开，数一数展开了几片羽扇。",
+      "sha256": "a6b867a0dce7d77476a43289a2703c31799a3fcc9a0d3e7bdad1110fb60c3733",
+      "durationMs": 4147,
+      "masterSha256": "b9ad3507ebe94340e4243992954d099765715e798c442b1fa5a23739b66229ee",
+      "sampleRange": [
+        186605,
+        385667
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/microraptor/arrival.zh-CN.mp3",
+      "script": "往后腿看。前面的羽毛展开后，后腿的长羽也会伸出来。",
+      "sha256": "5e0cd8c5a3d4882dd23f7d298b475f4b2286d25d2fee896018d37c59c2d5f6aa",
+      "durationMs": 5344,
+      "masterSha256": "b9ad3507ebe94340e4243992954d099765715e798c442b1fa5a23739b66229ee",
+      "sampleRange": [
+        385667,
+        642182
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/microraptor/intro.en.mp3",
+      "script": "Microraptor is about eighty centimetres long, tail included.",
+      "sha256": "cd57259d0eaeb919891ea427ae180ea0f1776d16116f8c945bf8a3c499554268",
+      "durationMs": 4956,
+      "masterSha256": "e0791e0e0b5810f6a1672b15256dc53e14a939dc578c69004663323bce505460",
+      "sampleRange": [
+        0,
+        237908
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/microraptor/transition.en.mp3",
+      "script": "Watch both arms open and look for the fans of feathers.",
+      "sha256": "09a22d820e2657983f47f60b405c671ffd48763391fe39c72a1f8b94d95c1196",
+      "durationMs": 3992,
+      "masterSha256": "e0791e0e0b5810f6a1672b15256dc53e14a939dc578c69004663323bce505460",
+      "sampleRange": [
+        237908,
+        429518
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "microraptor",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/microraptor/arrival.en.mp3",
+      "script": "Look back at the legs. Their long feathers spread just after the ones on the arms.",
+      "sha256": "130f64533c7c0f0a7acd9c423dfba94480bd24b76cc7a4c09df86e4739470002",
+      "durationMs": 5918,
+      "masterSha256": "e0791e0e0b5810f6a1672b15256dc53e14a939dc578c69004663323bce505460",
+      "sampleRange": [
+        429518,
+        713580
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/deinosuchus/intro.zh-CN.mp3",
+      "script": "从恐鳄的吻尖开始量，到尾尖大约七米半。",
+      "sha256": "4a45596d7d065ba581f1660210cb2676942d451be225c0721e6279c16aa2634d",
+      "durationMs": 5268,
+      "masterSha256": "b5b48e7668df5be44386dccc9577ba6c1dc1e610ae06605422f62334947e7c12",
+      "sampleRange": null,
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/deinosuchus/transition.zh-CN.mp3",
+      "script": "我们沿着干岸走近一点。哪只前脚离你更近？",
+      "sha256": "b999c73a927e3a5ab3701163526130ec8ffa73cccf1931b7ed9946eeef20a449",
+      "durationMs": 4503,
+      "masterSha256": "c50ba63cde363b9e7438fc62f2d240a4eae029f50a68b90613262795089501fb",
+      "sampleRange": [
+        229790,
+        445931
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/deinosuchus/arrival.zh-CN.mp3",
+      "script": "从前脚往后看，背上一排排甲板一直伸到尾巴根。",
+      "sha256": "fc2789cda086ea110c78d273d2aa6d8c68b8d8322383c75ee8b9946cacd47731",
+      "durationMs": 4566,
+      "masterSha256": "c50ba63cde363b9e7438fc62f2d240a4eae029f50a68b90613262795089501fb",
+      "sampleRange": [
+        445931,
+        665082
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/deinosuchus/intro.en.mp3",
+      "script": "This Deinosuchus is about seven and a half metres from snout to tail.",
+      "sha256": "cb61612f99cde7a067536f3f8d83b4007233b77fb66be438069863114e03251d",
+      "durationMs": 4954,
+      "masterSha256": "d80f7e1eebda5d0d12713af6c3fabc8908353c37b4fe496864b72421c14d8d4f",
+      "sampleRange": [
+        0,
+        237810
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/deinosuchus/transition.en.mp3",
+      "script": "Let’s move a little closer along the bank. Which front foot is nearer to you?",
+      "sha256": "f619c55b0f11c8b19f4a67b012d18bc3950a569206331f431c109470d6b9106f",
+      "durationMs": 5588,
+      "masterSha256": "d80f7e1eebda5d0d12713af6c3fabc8908353c37b4fe496864b72421c14d8d4f",
+      "sampleRange": [
+        237810,
+        506030
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "deinosuchus",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/deinosuchus/arrival.en.mp3",
+      "script": "Look past its front foot at the rows of bony plates along its back.",
+      "sha256": "6f6435ea2da390d5c5042000e1e8592c4229018685793057cc30928fd2f458af",
+      "durationMs": 4660,
+      "masterSha256": "d80f7e1eebda5d0d12713af6c3fabc8908353c37b4fe496864b72421c14d8d4f",
+      "sampleRange": [
+        506030,
+        729720
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/dunkleosteus/intro.zh-CN.mp3",
+      "script": "这只邓氏鱼从头到尾约三米半长。",
+      "sha256": "a8cd841d830c2188a49c04377480231f6fefa1ae8195fd2a3105a1021b9e38f4",
+      "durationMs": 3036,
+      "masterSha256": "28f02527a6d2c99c02bf1e722bc3ee574c21dbb268f99c79293cd3e0f55f9a1f",
+      "sampleRange": [
+        0,
+        145748
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/dunkleosteus/transition.zh-CN.mp3",
+      "script": "游到侧面来，骨甲和后面的鱼身都能看到了。",
+      "sha256": "242ff947893f0123e4d1d6442eef2610757d1e40b842266840729c5c8c8b23e3",
+      "durationMs": 4121,
+      "masterSha256": "28f02527a6d2c99c02bf1e722bc3ee574c21dbb268f99c79293cd3e0f55f9a1f",
+      "sampleRange": [
+        145748,
+        343543
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/dunkleosteus/arrival.zh-CN.mp3",
+      "script": "留意靠近头甲的前鳍。它们先张开，后面的小鳍随后也会转动。",
+      "sha256": "53b63e9c36b3285797915a9290bd06b472391a33da07ede248a457dc178cc7b5",
+      "durationMs": 6171,
+      "masterSha256": "28f02527a6d2c99c02bf1e722bc3ee574c21dbb268f99c79293cd3e0f55f9a1f",
+      "sampleRange": [
+        343543,
+        639738
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/dunkleosteus/intro.en.mp3",
+      "script": "This Dunkleosteus measures about three and a half metres from head to tail.",
+      "sha256": "32c27e9aa1c6ed7fc81e6a5733b21515300ff5154f4987897924e9b9bc7e5e19",
+      "durationMs": 4655,
+      "masterSha256": "00351cec035197a267629c47951ed07726baa8b5e1fce63739c514beedfa4091",
+      "sampleRange": [
+        0,
+        223440
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/dunkleosteus/transition.en.mp3",
+      "script": "From the side you can see both the head armour and the body behind it.",
+      "sha256": "0af868bd4f95a9975e4f67c9f6b51a89969a7f5514ba488c657a2e198e158588",
+      "durationMs": 5150,
+      "masterSha256": "00351cec035197a267629c47951ed07726baa8b5e1fce63739c514beedfa4091",
+      "sampleRange": [
+        223440,
+        470640
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "dunkleosteus",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/dunkleosteus/arrival.en.mp3",
+      "script": "Watch the front fins behind the armour. They open first, then the smaller fins farther back tilt.",
+      "sha256": "340470b8556821f9b8ed109951a58e5611ba453796eeb17c685b35ca599b5304",
+      "durationMs": 7672,
+      "masterSha256": "00351cec035197a267629c47951ed07726baa8b5e1fce63739c514beedfa4091",
+      "sampleRange": [
+        470640,
+        838876
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/archelon/intro.zh-CN.mp3",
+      "script": "这只古巨龟连头和尾巴一起量，大约四米长。",
+      "sha256": "04f007e9b8f020d1df8d638906dcb3694fa406d1d75605ed86db6b4110a36841",
+      "durationMs": 4167,
+      "masterSha256": "eedae85e6f01c66991a196f97ac17c1046d4f7e16ed6f8b856f564d2327a32cf",
+      "sampleRange": [
+        0,
+        200009
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/archelon/transition.zh-CN.mp3",
+      "script": "当我们来到一侧，就能看见背壳外那对长长的鳍。",
+      "sha256": "08da3c8dac53acef61f23a0a3350714f89264f1e47f18d91122c14ffe44836de",
+      "durationMs": 4489,
+      "masterSha256": "eedae85e6f01c66991a196f97ac17c1046d4f7e16ed6f8b856f564d2327a32cf",
+      "sampleRange": [
+        200009,
+        415499
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "archelon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/archelon/arrival.zh-CN.mp3",
+      "script": "前鳍向下划的时候，后鳍轻轻调整方向。",
+      "sha256": "bea3bbc847360564b810a97d9d20c88c2ed00c5fc72dee9481bf2d1aa5b4e8d3",
+      "durationMs": 3866,
+      "masterSha256": "eedae85e6f01c66991a196f97ac17c1046d4f7e16ed6f8b856f564d2327a32cf",
+      "sampleRange": [
+        415499,
+        601054
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/archelon/intro.en.mp3",
+      "script": "This Archelon is about four metres from head to tail.",
+      "sha256": "937dd9237f1386628f0dbff73ebb95e98ceb9dd63c922b3cecc55fb8d9e61415",
+      "durationMs": 4246,
+      "masterSha256": "1d5bbc59670efe70e6d6af051a862dab41b17aafb25fd16b04113d13a301a3d4",
+      "sampleRange": [
+        0,
+        203815
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/archelon/transition.en.mp3",
+      "script": "From the side we can see the long flippers reaching beyond the shell.",
+      "sha256": "dd58573ae241fbacaf0c48e876669c09d407f950b2c2e8a6fc63709084499453",
+      "durationMs": 4391,
+      "masterSha256": "1d5bbc59670efe70e6d6af051a862dab41b17aafb25fd16b04113d13a301a3d4",
+      "sampleRange": [
+        203815,
+        414582
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "archelon",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/archelon/arrival.en.mp3",
+      "script": "Watch the front flippers sweep down as the smaller ones help steer.",
+      "sha256": "4f58583117c8d0d6b23dea0675f0dca28f0838b976b71fe746c8ee954b76b2f4",
+      "durationMs": 4202,
+      "masterSha256": "1d5bbc59670efe70e6d6af051a862dab41b17aafb25fd16b04113d13a301a3d4",
+      "sampleRange": [
+        414582,
+        616286
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/liopleurodon/intro.zh-CN.mp3",
+      "script": "这只滑齿龙约六米半长。",
+      "sha256": "55c1f5eb5c46462e5bd51df22d7434af84c5b31c97d75fbc04242023494561fc",
+      "durationMs": 2811,
+      "masterSha256": "9923b3b73f70f8e99bd7f1e7ad08e5162edde27f8b0e88c231955054d4914a6d",
+      "sampleRange": [
+        0,
+        134922
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/liopleurodon/transition.zh-CN.mp3",
+      "script": "我们来到侧面，很快就能看到鱼鳍一样的四只桨。",
+      "sha256": "38f51cb7acc6d22f0cb909edd188ca54c7b81e69a7e0ba07ca426f34c9c74b63",
+      "durationMs": 5446,
+      "masterSha256": "9923b3b73f70f8e99bd7f1e7ad08e5162edde27f8b0e88c231955054d4914a6d",
+      "sampleRange": [
+        134922,
+        396332
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/liopleurodon/arrival.zh-CN.mp3",
+      "script": "前鳍刚划过去，后鳍就跟上来了。再看一回，能找到这个次序吗？",
+      "sha256": "58457c91561e2827adc0082171c280763c71c284dcad6514011f70e99178fb5b",
+      "durationMs": 6672,
+      "masterSha256": "9923b3b73f70f8e99bd7f1e7ad08e5162edde27f8b0e88c231955054d4914a6d",
+      "sampleRange": [
+        396332,
+        716582
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/liopleurodon/intro.en.mp3",
+      "script": "This Liopleurodon is about six and a half metres long.",
+      "sha256": "03bcd9ee7639c4f154c93945e9f42218282abfcad2bebeb6dbcbb1b6c28f0271",
+      "durationMs": 4016,
+      "masterSha256": "b89d5cb43142e88ee6dc38084ba0e353c5ca22fd425ac2e12d67f186d2cfa7b9",
+      "sampleRange": [
+        0,
+        192763
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/liopleurodon/transition.en.mp3",
+      "script": "Move to the side for a clearer look at all four flippers.",
+      "sha256": "3a21ed1a59c77d06377ad3f11394e8102e4139358da08420596ac17a960ef8de",
+      "durationMs": 3486,
+      "masterSha256": "b89d5cb43142e88ee6dc38084ba0e353c5ca22fd425ac2e12d67f186d2cfa7b9",
+      "sampleRange": [
+        192763,
+        360113
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "liopleurodon",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/liopleurodon/arrival.en.mp3",
+      "script": "The rear pair follows the front pair. See if you can spot the order as they move.",
+      "sha256": "e3e77573acc2b7973f42e05be65a85f779ef0653ecc2b79617e4065d8502d7b3",
+      "durationMs": 5408,
+      "masterSha256": "b89d5cb43142e88ee6dc38084ba0e353c5ca22fd425ac2e12d67f186d2cfa7b9",
+      "sampleRange": [
+        360113,
+        619680
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "intro",
+      "file": "museum-additions/basilosaurus/intro.zh-CN.mp3",
+      "script": "这只龙王鲸从头到尾约十六米，身体长长地伸开。",
+      "sha256": "9788367ea8a2350738dd41538edfc14ca142ecc8979606afcebadb8745e0f07b",
+      "durationMs": 4788,
+      "masterSha256": "ecd419600689605a801ab27c246c9bdd8a45acad67a519192cbefc223a22bb3f",
+      "sampleRange": [
+        0,
+        229832
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "transition",
+      "file": "museum-additions/basilosaurus/transition.zh-CN.mp3",
+      "script": "我们沿着它的侧面过去，先找找胸前的两片鳍。",
+      "sha256": "8a601fc1743bb39f96583f5d62e5a5f5987f6a9b9a5fbad1a3426e078dfa25c2",
+      "durationMs": 4642,
+      "masterSha256": "ecd419600689605a801ab27c246c9bdd8a45acad67a519192cbefc223a22bb3f",
+      "sampleRange": [
+        229832,
+        452653
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "zh-CN",
+      "phase": "arrival",
+      "file": "museum-additions/basilosaurus/arrival.zh-CN.mp3",
+      "script": "向后看到尾端。它上下推水时，两片尾叶一起动。",
+      "sha256": "17ed788a06d2984bb4c04cab716b0eff6d900202b87c7698b18839962aded889",
+      "durationMs": 4724,
+      "masterSha256": "ecd419600689605a801ab27c246c9bdd8a45acad67a519192cbefc223a22bb3f",
+      "sampleRange": [
+        452653,
+        679408
+      ],
+      "speaker": "Serena",
+      "language": "Chinese",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "intro",
+      "file": "museum-additions/basilosaurus/intro.en.mp3",
+      "script": "This Basilosaurus is about sixteen metres long from head to tail.",
+      "sha256": "bcd4d22c273e659a5e53caf9f208f030eb8baa3856a9bec9d8116f07128d8251",
+      "durationMs": 4899,
+      "masterSha256": "b8ed49bf24efeadb88c16d75f785736e60d48a661676bb31ec175d96dcb8cf91",
+      "sampleRange": [
+        0,
+        235162
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "transition",
+      "file": "museum-additions/basilosaurus/transition.en.mp3",
+      "script": "As we move along its side, find the two flippers near its chest.",
+      "sha256": "79eb08fbcc0a45ecb365813d08fe1bb41e9f66fb19ddda2a1770cca9e4f6ad65",
+      "durationMs": 4889,
+      "masterSha256": "b8ed49bf24efeadb88c16d75f785736e60d48a661676bb31ec175d96dcb8cf91",
+      "sampleRange": [
+        235162,
+        469836
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    },
+    {
+      "animalId": "basilosaurus",
+      "locale": "en",
+      "phase": "arrival",
+      "file": "museum-additions/basilosaurus/arrival.en.mp3",
+      "script": "Now look at the tail. Its two broad lobes move up and down together.",
+      "sha256": "c8309559030cf858fdf9ea029273f70df3262c0cfd01159b218f2a8dc0804c06",
+      "durationMs": 5717,
+      "masterSha256": "b8ed49bf24efeadb88c16d75f785736e60d48a661676bb31ec175d96dcb8cf91",
+      "sampleRange": [
+        469836,
+        744274
+      ],
+      "speaker": "Serena",
+      "language": "English",
+      "humanReviewStatus": "pending",
+      "publicationAuthorization": {
+        "scope": "owner-publication-authorized",
+        "recordSha256": "906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a",
+        "completeListening": "unverified"
+      }
+    }
+  ]
+}

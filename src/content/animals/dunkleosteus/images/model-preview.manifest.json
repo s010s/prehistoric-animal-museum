@@ -1,0 +1,55 @@
+{
+  "animalId": "dunkleosteus",
+  "contractVersion": 3,
+  "generatedAt": "2026-11-30T15:55:09.008Z",
+  "presentationSignature": "{\"contractVersion\":3,\"renderer\":{\"cameraFieldOfViewDegrees\":34,\"maxPixelRatio\":2},\"layout\":{\"coordinateSystem\":\"fixed-fullscreen-canvas+composition-frame-v1\",\"phonePortraitModelScale\":1.15,\"previewObjectFit\":\"contain\",\"referenceViewports\":[{\"key\":\"landscapeCompact\",\"width\":844,\"height\":390},{\"key\":\"desktopWide\",\"width\":1280,\"height\":720},{\"key\":\"phonePortraitCompact\",\"width\":360,\"height\":640},{\"key\":\"phonePortraitTall\",\"width\":390,\"height\":844},{\"key\":\"tabletPortrait\",\"width\":768,\"height\":1024},{\"key\":\"desktopStandard\",\"width\":1440,\"height\":900}]},\"animation\":{\"clip\":\"Idle\",\"loop\":\"repeat\",\"speed\":1},\"presentation\":{\"cameraLightScale\":1,\"horizontalOffset\":{\"landscape\":0,\"portrait\":0},\"initialYawDegrees\":24,\"preciseBounds\":true,\"safeAreaPadding\":{\"landscape\":0.13,\"portrait\":0.16},\"shadow\":{\"depthOffset\":0,\"depthScale\":1,\"horizontalOffset\":0,\"opacity\":0,\"scale\":0.62,\"yOffset\":0},\"toneMappingExposure\":1.1,\"verticalOffset\":{\"landscape\":0,\"portrait\":0}}}",
+  "profiles": {
+    "landscapeCompact": {
+      "bytes": 191434,
+      "fileName": "preview-landscape-compact.webp",
+      "height": 650,
+      "sha256": "b61484581e8939ec61374e30b2ed1fbb7ec88cf2bf36ccec7cdefcc9c00ffd6b",
+      "width": 1250
+    },
+    "desktopWide": {
+      "bytes": 206028,
+      "fileName": "preview-desktop-wide.webp",
+      "height": 800,
+      "sha256": "4e8d31a8b44ff6d612fe5bb916ce2cd2095ae35794e65f0cf10b05ec30f5eb07",
+      "width": 1200
+    },
+    "phonePortraitCompact": {
+      "bytes": 128962,
+      "fileName": "preview-phone-compact.webp",
+      "height": 1000,
+      "sha256": "b6c291a5767ad6a3c28e4763d1c2c5238003c9b48be687cef69371d4ac00bde1",
+      "width": 875
+    },
+    "phonePortraitTall": {
+      "bytes": 86740,
+      "fileName": "preview-phone-tall.webp",
+      "height": 1000,
+      "sha256": "48ea5408eeae9ede9abc61ac98e0402722f5f0c8435e3b5b9bf5286d50bade01",
+      "width": 640
+    },
+    "tabletPortrait": {
+      "bytes": 124294,
+      "fileName": "preview-tablet-portrait.webp",
+      "height": 960,
+      "sha256": "85ff51476f0e59ad77fe61f866ef2344daa849a2459accbe66592b0caa1847be",
+      "width": 900
+    },
+    "desktopStandard": {
+      "bytes": 212160,
+      "fileName": "preview-desktop-standard.webp",
+      "height": 960,
+      "sha256": "51ff18f1f587c5b3128737956bf9de0cdf0ccdd05233fa846bc4c53460030331",
+      "width": 1200
+    }
+  },
+  "sourceModel": {
+    "bytes": 11378804,
+    "sha256": "8ac7bb83702f77a64bb310812faf5c424af433b3cc707c7cc68effeb1b2d0ad3"
+  },
+  "target": "production"
+}

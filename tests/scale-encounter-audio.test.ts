@@ -1,3 +1,4 @@
+import { readComparisonAdditionTracks } from '../scripts/comparison-audio-manifests'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -29,10 +30,7 @@ const manifest = JSON.parse(
   readFileSync(manifestPath, 'utf8'),
 ) as NarrationManifest
 
-const additionManifest = JSON.parse(
-  readFileSync(resolve(audioDirectory, 'additions-manifest.json'), 'utf8'),
-) as NarrationManifest
-const tracks = [...manifest.tracks, ...additionManifest.tracks]
+const tracks = [...manifest.tracks, ...readComparisonAdditionTracks()]
 
 const narratedAnimalIds: readonly ScaleEncounterAnimalId[] =
   selectedScaleEncounterAnimalIds

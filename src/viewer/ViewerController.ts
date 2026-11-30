@@ -60,6 +60,7 @@ import {
   computeCompositionFieldOfView,
   computeCompositionViewOffset,
 } from './camera-fit'
+import { GALLERY_TURNTABLE_DELAY_MS, GALLERY_TURNTABLE_SPEED } from './gallery-turntable'
 import { disposeObject3D } from './dispose'
 import type { ModelCache } from './model-cache'
 import { createModelPreviewPresentationSignature } from './model-preview-contract'
@@ -127,7 +128,7 @@ import {
   createSkyPrototypeFlightAvatar,
 } from '../scale-encounter/environments/sky'
 import {
-  OCEAN_SUBJECT_GRADE_REVISION,
+  applyOceanAnimalLighting,
   applyOceanSubjectGrade,
   type OceanSubjectGradeLease,
 } from '../scale-encounter/environments/ocean/ocean-subject-grade'
@@ -334,7 +335,6 @@ interface SavedScaleEncounterViewerState {
   readonly controlsEnablePan: boolean
   readonly controlsEnableRotate: boolean
   readonly controlsEnableZoom: boolean
-  readonly controlsAutoRotate: boolean
   readonly controlsMinDistance: number
   readonly controlsMaxDistance: number
   readonly controlsZoomSpeed: number
@@ -351,7 +351,6 @@ interface SavedScaleEncounterViewerState {
   readonly mixerTime: number | null
   readonly mixerTimeScale: number | null
   readonly reviewAnimationTime: number | null
-  readonly resumeRotationAt: number
   readonly toneMappingExposure: number
   readonly modelContactShadowVisible: boolean | null
   readonly accessibilityLabel: string | null
@@ -961,7 +960,7 @@ export function minimumScaleEncounterDistanceForProfile(
   orbitAngleRadians: number,
 ): number {
   const requiresWaterVolumeSafety =
-    definition.habitat === 'water' && definition.id === 'dakosaurus'
+    definition.habitat === 'water' && (definition.id === 'dakosaurus' || !!definition.swimmingBounds)
   if (
     profile.approach !== 'close' &&
     placement.animalId !== 'apatosaurus' &&
@@ -978,6 +977,31 @@ export function minimumScaleEncounterDistanceForProfile(
           Math.max(0.75, profile.heightMeters * 0.75),
         )
       : definition.minimumDistance
+  if (definition.swimmingBounds) {
+    // Full-cycle skinned bounds are measured from the calibrated first-frame
+    // centre. The radius includes a turning child's tank and moving flippers.
+    const swept = new Box3(
+      new Vector3(...definition.swimmingBounds.min),
+      new Vector3(...definition.swimmingBounds.max),
+    )
+    const eye = new Vector3()
+    const diverRadius = profile.heightMeters * 1.13 + 0.05
+    const clears = (distance: number) => {
+      computeScaleEncounterOrbitedEyePosition(placement, 'water', distance, orbitAngleRadians, eye)
+      return swept.distanceToPoint(eye.sub(definition.animalPosition)) >= diverRadius
+    }
+    if (clears(distanceFloor)) return distanceFloor
+    let unsafe = distanceFloor
+    let safe = definition.maximumDistance
+    // At a fixed orbit angle the rail is a straight line through the
+    // convex expanded box, so the exit lies in this one bracket.
+    for (let i = 0; i < 22; i += 1) {
+      const midpoint = (unsafe + safe) / 2
+      if (clears(midpoint)) safe = midpoint
+      else unsafe = midpoint
+    }
+    return safe
+  }
   const clearsAt = (distance: number) =>
     scaleEncounterEyeClearsExpandedAnimalBounds(
       placement,
@@ -1359,7 +1383,7 @@ export class ViewerController {
     }
     if (this.reducedMotion) this.cameraReframe.finish()
     if (wasReduced && !this.reducedMotion) {
-      this.resumeRotationAt = 0
+      this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
     }
     this.updateAutoRotation()
   }
@@ -1380,10 +1404,10 @@ export class ViewerController {
   private readonly handleControlStart = () => {
     this.cameraReframe.cancel()
     this.resumeRotationAt = Number.POSITIVE_INFINITY
-    this.controls.autoRotate = false
+    this.updateAutoRotation()
   }
   private readonly handleControlEnd = () => {
-    this.resumeRotationAt = performance.now() + 4_000
+    this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
   }
 
   private loopRunning = false
@@ -1409,9 +1433,8 @@ export class ViewerController {
     this.cameraReframe.cancel()
     const restoreRenderer = rendererStateLease(this.renderer)
     const controlsEnabled = this.controls.enabled
-    const autoRotate = this.controls.autoRotate
     this.controls.enabled = false
-    this.controls.autoRotate = false
+    this.updateAutoRotation()
     this.externalExperience = experience
     const context = this.renderer.getContext()
     if (experience.recordGpu && 'createQuery' in context) this.externalGpuTimer = createExperienceGpuTimer(context)
@@ -1433,7 +1456,8 @@ export class ViewerController {
       try { experience.dispose() } finally {
         restoreRenderer()
         this.controls.enabled = controlsEnabled
-        this.controls.autoRotate = autoRotate
+        this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
+        this.updateAutoRotation()
         delete this.renderer.domElement.dataset.experience
         this.lastFrameTime = performance.now()
         const width = Math.max(this.container.clientWidth, 1), height = Math.max(this.container.clientHeight, 1)
@@ -1595,7 +1619,7 @@ export class ViewerController {
     this.controls.enableDamping = true
     this.controls.dampingFactor = 0.06
     this.controls.enablePan = false
-    this.controls.autoRotateSpeed = 0.52
+    this.controls.autoRotateSpeed = GALLERY_TURNTABLE_SPEED
     this.controls.addEventListener('start', this.handleControlStart)
     this.controls.addEventListener('end', this.handleControlEnd)
     this.updateCameraLighting()
@@ -1688,16 +1712,14 @@ export class ViewerController {
       modelRoot.updateMatrixWorld(true)
 
       const preciseBounds = descriptor.presentation.preciseBounds ?? false
-      let mixer: AnimationMixer | null = null
-      let action: AnimationAction | null = null
-      const prepareAnimation = (): void => {
+      const prepareAnimation = () => {
         if (!descriptor.animation) {
-          return
+          return { mixer: null, action: null }
         }
         const clip = findClip(gltf.animations, descriptor.animation.clip)
         if (clip) {
-          mixer = new AnimationMixer(modelRoot)
-          action = mixer.clipAction(clip)
+          const mixer = new AnimationMixer(modelRoot)
+          const action = mixer.clipAction(clip)
           action.setLoop(
             descriptor.animation.loop === 'once' ? LoopOnce : LoopRepeat,
             Infinity,
@@ -1707,17 +1729,16 @@ export class ViewerController {
           action.play()
           mixer.setTime(0)
           modelRoot.updateMatrixWorld(true)
-        } else {
-          this.options.onFailure?.({
-            kind: 'animation',
-            message: `模型中没有找到 ${descriptor.animation.clip} 动作，已显示静态模型。`,
-          })
+          return { mixer, action }
         }
+        this.options.onFailure?.({
+          kind: 'animation',
+          message: `模型中没有找到 ${descriptor.animation.clip} 动作，已显示静态模型。`,
+        })
+        return { mixer: null, action: null }
       }
 
-      if (preciseBounds) {
-        prepareAnimation()
-      }
+      let animation = preciseBounds ? prepareAnimation() : null
 
       const initialBounds = computeModelBounds(modelRoot, preciseBounds)
       const center = initialBounds.getCenter(new Vector3())
@@ -1742,7 +1763,19 @@ export class ViewerController {
         )
       }
       if (!preciseBounds) {
-        prepareAnimation()
+        animation = prepareAnimation()
+      }
+      const { mixer, action } = animation ?? { mixer: null, action: null }
+      const framingTimes = canonicalComparisonMetadata[descriptor.id]?.galleryFrameTimes
+      if (mixer && framingTimes?.length) {
+        // Keep wing tips and raised heads visible while holding a steady camera.
+        // The ground and shadow above still use the neutral pose.
+        for (const time of framingTimes) {
+          mixer.setTime(time)
+          bounds.union(computeModelBounds(modelRoot, true))
+        }
+        mixer.setTime(0)
+        modelRoot.updateMatrixWorld(true)
       }
 
       return {
@@ -1827,6 +1860,7 @@ export class ViewerController {
       this.renderer.domElement.dataset.transitionPhase = 'idle'
       this.updateCameraLighting()
       this.renderer.render(this.scene, this.camera)
+      this.holdVisibleGalleryPose()
     } else {
       this.applyPresentationSettings(staged)
       this.reset()
@@ -2124,7 +2158,7 @@ export class ViewerController {
       return false
     }
 
-    const definition = SCALE_ENCOUNTER_DEFINITIONS[current.animalId]
+    let definition = SCALE_ENCOUNTER_DEFINITIONS[current.animalId]
     const canonicalCalibration = canonicalComparisonMetadata[current.animalId]
     if (canonicalCalibration &&
         (current.loadedModelSha256 !== canonicalCalibration.modelSha256 ||
@@ -2231,7 +2265,9 @@ export class ViewerController {
       }
       current.group.updateMatrixWorld(true)
 
-      const worldBounds = computeModelBounds(current.modelRoot, true)
+      const worldBounds = definition.swimmingBounds
+        ? placementRawBounds.clone().applyMatrix4(current.group.matrixWorld)
+        : computeModelBounds(current.modelRoot, true)
       avatar = this.scaleEncounterAvatarFactory(
         normalizedProfile,
         definition.habitat,
@@ -2242,13 +2278,25 @@ export class ViewerController {
       avatar.root.updateMatrixWorld(true)
       const groundedEyeHeight =
         computeScaleEncounterAvatarGroundedEyeHeight(avatar)
-      const placement = createScaleEncounterPlacement(
+      let placement = createScaleEncounterPlacement(
         definition.id,
         worldBounds.min,
         worldBounds.max,
         groundedEyeHeight,
         definition.habitat === 'land' ? createEncounterMotionFootprint(definition, current.action ? undefined : current.modelRoot) : undefined,
       )
+      if (definition.swimmingBounds) {
+        const nearest = minimumScaleEncounterDistanceForProfile(placement, definition, normalizedProfile, 0)
+        const defaultDistance = Math.min(definition.maximumDistance, Math.max(
+          definition.defaultDistance, nearest + 0.65 * normalizedProfile.heightMeters,
+        ))
+        definition = { ...definition, defaultDistance }
+        placement = {
+          ...placement,
+          defaultDistance,
+          defaultEyePosition: computeScaleEncounterPovEyePosition(placement, 'water', defaultDistance),
+        }
+      }
       avatar.root.rotation.y = placement.avatarYawRadians
       if (
         definition.habitat === 'air' &&
@@ -2303,20 +2351,20 @@ export class ViewerController {
       boostFlow = createScaleEncounterBoostFlowEffect(definition.habitat)
       if (boostFlow) this.scene.add(boostFlow.root)
       if (environment?.sceneCandidateSemantic === 'ocean') {
-        // Grade authored subject albedo before PBR lighting instead of
-        // darkening the entire ocean exposure. The animal can take slightly
-        // more midtone depth; the child's skin receives a gentler grade so it
-        // remains readable in the close guided camera.
-        oceanAnimalGrade = applyOceanSubjectGrade(current.modelRoot, {
-          midtoneExponent: 1.08,
-          saturation: 1.18,
-        })
+        if (definition.animalLightPreset === 'ocean-contrast') {
+          oceanAnimalGrade = applyOceanSubjectGrade(current.modelRoot, {
+            midtoneExponent: 1.08,
+            saturation: 1.18,
+          })
+        } else if (definition.animalLightPreset === 'ocean-gallery-match') {
+          oceanAnimalGrade = applyOceanAnimalLighting(current.modelRoot)
+        }
         oceanAvatarGrade = applyOceanSubjectGrade(avatar.root, {
           midtoneExponent: 1.045,
           saturation: 1.12,
         })
       } else if (
-        definition.environmentTheme === 'glacier' &&
+        definition.animalLightPreset === 'mammoth-fur' &&
         environment?.sceneCandidateSemantic === 'mammoth-palaeoenvironment'
       ) {
         // Lift the animal's dark authored fur without touching the snowfield
@@ -2473,13 +2521,11 @@ export class ViewerController {
       } else {
         delete this.renderer.domElement.dataset.scaleEncounterReviewSubjectFill
       }
-      if (environment?.sceneCandidateSemantic === 'ocean') {
-        this.renderer.domElement.dataset.scaleEncounterSubjectColour =
-          OCEAN_SUBJECT_GRADE_REVISION
-      } else if (definition.environmentTheme === 'glacier') {
-        this.renderer.domElement.dataset.scaleEncounterSubjectColour =
-          MAMMOTH_SUBJECT_GRADE_REVISION
-      }
+      this.renderer.domElement.dataset.scaleEncounterSubjectColour = oceanAnimalGrade
+        ? oceanAnimalGrade.revision
+        : mammothAnimalGrade
+          ? MAMMOTH_SUBJECT_GRADE_REVISION
+          : 'authored-albedo'
       if (phorusrhacosAnimalGrade) {
         this.renderer.domElement.dataset.scaleEncounterSubjectColour = PHORUSRHACOS_SUBJECT_GRADE_REVISION
         this.renderer.domElement.dataset.scaleEncounterReviewSubjectGradeMaterials = String(phorusrhacosAnimalGrade.materialCount)
@@ -3470,6 +3516,8 @@ export class ViewerController {
           )
         }
       }
+      const bankEdge = encounter.environment?.nearBankEdgeZ
+      if (bankEdge) nextEye.z = Math.max(nextEye.z, bankEdge(nextEye.x) + collisionMarginMeters)
       const nextOffset = nextEye
         .sub(encounter.placement.orbitCenter)
         .setY(0)
@@ -3810,10 +3858,10 @@ export class ViewerController {
     if (!current) {
       return
     }
+    this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
+    this.updateAutoRotation()
     resetStagedModelPose(current)
     this.fitCurrentModel()
-    this.resumeRotationAt = this.reducedMotion ? Number.POSITIVE_INFINITY : 0
-    this.updateAutoRotation()
   }
 
   /**
@@ -3844,9 +3892,7 @@ export class ViewerController {
         current.mixer.timeScale = 1
         current.action.paused = false
       }
-      this.resumeRotationAt = this.reducedMotion
-        ? Number.POSITIVE_INFINITY
-        : 0
+      this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
       this.updateAutoRotation()
       this.renderer.domElement.dataset.animationPaused = 'false'
       return true
@@ -4087,7 +4133,6 @@ export class ViewerController {
       controlsEnablePan: this.controls.enablePan,
       controlsEnableRotate: this.controls.enableRotate,
       controlsEnableZoom: this.controls.enableZoom,
-      controlsAutoRotate: this.controls.autoRotate,
       controlsMinDistance: this.controls.minDistance,
       controlsMaxDistance: this.controls.maxDistance,
       controlsZoomSpeed: this.controls.zoomSpeed,
@@ -4104,7 +4149,6 @@ export class ViewerController {
       mixerTime: current.mixer?.time ?? null,
       mixerTimeScale: current.mixer?.timeScale ?? null,
       reviewAnimationTime: this.reviewAnimationTime,
-      resumeRotationAt: this.resumeRotationAt,
       toneMappingExposure: this.renderer.toneMappingExposure,
       modelContactShadowVisible:
         current.group.getObjectByName('contact-shadow')?.visible ?? null,
@@ -4149,11 +4193,11 @@ export class ViewerController {
     this.controls.enablePan = saved.controlsEnablePan
     this.controls.enableRotate = saved.controlsEnableRotate
     this.controls.enableZoom = saved.controlsEnableZoom
-    this.controls.autoRotate = saved.controlsAutoRotate
     this.controls.minDistance = saved.controlsMinDistance
     this.controls.maxDistance = saved.controlsMaxDistance
     this.controls.zoomSpeed = saved.controlsZoomSpeed
-    this.resumeRotationAt = saved.resumeRotationAt
+    this.resumeRotationAt = performance.now() + GALLERY_TURNTABLE_DELAY_MS
+    this.updateAutoRotation()
     this.renderer.toneMappingExposure = saved.toneMappingExposure
     this.ambientHemisphereLight.intensity = saved.ambientHemisphereIntensity
     this.scene.environment = saved.sceneEnvironment
@@ -4707,6 +4751,30 @@ export class ViewerController {
         const tangent = new Vector3(-radial.z, 0, radial.x)
         const groundHeightAtWorld =
           encounter.environment?.groundHeightAtWorld
+        if (encounter.definition.landObserverRail && encounter.definition.displayedMeters < 1) {
+          // Step to the side of a crouching animal so the child's shoulders
+          // cannot hide the whole exhibit, including at phone aspect ratios.
+          const height = encounter.profile.heightMeters
+          const extraDistance = this.camera.aspect < 1
+            ? Math.max(0, encounter.observerDistance - encounter.definition.defaultDistance)
+            : 0
+          position = eyePosition.clone()
+            .addScaledVector(radial, 2.6 * height + 0.32 * extraDistance)
+            .addScaledVector(tangent, 2.5 * height)
+          position.y = (groundHeightAtWorld?.(position.x, position.z) ?? 0) + 1.8 * height
+          target = encounter.placement.orbitCenter.clone().lerp(eyePosition, 0.4)
+          const ground = groundHeightAtWorld?.(eyePosition.x, eyePosition.z) ?? 0
+          target.y = (encounter.placement.orbitCenter.y + ground + 0.65 * height) / 2
+          if (extraDistance > 0) {
+            // At the far end of a phone orbit, centre the two sight lines
+            // in angle space so both the small exhibit and the child fit.
+            const toChild = eyePosition.clone().setY(ground + 0.5 * height).sub(position).normalize()
+            const bisector = encounter.placement.orbitCenter.clone().sub(position).normalize().add(toChild).normalize()
+            const direction = target.sub(position).normalize().lerp(bisector, Math.min(1, extraDistance / 2))
+            target = position.clone().add(direction)
+          }
+          return this.createScaleEncounterCameraPose(position, target, 46, cameraUp)
+        }
         if (encounter.profile.approach === 'close') {
           // Close approach is also the keepsake/check-in composition. Keep
           // the camera just behind the child and aim through their nearby
@@ -4784,12 +4852,20 @@ export class ViewerController {
           encounter.definition.habitat === 'air'
             ? { behind: 3.15, fieldOfView: 58, side: 0.18, up: 1.05 }
             : { behind: 2.85, fieldOfView: 56, side: 0.28, up: 0.62 }
+        const narrowWater = !!encounter.definition.swimmingBounds && this.camera.aspect < 1
+        const horizontalHalfFov = Math.atan(
+          Math.tan(MathUtils.degToRad(follow.fieldOfView / 2)) * this.camera.aspect,
+        )
+        const behindDistance = narrowWater
+          ? Math.max(follow.behind * childHeight, (1.13 * childHeight + 0.05) / Math.sin(0.80 * horizontalHalfFov))
+          : follow.behind * childHeight
         position = eyePosition
           .clone()
-          .addScaledVector(behind, follow.behind * childHeight)
+          .addScaledVector(behind, behindDistance)
           .addScaledVector(right, follow.side * childHeight)
           .addScaledVector(WORLD_UP, follow.up * childHeight)
         target = encounter.placement.target.clone()
+        if (narrowWater) target.lerp(eyePosition, 0.55)
         fieldOfView = follow.fieldOfView
       } else {
         fieldOfView = encounter.definition.povFieldOfView
@@ -4853,9 +4929,18 @@ export class ViewerController {
         const portrait = narrowOverview
         target.y += sphere.radius * (portrait ? -0.008 : 0.055)
       }
+      // On a tall display the fit for this 21 m animal otherwise puts
+      // the opening camera beyond the clearing, inside the distant treeline.
+      let cameraDistance = distance
+      if (encounter.definition.id === 'brachiosaurus' && narrowOverview && distance > 80) {
+        cameraDistance = 80
+        fieldOfView = MathUtils.radToDeg(2 * Math.atan(
+          Math.tan(MathUtils.degToRad(fieldOfView / 2)) * distance / cameraDistance,
+        ))
+      }
       position = target
         .clone()
-        .addScaledVector(overviewAxes.direction, distance)
+        .addScaledVector(overviewAxes.direction, cameraDistance)
       const narrowOverviewYaw = scaleEncounterNarrowOverviewYaw(
         encounter.definition.id,
         this.camera.aspect,
@@ -5172,6 +5257,28 @@ export class ViewerController {
     if (!encounter) {
       return
     }
+    // Held movement slides along the shoreline at each swept step. Taps,
+    // wheel input and reduced-motion steps also reach this pose directly.
+    const bankEdge = encounter.environment?.nearBankEdgeZ
+    if (bankEdge) {
+      const point = computeScaleEncounterOrbitedEyePosition(
+        encounter.placement, 'land', encounter.observerDistance, encounter.orbitAngleRadians,
+      )
+      const minimumZ = bankEdge(point.x) + Math.max(0.55, encounter.profile.heightMeters * 0.5)
+      if (point.z < minimumZ - 1e-7) {
+        point.z = minimumZ
+        const direction = point.sub(encounter.placement.orbitCenter).setY(0)
+        encounter.observerDistance = scaleEncounterLandDistanceForRadius(
+          encounter.placement, direction.length(),
+          encounter.definition.minimumDistance, encounter.definition.maximumDistance,
+        )
+        encounter.orbitAngleRadians = scaleEncounterLandOrbitAngleForWorldDirection(
+          encounter.placement, encounter.observerDistance, encounter.orbitAngleRadians, direction.normalize(),
+        )
+        encounter.targetObserverDistance = encounter.observerDistance
+        encounter.targetOrbitAngleRadians = encounter.orbitAngleRadians
+      }
+    }
     const eyePosition = this.computeScaleEncounterObserverEyePosition(
       encounter.placement,
       encounter.definition,
@@ -5277,6 +5384,12 @@ export class ViewerController {
         encounter.definition.defaultDistance,
         orbitProgress,
       )
+      if (encounter.definition.swimmingBounds) {
+        encounter.observerDistance = clampScaleEncounterDistanceForProfile(
+          encounter.placement, encounter.definition, encounter.profile,
+          encounter.observerDistance, encounter.orbitAngleRadians,
+        )
+      }
       const eyePosition = this.computeScaleEncounterObserverEyePosition(
         encounter.placement,
         encounter.definition,
@@ -5726,6 +5839,7 @@ export class ViewerController {
       this.firstFrameConfirmationFrame = window.requestAnimationFrame(() => {
         this.firstFrameConfirmationFrame = null
         if (!this.destroyed && this.current?.animalId === animalId) {
+          this.holdVisibleGalleryPose()
           this.renderer.domElement.dataset.firstFrameRendered = 'true'
           this.options.onModelReady?.(animalId)
         }
@@ -5754,11 +5868,16 @@ export class ViewerController {
       DEFAULT_TONE_MAPPING_EXPOSURE
   }
 
-  private updateAutoRotation(): void {
-    // Keep the authored head direction stable. Idle and intentional orbit
-    // controls remain independent of this automatic camera motion.
-    this.controls.autoRotate = false
-    this.renderer.domElement.dataset.autoRotate = 'false'
+  private holdVisibleGalleryPose(): void {
+    this.resumeRotationAt = Math.max(this.resumeRotationAt, performance.now() + GALLERY_TURNTABLE_DELAY_MS)
+  }
+
+  private updateAutoRotation(now = performance.now()): void {
+    const active = this.controls.enabled && this.current !== null && !this.transition &&
+      this.firstFrameConfirmationFrame === null && !this.reducedMotion && this.reviewAnimationTime === null &&
+      now >= this.resumeRotationAt && now >= this.initialPoseHoldUntil
+    this.controls.autoRotate = active
+    this.renderer.domElement.dataset.autoRotate = String(active)
   }
 
   private updateCameraLighting(): void {
@@ -5784,6 +5903,7 @@ export class ViewerController {
     this.switchTransitionCamera(transition)
     this.transition = null
     this.disposeStagedModel(transition.outgoing)
+    this.holdVisibleGalleryPose()
     this.clearTransitionOpacity()
     this.renderer.domElement.dataset.transitioning = 'false'
     this.renderer.domElement.dataset.transitionPhase = 'idle'
@@ -5903,12 +6023,7 @@ export class ViewerController {
       }
       const holdingInitialPose = time < this.initialPoseHoldUntil
       this.scaleEncounter?.animalPresence?.restore()
-      if (holdingInitialPose) {
-        this.controls.autoRotate = false
-        this.renderer.domElement.dataset.autoRotate = 'false'
-      } else {
-        this.updateAutoRotation()
-      }
+      this.updateAutoRotation(time)
       if (this.current?.mixer && this.current.action) {
         if (this.scaleEncounter?.reviewWalk && this.reviewAnimationTime === null) {
           this.advanceReviewWorldWalk(deltaSeconds)
@@ -6029,7 +6144,7 @@ export class ViewerController {
       }
       this.updateTransition(time)
       if (!this.scaleEncounter && !this.cameraReframe.update(time)) {
-        this.controls.update()
+        this.controls.update(deltaSeconds)
       }
       this.updateCameraLighting()
       this.renderer.render(this.scene, this.camera)

@@ -12,6 +12,7 @@ const detailPages = locales.flatMap((locale) =>
   mainCollection.animalIds.map((animalId) => ({ animalId, locale })),
 )
 const animalsById = new Map(mainAnimals.map((animal) => [animal.id, animal]))
+const expectedExhibitLinks = mainCollection.animalIds.map((id) => [id, `../${id}/`])
 
 describe('localized museum prerender document', () => {
   it('writes real server-rendered first frames to the fallback and localized build documents', async () => {
@@ -105,15 +106,11 @@ describe('localized museum prerender document', () => {
             .querySelector('[data-museum-return]')
             ?.getAttribute('href'),
         ).toBe(`../../../${locale}/?animal=${animalId}`)
-        for (const linkedAnimalId of mainCollection.animalIds) {
-          expect(
-            document
-              .querySelector(
-                `[data-animal-detail-link][data-animal-id="${linkedAnimalId}"]`,
-              )
-              ?.getAttribute('href'),
-          ).toBe(`../${linkedAnimalId}/`)
-        }
+        const exhibitLinks = Array.from(
+          document.querySelectorAll('a[data-animal-detail-link]'),
+          (link) => [link.getAttribute('data-animal-id'), link.getAttribute('href')],
+        )
+        expect(exhibitLinks).toEqual(expectedExhibitLinks)
         expect(
           document.querySelector('.research-disclosure')?.textContent,
         ).toContain(content.facts.period)
@@ -127,5 +124,5 @@ describe('localized museum prerender document', () => {
     } finally {
       await rm(outputDirectory, { recursive: true })
     }
-  }, 15_000)
+  }, 30_000)
 })

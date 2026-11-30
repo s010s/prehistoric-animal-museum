@@ -1,0 +1,7 @@
+The project authored both scripts and generated the Mandarin and English recordings offline with Qwen3-TTS and the built-in Serena voice.
+Language: Chinese
+Language: English
+Scripts and audio: CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Official model: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+The project owner authorized public distribution on 2026-12-01. Complete human listening remains unverified. Record SHA-256: 906fd3bc03c7d4df0f9a3545c9766766e0ad4d42f73d1e3b7ec7d40075c63e9a.

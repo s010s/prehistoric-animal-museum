@@ -1,0 +1,4 @@
+Source version a4e316f33fa5deacfce79dc037384bc2eb8308db
+Source SHA-256 17ab853287c42f32523504c2a6f5bb96f252f68eb01cf31d4e3abfa1988f7b3c
+Source size 1911836 bytes
+Stylized educational Iguanodon model. Proportions, colour and authored scale are artistic interpretations, without specimen-level or biological-size certification.

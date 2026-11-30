@@ -1,9 +1,12 @@
 import { createHash } from 'node:crypto'
 import { lstat, readFile, realpath } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { PublicationAuthorizedNarrationPlan } from '../src/content/types'
 
-const recordPath = 'src/content/narration-publication-authorization.json'
+const originalRecord = 'src/content/narration-publication-authorization.json'
+export const museumNarrationRecord = 'src/content/museum-narration-publication-authorization.json'
+export const museumComparisonManifest = 'src/scale-encounter/audio/museum-additions/manifest.json'
 const sha256Pattern = /^[a-f0-9]{64}$/
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -18,7 +21,7 @@ export interface NarrationTrackIdentity {
   readonly phase: string
   readonly sha256: string
 }
-interface AuthorizedTrack extends NarrationTrackIdentity {
+export interface AuthorizedTrack extends NarrationTrackIdentity {
   readonly assetPath: string
 }
 interface PublicationAuthorization {
@@ -85,20 +88,23 @@ export async function verifyNarrationPublicationAuthorization(
   repositoryRoot: string,
 ): Promise<boolean> {
   if (!isPublicationAuthorizedReview(plan) || plan.language !== (expected.locale === 'zh-CN' ? 'Chinese' : 'English')) return false
-  try {
-    const bytes = await readContainedFile(repositoryRoot, recordPath)
-    const value: unknown = JSON.parse(bytes.toString())
-    if (digest(bytes) !== plan.publicationAuthorization.recordSha256 || !isAuthorization(value) ||
-        !publicationAuthorizationCoversTrack(value, expected)) return false
-    const track = value.tracks.find(track => track.animalId === expected.animalId && track.locale === expected.locale && track.phase === expected.phase)!
-    return digest(await readContainedFile(repositoryRoot, track.assetPath)) === expected.sha256
-  } catch {
-    return false
+  for (const path of [originalRecord, museumNarrationRecord]) {
+    try {
+      const bytes = await readContainedFile(repositoryRoot, path)
+      if (digest(bytes) !== plan.publicationAuthorization.recordSha256) continue
+      const value: unknown = JSON.parse(bytes.toString())
+      if (!isAuthorization(value) || !publicationAuthorizationCoversTrack(value, expected)) return false
+      const track = value.tracks.find(track => track.animalId === expected.animalId && track.locale === expected.locale && track.phase === expected.phase)!
+      return digest(await readContainedFile(repositoryRoot, track.assetPath)) === expected.sha256
+    } catch {
+      return false
+    }
   }
+  return false
 }
 
 /** Verify every authorized file and the corresponding comparison playback metadata. */
-export async function validateNarrationPublicationAuthorization(repositoryRoot: string): Promise<boolean> {
+async function validateBatch(repositoryRoot: string, recordPath: string, manifestPath: string): Promise<boolean> {
   try {
     const bytes = await readContainedFile(repositoryRoot, recordPath)
     const value: unknown = JSON.parse(bytes.toString())
@@ -106,7 +112,7 @@ export async function validateNarrationPublicationAuthorization(repositoryRoot: 
     for (const track of value.tracks) {
       if (digest(await readContainedFile(repositoryRoot, track.assetPath)) !== track.sha256) return false
     }
-    const manifest: unknown = JSON.parse((await readContainedFile(repositoryRoot, 'src/scale-encounter/audio/additions-manifest.json')).toString())
+    const manifest: unknown = JSON.parse((await readContainedFile(repositoryRoot, manifestPath)).toString())
     if (!record(manifest) || !Array.isArray(manifest.tracks)) return false
     const expected = value.tracks.filter(track => track.phase !== 'gallery')
     const comparisons = manifest.tracks.filter(track => record(track) && ('publicationAuthorization' in track ||
@@ -124,6 +130,21 @@ export async function validateNarrationPublicationAuthorization(repositoryRoot: 
       seen.add(identity)
     }
     return true
+  } catch {
+    return false
+  }
+}
+
+export async function validateNarrationPublicationAuthorization(repositoryRoot: string): Promise<boolean> {
+  if (!await validateBatch(repositoryRoot, originalRecord, 'src/scale-encounter/audio/additions-manifest.json')) return false
+  if (existsSync(resolve(repositoryRoot, museumNarrationRecord))) {
+    return validateBatch(repositoryRoot, museumNarrationRecord, museumComparisonManifest)
+  }
+  if (!existsSync(resolve(repositoryRoot, museumComparisonManifest))) return true
+  try {
+    const manifest: unknown = JSON.parse((await readContainedFile(repositoryRoot, museumComparisonManifest)).toString())
+    return record(manifest) && Array.isArray(manifest.tracks) &&
+      manifest.tracks.every(track => record(track) && !('publicationAuthorization' in track))
   } catch {
     return false
   }

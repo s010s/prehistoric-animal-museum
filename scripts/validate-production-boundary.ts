@@ -1,8 +1,10 @@
+import { readComparisonAdditionTracks } from './comparison-audio-manifests'
 import {findFlightAssetBoundaryFindings} from './flight/build-asset-boundary.mjs'
 import { createHash } from 'node:crypto'
-import { extname, join, relative } from 'node:path'
+import { extname, join, relative, win32 } from 'node:path'
 import { readFile } from 'node:fs/promises'
 
+import { releaseCandidateAnimalIds } from '../src/content/release-candidate'
 import { mainCollection } from '../src/content/collections/main'
 import { supportedLocales } from '../src/i18n/locale'
 import { localReviewAssetPrefix } from './review-assets'
@@ -58,8 +60,6 @@ findings.push(
 const glbFiles = files.filter((file) => extname(file) === '.glb')
 const mp3Files = files.filter((file) => extname(file) === '.mp3')
 const sourceMaps = files.filter((file) => extname(file) === '.map')
-// Keep the historical candidate guard runtime-checked even when the normal
-// collection's readonly tuple has a different literal length.
 const expectedAnimalAssetCount = Number(mainCollection.animalIds.length)
 const expectedNarrationAssetCount =
   expectedAnimalAssetCount * supportedLocales.length
@@ -70,8 +70,7 @@ const narrationManifest = JSON.parse(
     'utf8',
   ),
 ) as { readonly tracks: readonly { readonly file: string }[] }
-const additionsManifest = JSON.parse(await readFile(join(process.cwd(), 'src/scale-encounter/audio/additions-manifest.json'), 'utf8')) as { tracks: { file: string; animalId: string }[] }
-const selectedAdditions = additionsManifest.tracks.filter(t => mainCollection.animalIds.includes(t.animalId))
+const selectedAdditions = readComparisonAdditionTracks().filter(track => mainCollection.animalIds.includes(track.animalId))
 const expectedScaleEncounterNarrationFiles = [...narrationManifest.tracks.filter(
   ({ file }) =>
     file.startsWith('view-switch-') ||
@@ -79,10 +78,15 @@ const expectedScaleEncounterNarrationFiles = [...narrationManifest.tracks.filter
       file.startsWith(`${animalId}-`),
     ),
 ), ...selectedAdditions]
-function selectedComparisonCount(): number { return 24 + new Set(selectedAdditions.map(t => t.animalId)).size }
 const expectedScaleEncounterNarrationCount =
   expectedScaleEncounterNarrationFiles.length
-if (candidate && (expectedAnimalAssetCount !== 36 || selectedComparisonCount() !== 32 || expectedScaleEncounterNarrationCount !== 196)) findings.push('Candidate requires exactly36gallery/32comparison/196comparison MP3.')
+if (candidate) {
+  const candidateIds = new Set<string>(releaseCandidateAnimalIds)
+  const candidatePhases = selectedAdditions.filter(track => candidateIds.has(track.animalId))
+  if (expectedAnimalAssetCount !== 60 || candidateIds.size !== 15 || candidatePhases.length !== 90) {
+    findings.push('The candidate must contain 60 exhibits and 90 comparison clips for the 15 additions.')
+  }
+}
 const expectedDetailPaths = supportedLocales.flatMap((locale) =>
   mainCollection.animalIds.map(
     (animalId) => `${locale}/animals/${animalId}/index.html`,
@@ -153,6 +157,21 @@ if (distributionPaths.has('.vite/manifest.json')) {
       ...(entry.src ? [entry.src] : []),
     ]),
   )
+  const externalSources = [...productionSources].filter(source =>
+    win32.isAbsolute(source) || source.split(/[\\/]/).includes('..'),
+  )
+  if (externalSources.length > 0) {
+    findings.push('.vite/manifest.json: ' + externalSources.length + ' source paths escape the portable project root')
+  }
+  if (!candidate) {
+    const selected = new Set<string>(mainCollection.animalIds)
+    for (const id of releaseCandidateAnimalIds.filter(id => !selected.has(id))) {
+      if ([...productionSources].some(source => source.startsWith(`src/content/animals/${id}/`) ||
+          source.startsWith(`src/scale-encounter/audio/museum-additions/${id}/`))) {
+        findings.push(`unpublished candidate asset in the public build: ${id}`)
+      }
+    }
+  }
   const runtimeChecksums = await readFile(
     join(process.cwd(), 'src/scale-encounter/assets/SHA256SUMS'),
     'utf8',

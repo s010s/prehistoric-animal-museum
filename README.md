@@ -44,9 +44,9 @@ It is designed mainly for children aged 2-6 with a grown-up nearby, but curiosit
 <details>
 <summary><strong>See the full collection</strong></summary>
 
-- **Land:** Allosaurus, Ankylosaurus, Apatosaurus, Baryonyx, Carnotaurus, Dilophosaurus, Dimetrodon, Gallimimus, Gigantoraptor, Lystrosaurus, Maiasaura, Woolly mammoth, Pachycephalosaurus, Parasaurolophus, Phorusrhacos, Regaliceratops, Sarcosuchus, Sauropelta, Spinosaurus, Stegosaurus, Therizinosaurus, Triceratops, Tyrannosaurus rex.
-- **Sky:** Anurognathus, Archaeopteryx, Meganeura, Pteranodon, Quetzalcoatlus, Rhamphorhynchus, Sordes, Tupandactylus.
-- **Sea:** Ammonites, Anomalocaris, Dakosaurus, Dallasaurus, Hallucigenia, Ichthyosaurs, Livyatan, Megalodon, Mosasaurus, Opabinia, Plesiosaurs, Styxosaurus, Tully monster, Xiphactinus.
+- **Land:** Allosaurus, Ankylosaurus, Apatosaurus, Baryonyx, Brachiosaurus, Carnotaurus, Woolly rhinoceros, Dilophosaurus, Dimetrodon, Gallimimus, Gigantoraptor, Iguanodon, Lystrosaurus, Maiasaura, Woolly mammoth, Megatherium, Oviraptor, Pachycephalosaurus, Parasaurolophus, Phorusrhacos, Protoceratops, Regaliceratops, Sarcosuchus, Sauropelta, Smilodon, Spinosaurus, Stegosaurus, Therizinosaurus, Triceratops, Tyrannosaurus rex, Velociraptor.
+- **Sky:** Anurognathus, Archaeopteryx, Meganeura, Microraptor, Pteranodon, Pterodactylus, Quetzalcoatlus, Rhamphorhynchus, Sordes, Tupandactylus.
+- **Sea:** Ammonites, Anomalocaris, Archelon, Basilosaurus, Dakosaurus, Dallasaurus, Deinosuchus, Dunkleosteus, Hallucigenia, Ichthyosaurs, Liopleurodon, Livyatan, Megalodon, Mosasaurus, Opabinia, Plesiosaurs, Styxosaurus, Tully monster, Xiphactinus.
 
 </details>
 
@@ -63,7 +63,7 @@ The ichthyosaur and plesiosaur exhibits represent broader groups of related anim
 
 ### Local development
 
-Node.js 20.19 or newer is required.
+Node.js 22.13 or newer is required.
 
 ```sh
 npm ci
@@ -80,6 +80,13 @@ npm run test:e2e
 ```
 
 </details>
+
+Build and serve all 60 exhibits locally.
+
+```sh
+npm run build
+node server.mjs dist --host 127.0.0.1 --port 4277
+```
 
 ### Contributing
 
