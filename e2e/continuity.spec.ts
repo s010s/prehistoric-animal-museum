@@ -11,7 +11,7 @@ test('opens the full guide from its real trigger and lets the next click through
 }, testInfo) => {
   await page.goto('./zh-CN/')
   const entry = page.getByRole('button', { name: '打开全馆图鉴' })
-  const guideEntry = page.getByRole('button', { name: '给家长的资料' })
+  const guideEntry = page.getByRole('button', { name: '家长资料' })
   const origin = await center(entry)
   const next = await center(guideEntry)
   const guide = page.getByRole('dialog', { name: '全馆图鉴' })
@@ -46,7 +46,7 @@ test('opens the full guide from its real trigger and lets the next click through
 
   await page.keyboard.press('Escape')
   await page.mouse.click(next.x, next.y)
-  await expect(page.getByRole('dialog', { name: '给家长的资料' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: '家长资料' })).toBeVisible()
   await expect(page.getByRole('button', { name: '关闭家长资料' })).toBeFocused()
 })
 

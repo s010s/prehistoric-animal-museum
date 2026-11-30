@@ -96,7 +96,7 @@ describe('static multilingual delivery', () => {
       writeFile(join(sourceDirectory, 'sitemap.xml'), 'SITEMAP'),
       writeFile(
         join(sourceDirectory, '404.html'),
-        '<a data-museum-return href="/prehistoric-animal-museum/">NOT FOUND</a>',
+        '<a href="https://leon-made-this.work/museum/en/">English museum</a>',
       ),
     ])
 
@@ -124,11 +124,11 @@ describe('static multilingual delivery', () => {
       'SITEMAP',
     )
     expect(await readFile(join(outputDirectory, '404.html'), 'utf8')).toContain(
-      'href="/museum/"',
+      'href="https://leon-made-this.work/museum/en/"',
     )
     expect(
       await readFile(join(outputDirectory, 'museum/404.html'), 'utf8'),
-    ).toContain('href="/museum/"')
+    ).toContain('href="https://leon-made-this.work/museum/en/"')
     const redirects = await readFile(join(outputDirectory, '_redirects'), 'utf8')
     expect(redirects).toContain(
       '/museum/en/animals/stegosaurus /museum/en/animals/stegosaurus/ 301',

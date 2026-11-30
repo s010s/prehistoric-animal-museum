@@ -26,10 +26,13 @@ describe('IdlePreloadCoordinator', () => {
     vi.useRealTimers()
   })
 
-  it('does not perform optional preloading when the user has enabled data saving', async () => {
+  it.each([
+    { hasSelectedExhibit: false, saveData: false },
+    { hasSelectedExhibit: true, saveData: true },
+  ])('skips optional transfers with selection=$hasSelectedExhibit and saveData=$saveData', async ({ hasSelectedExhibit, saveData }) => {
     vi.useFakeTimers()
     vi.stubGlobal('navigator', {
-      connection: { effectiveType: '4g', saveData: true },
+      connection: { effectiveType: '4g', saveData },
     })
     const fetchMock = vi.fn<typeof fetch>(() =>
       Promise.resolve(new Response(new ArrayBuffer(8), { status: 200 })),
@@ -37,6 +40,7 @@ describe('IdlePreloadCoordinator', () => {
     vi.stubGlobal('fetch', fetchMock)
     const cache = new ModelCache()
     const coordinator = new IdlePreloadCoordinator({
+      hasSelectedExhibit: () => hasSelectedExhibit,
       idleDelayMs: 2_000,
       modelCache: cache,
       targets,

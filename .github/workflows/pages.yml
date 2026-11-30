@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Museum CI and optional fork Pages deployment
 
 on:
   push:
@@ -11,8 +11,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages-${{ github.event_name }}-${{ github.ref }}
@@ -20,6 +18,9 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -35,8 +36,11 @@ jobs:
       - name: Product, domain and release assumptions
         run: npm test -- --run --maxWorkers=1
       - run: npm run build
+      # The official museum is hosted on Cloudflare. Forks can publish their own copy.
       - uses: actions/configure-pages@v5
+        if: github.repository != 's010s/prehistoric-animal-museum'
       - uses: actions/upload-pages-artifact@v4
+        if: github.repository != 's010s/prehistoric-animal-museum'
         with:
           path: dist
 
@@ -53,7 +57,10 @@ jobs:
       # Separate job: candidate dist is never uploaded as the Pages artifact.
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.repository != 's010s/prehistoric-animal-museum' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

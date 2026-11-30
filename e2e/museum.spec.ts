@@ -41,7 +41,7 @@ test('loads from the nested static base with Chinese semantics and accessible to
     }),
   ).toBeVisible()
   await expect(
-    page.getByRole('button', { name: '听它的介绍' }),
+    page.getByRole('button', { name: '听介绍' }),
   ).toBeEnabled()
   await expect(
     page.getByRole('link', { name: '查看剑龙' }),
@@ -91,8 +91,8 @@ test('opens the creator story and lets a parent find source and licence links', 
   await expect(dialog).toHaveCount(0)
   await expect(trigger).toBeFocused()
 
-  await page.getByRole('button', { name: '给家长的资料' }).click()
-  const parentDialog = page.getByRole('dialog', { name: '给家长的资料' })
+  await page.getByRole('button', { name: '家长资料' }).click()
+  const parentDialog = page.getByRole('dialog', { name: '家长资料' })
   const disclosure = parentDialog.getByText('开源与许可')
   await disclosure.click()
   await expect(
@@ -185,7 +185,7 @@ test('keeps the fast selection when an uncancellable slow result arrives later',
   // checking that the chosen exhibit and its parent facts still agree.
   await page.waitForTimeout(1_400)
   await expect(page.getByRole('heading', { name: '快快龙' })).toBeVisible()
-  await page.getByRole('button', { name: '给家长的资料' }).click()
+  await page.getByRole('button', { name: '家长资料' }).click()
   await expect(page.getByText('测试时期：快快龙', { exact: true })).toBeVisible()
   await expect(page.getByText('测试展区：快快龙', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: '关闭家长资料' }).click()
@@ -280,7 +280,7 @@ test('keeps content, navigation, narration state, and parent facts in WebGL fall
   ).toBeVisible()
   await expect(page.getByAltText('剑龙的透明背景静态模型图')).toBeVisible()
   await expect(
-    page.getByRole('button', { name: '听它的介绍' }),
+    page.getByRole('button', { name: '听介绍' }),
   ).toBeEnabled()
   await expect(
     page.getByRole('button', { name: '专注看模型' }),
@@ -294,13 +294,13 @@ test('keeps content, navigation, narration state, and parent facts in WebGL fall
     page.getByRole('button', { name: '专注看模型' }),
   ).toBeDisabled()
 
-  await page.getByRole('button', { name: '给家长的资料' }).click()
+  await page.getByRole('button', { name: '家长资料' }).click()
   await expect(
-    page.getByRole('dialog', { name: '给家长的资料' }),
+    page.getByRole('dialog', { name: '家长资料' }),
   ).toBeVisible()
   await expect(
     page
-      .getByRole('dialog', { name: '给家长的资料' })
+      .getByRole('dialog', { name: '家长资料' })
       .getByText('晚侏罗世', { exact: true }),
   ).toBeVisible()
 })
@@ -386,8 +386,8 @@ test.describe('required responsive viewports', () => {
       await lastCard.focus()
       await expect(lastCard).toBeFocused()
 
-      await page.getByRole('button', { name: '给家长的资料' }).click()
-      await expect(page.getByRole('dialog', { name: '给家长的资料' })).toBeVisible()
+      await page.getByRole('button', { name: '家长资料' }).click()
+      await expect(page.getByRole('dialog', { name: '家长资料' })).toBeVisible()
       await page.getByRole('button', { name: '关闭家长资料' }).click()
 
       await page.getByRole('button', { name: '专注看模型' }).click()

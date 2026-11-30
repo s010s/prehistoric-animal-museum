@@ -59,6 +59,7 @@ interface ParentDrawerProps {
   open: boolean
   motionOrigin: React.RefObject<MotionOrigin | null>
   returnFocusTo: React.RefObject<HTMLElement | null>
+  includeClosedFacts: boolean
   showReviewDetails?: boolean
 }
 
@@ -82,6 +83,7 @@ export function ParentDrawer({
   open,
   motionOrigin,
   returnFocusTo,
+  includeClosedFacts,
   showReviewDetails = false,
 }: ParentDrawerProps) {
   const { locale, messages } = useI18n()
@@ -225,6 +227,8 @@ export function ParentDrawer({
       observer?.disconnect()
     }
   }, [facts, open, scrollRef, updateScrollCue])
+
+  if (!present && !includeClosedFacts) return null
 
   return (
     <div className="drawer-layer" hidden={!present} data-exiting={exiting || undefined}>

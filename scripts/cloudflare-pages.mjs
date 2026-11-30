@@ -10,16 +10,6 @@ import {
 import { join } from 'node:path'
 
 const hostRootSeoFiles = ['robots.txt', 'sitemap.xml']
-const cloudflareMuseumPath = '/museum/'
-
-function rewriteNotFoundReturnPath(source) {
-  const returnLink = /(<a data-museum-return href=")[^"]*(">)/
-  if (!returnLink.test(source)) {
-    throw new Error('404.html is missing its data-museum-return recovery link.')
-  }
-  return source.replace(returnLink, `$1${cloudflareMuseumPath}$2`)
-}
-
 const rootIndex = `<!doctype html>
 <html lang="en">
   <head>
@@ -54,7 +44,15 @@ const functionRoutes = `${JSON.stringify(
   2,
 )}\n`
 
-const baseHeaders = `/museum/assets/*
+const baseHeaders = `https://prehistoric-animal-museum.pages.dev/museum/en/*
+  X-Robots-Tag: noindex
+  X-Museum-Mirror: pages.dev
+
+https://prehistoric-animal-museum.pages.dev/museum/zh-CN/*
+  X-Robots-Tag: noindex
+  X-Museum-Mirror: pages.dev
+
+/museum/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /museum/animals/*
@@ -154,9 +152,6 @@ export async function prepareCloudflarePages({
   await rm(outputDirectory, { force: true, recursive: true })
   await mkdir(museumDirectory, { recursive: true })
   await cp(sourceDirectory, museumDirectory, { recursive: true })
-  const cloudflareNotFound = rewriteNotFoundReturnPath(
-    await readFile(join(sourceDirectory, '404.html'), 'utf8'),
-  )
   const animalDetailRoutes = await discoverAnimalDetailRoutes(sourceDirectory)
 
   await Promise.all(
@@ -167,8 +162,7 @@ export async function prepareCloudflarePages({
 
   await Promise.all([
     writeFile(join(outputDirectory, 'index.html'), rootIndex),
-    writeFile(join(outputDirectory, '404.html'), cloudflareNotFound),
-    writeFile(join(museumDirectory, '404.html'), cloudflareNotFound),
+    copyFile(join(sourceDirectory, '404.html'), join(outputDirectory, '404.html')),
     writeFile(
       join(outputDirectory, '_redirects'),
       renderRedirects(animalDetailRoutes),

@@ -9,6 +9,7 @@ export interface IdlePreloadTarget {
 }
 
 export interface IdlePreloadCoordinatorOptions {
+  readonly hasSelectedExhibit: () => boolean
   readonly idleDelayMs?: number
   readonly isImageInMemory?: (url: string) => boolean
   readonly modelCache: ModelCache
@@ -37,7 +38,8 @@ function readOptionalPreloadPolicy(): OptionalPreloadPolicy {
   if (connection?.saveData === true) {
     return 'none'
   }
-  return ['slow-2g', '2g'].includes(connection?.effectiveType ?? '')
+  return window.matchMedia?.('(pointer: coarse), (max-width: 767px)').matches ||
+    ['slow-2g', '2g', '3g'].includes(connection?.effectiveType ?? '')
     ? 'images-only'
     : 'all'
 }
@@ -71,6 +73,7 @@ function adjacentTargets(
  * each adjacent animal is completed in order at low browser priority.
  */
 export class IdlePreloadCoordinator {
+  private readonly hasSelectedExhibit: () => boolean
   private readonly idleDelayMs: number
   private readonly isImageInMemory: (url: string) => boolean
   private readonly modelCache: ModelCache
@@ -82,6 +85,7 @@ export class IdlePreloadCoordinator {
   private tasks: PreloadTask[] = []
 
   constructor(options: IdlePreloadCoordinatorOptions) {
+    this.hasSelectedExhibit = options.hasSelectedExhibit
     this.idleDelayMs =
       options.idleDelayMs ?? DEFAULT_IDLE_PRELOAD_DELAY_MS
     if (!Number.isFinite(this.idleDelayMs) || this.idleDelayMs < 0) {
@@ -94,7 +98,7 @@ export class IdlePreloadCoordinator {
 
   scheduleAfterCommit(animalId: string): void {
     this.cancelAll()
-    if (this.destroyed) {
+    if (this.destroyed || !this.hasSelectedExhibit()) {
       return
     }
 

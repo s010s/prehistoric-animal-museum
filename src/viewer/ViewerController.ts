@@ -5,7 +5,6 @@ import { stopAfterAnimationFrame } from './deferred-loop-stop'
 import { rendererStateLease, type ExternalExperience, type ExperienceLease } from './external-experience'
 import { createExpansionWorldWalk, advanceExpansionWorldWalk, translateExpansionPlacement, disposeExpansionWorldWalk, type ExpansionWorldWalk } from '../review/expansion-world-walk'
 import { installExpansionWalkContacts, updateExpansionWalkContacts } from '../review/expansion-walk-contacts'
-import { createEncounterMotionFootprint } from './scale-encounter-motion-footprint'
 import { installExpansionFootContacts } from '../review/expansion-foot-contacts'
 import {
   applyPhorusrhacosSubjectGrade,
@@ -13,11 +12,6 @@ import {
   type PhorusrhacosSubjectGradeLease,
 } from './phorusrhacos-subject-grade'
 import { comparisonMetadata as canonicalComparisonMetadata } from 'virtual:canonical-comparison-extension'
-import {
-  installPublicIdleContacts,
-  publicIdleContactEntry,
-  updatePublicIdleContacts,
-} from './public-idle-contacts'
 import { CameraReframe } from './CameraReframe'
 import { clearsAnimalGroundFootprint, projectOutsideAnimalGroundFootprint } from './scale-encounter-ground-footprint'
 import {
@@ -97,14 +91,10 @@ import {
   type ScaleEncounterSnapshot,
   type ScaleEncounterView,
 } from './scale-encounter'
-import {
-  createScaleEncounterEnvironment,
-  disposeScaleEncounterEnvironment,
-  syncScaleEncounterGroundContacts,
-  updateScaleEncounterEnvironment,
-  type ScaleEncounterEnvironment,
-  type ScaleEncounterEnvironmentVariant,
-  type ScaleEncounterSurfaceTextures,
+import type {
+  ScaleEncounterEnvironment,
+  ScaleEncounterEnvironmentVariant,
+  ScaleEncounterSurfaceTextures,
 } from './scale-encounter-environment'
 import {
   scaleEncounterAirHeadAxisFor,
@@ -138,6 +128,8 @@ import {
 } from './scale-encounter-boost-flow'
 
 export type { ViewerModelDescriptor } from './viewer-model-descriptor'
+type EncounterEnvironmentRuntime = typeof import('../scale-encounter/environment-runtime')
+
 export type { ScaleEncounterEnvironmentVariant } from './scale-encounter-environment'
 export type {
   ScaleEncounterProfile,
@@ -407,6 +399,7 @@ interface ScaleEncounterRuntime {
   distanceMotionDirection: -1 | 0 | 1
   orbitMotionDirection: -1 | 0 | 1
   boostFlow: ScaleEncounterBoostFlowEffect | null
+  readonly environmentRuntime: EncounterEnvironmentRuntime
   environment: ScaleEncounterEnvironment | null
   jumpActive: boolean
   jumpEntryMotion: ScaleEncounterJumpEntryMotion
@@ -1900,12 +1893,13 @@ export class ViewerController {
   }
 
   private installAnimalFootContacts(
+    runtime: EncounterEnvironmentRuntime,
     environment: ScaleEncounterEnvironment,
     definition: ScaleEncounterDefinition,
   ): void {
-    if (publicIdleContactEntry(definition.id)) {
+    if (runtime.publicIdleContactEntry(definition.id)) {
       const count = this.current?.action?.getClip().name === 'Idle'
-        ? installPublicIdleContacts(environment, definition, this.current.loadedModelSha256)
+        ? runtime.installPublicIdleContacts(environment, definition, this.current.loadedModelSha256)
         : 0
       this.renderer.domElement.dataset.scaleEncounterFootContacts = String(count)
       return
@@ -1928,8 +1922,8 @@ export class ViewerController {
       return
     }
     encounter.environment?.root.removeFromParent()
-    disposeScaleEncounterEnvironment(encounter.environment)
-    encounter.environment = createScaleEncounterEnvironment(
+    encounter.environmentRuntime.disposeScaleEncounterEnvironment(encounter.environment)
+    encounter.environment = encounter.environmentRuntime.createScaleEncounterEnvironment(
       encounter.definition.habitat,
       variant,
       this.scaleEncounterPanoramaTexture,
@@ -1951,14 +1945,14 @@ export class ViewerController {
       },
     )
     if (encounter.environment) {
-      this.installAnimalFootContacts(encounter.environment, encounter.definition)
+      this.installAnimalFootContacts(encounter.environmentRuntime, encounter.environment, encounter.definition)
       this.scene.add(encounter.environment.root)
-      syncScaleEncounterGroundContacts(
+      encounter.environmentRuntime.syncScaleEncounterGroundContacts(
         encounter.environment,
         this.current?.modelRoot ?? encounter.avatar.root,
         encounter.avatar.root,
       )
-      updateScaleEncounterEnvironment(
+      encounter.environmentRuntime.updateScaleEncounterEnvironment(
         encounter.environment,
         performance.now() / 1_000,
         this.reducedMotion,
@@ -2045,7 +2039,7 @@ export class ViewerController {
     // Build and position the ready replacement before removing the currently
     // visible environment. An asynchronous candidate download can therefore
     // never produce a blank first frame or flash between sky domes.
-    const replacement = createScaleEncounterEnvironment(
+    const replacement = encounter.environmentRuntime.createScaleEncounterEnvironment(
       encounter.definition.habitat,
       this.scaleEncounterEnvironmentVariant,
       texture,
@@ -2067,14 +2061,14 @@ export class ViewerController {
       },
     )
     if (replacement) {
-      this.installAnimalFootContacts(replacement, encounter.definition)
+      this.installAnimalFootContacts(encounter.environmentRuntime, replacement, encounter.definition)
       this.scene.add(replacement.root)
-      syncScaleEncounterGroundContacts(
+      encounter.environmentRuntime.syncScaleEncounterGroundContacts(
         replacement,
         this.current?.modelRoot ?? encounter.avatar.root,
         encounter.avatar.root,
       )
-      updateScaleEncounterEnvironment(
+      encounter.environmentRuntime.updateScaleEncounterEnvironment(
         replacement,
         performance.now() / 1_000,
         this.reducedMotion,
@@ -2086,7 +2080,7 @@ export class ViewerController {
     this.scene.environment = replacement?.environmentMap ?? null
     this.scene.environmentIntensity = replacement?.environmentIntensity ?? 1
     previous?.root.removeFromParent()
-    disposeScaleEncounterEnvironment(previous)
+    encounter.environmentRuntime.disposeScaleEncounterEnvironment(previous)
     this.renderer.render(this.scene, this.camera)
   }
 
@@ -2130,7 +2124,10 @@ export class ViewerController {
    * Reuses the already parsed active GLB and its AnimationMixer. No second
    * canvas, fetch or GLTF parse is created for the scale encounter.
    */
-  beginScaleEncounter(profile: ScaleEncounterProfile): boolean {
+  beginScaleEncounter(
+    profile: ScaleEncounterProfile,
+    environmentRuntime: EncounterEnvironmentRuntime,
+  ): boolean {
     this.cameraReframe.cancel()
     if (this.destroyed) {
       this.setScaleEncounterUnavailable('viewer-not-ready')
@@ -2283,7 +2280,7 @@ export class ViewerController {
         worldBounds.min,
         worldBounds.max,
         groundedEyeHeight,
-        definition.habitat === 'land' ? createEncounterMotionFootprint(definition, current.action ? undefined : current.modelRoot) : undefined,
+        definition.habitat === 'land' ? environmentRuntime.createEncounterMotionFootprint(definition, current.action ? undefined : current.modelRoot) : undefined,
       )
       if (definition.swimmingBounds) {
         const nearest = minimumScaleEncounterDistanceForProfile(placement, definition, normalizedProfile, 0)
@@ -2320,7 +2317,7 @@ export class ViewerController {
         }
       })
 
-      environment = createScaleEncounterEnvironment(
+      environment = environmentRuntime.createScaleEncounterEnvironment(
         definition.habitat,
         this.scaleEncounterEnvironmentVariant,
         this.scaleEncounterPanoramaTexture,
@@ -2340,9 +2337,9 @@ export class ViewerController {
         },
       )
       if (environment) {
-        this.installAnimalFootContacts(environment, definition)
+        this.installAnimalFootContacts(environmentRuntime, environment, definition)
         this.scene.add(environment.root)
-        syncScaleEncounterGroundContacts(
+        environmentRuntime.syncScaleEncounterGroundContacts(
           environment,
           current.modelRoot,
           avatar.root,
@@ -2385,6 +2382,7 @@ export class ViewerController {
 
       this.camera.clearViewOffset()
       this.scaleEncounter = {
+        environmentRuntime,
         animalPresence: createAnimalPresence(definition.id, current.modelRoot, placement.defaultEyePosition),
         actionBoostActive: false,
         actionBoostMultiplier: 1,
@@ -2480,7 +2478,7 @@ export class ViewerController {
           : null
       }
       this.applyScaleEncounterOverviewPose()
-      updateScaleEncounterEnvironment(
+      environmentRuntime.updateScaleEncounterEnvironment(
         environment,
         performance.now() / 1_000,
         this.reducedMotion,
@@ -2555,7 +2553,7 @@ export class ViewerController {
         disposeScaleEncounterAvatar(avatar, this.renderer)
       }
       environment?.root.removeFromParent()
-      disposeScaleEncounterEnvironment(environment)
+      environmentRuntime.disposeScaleEncounterEnvironment(environment)
       this.scaleEncounter = null
       this.scaleEncounterSunLight.visible = false
       this.scaleEncounterSkyFillLight.visible = false
@@ -2595,7 +2593,7 @@ export class ViewerController {
       worldBounds.min,
       worldBounds.max,
       groundedEyeHeight,
-      encounter.definition.habitat === 'land' ? createEncounterMotionFootprint(encounter.definition, current.action ? undefined : current.modelRoot).map(point => encounter.reviewWalk ? point.applyMatrix4(encounter.reviewWalk.matrix) : point) : undefined,
+      encounter.definition.habitat === 'land' ? encounter.environmentRuntime.createEncounterMotionFootprint(encounter.definition, current.action ? undefined : current.modelRoot).map(point => encounter.reviewWalk ? point.applyMatrix4(encounter.reviewWalk.matrix) : point) : undefined,
     )
     replacement.root.rotation.y = placement.avatarYawRadians
     const sceneReplacement =
@@ -2646,7 +2644,7 @@ export class ViewerController {
     encounter.targetObserverDistance = observerDistance
     encounter.distanceMotionDirection = 0
     encounter.orbitMotionDirection = 0
-    syncScaleEncounterGroundContacts(
+    encounter.environmentRuntime.syncScaleEncounterGroundContacts(
       encounter.environment,
       current.modelRoot,
       sceneReplacement.root,
@@ -3709,7 +3707,7 @@ export class ViewerController {
     encounter.boostFlow?.dispose()
     encounter.animalPresence?.dispose()
     encounter.environment?.root.removeFromParent()
-    disposeScaleEncounterEnvironment(encounter.environment)
+    encounter.environmentRuntime.disposeScaleEncounterEnvironment(encounter.environment)
     disposeScaleEncounterAvatar(encounter.avatar, this.renderer)
     delete this.renderer.domElement.dataset.scaleEncounterFootContacts
     if (import.meta.env.MODE === 'review') {
@@ -5244,7 +5242,7 @@ export class ViewerController {
         .getCenter(new Vector3()),
     )
     if (this.current) {
-      syncScaleEncounterGroundContacts(
+      encounter.environmentRuntime.syncScaleEncounterGroundContacts(
         encounter.environment,
         this.current.modelRoot,
         encounter.avatar.root,
@@ -5304,7 +5302,7 @@ export class ViewerController {
     encounter.avatar.root.visible =
       encounter.perspective === 'child-rear' || encounter.view !== 'pov'
     if (this.current) {
-      syncScaleEncounterGroundContacts(
+      encounter.environmentRuntime.syncScaleEncounterGroundContacts(
         encounter.environment,
         this.current.modelRoot,
         encounter.avatar.root,
@@ -6050,8 +6048,8 @@ export class ViewerController {
           updateExpansionWalkContacts(this.scaleEncounter.environment, this.scaleEncounter.definition.id, this.current.loadedModelSha256, this.scaleEncounter.reviewWalk?.contactTime ?? this.current.action.time, this.scaleEncounter.reviewWalk?.matrix, this.scaleEncounter.reviewWalk ? 'Walk' : this.current.action.getClip().name)
         }
         if (this.current?.action?.getClip().name === 'Idle' &&
-            publicIdleContactEntry(this.scaleEncounter.definition.id)) {
-          updatePublicIdleContacts(
+            this.scaleEncounter.environmentRuntime.publicIdleContactEntry(this.scaleEncounter.definition.id)) {
+          this.scaleEncounter.environmentRuntime.updatePublicIdleContacts(
             this.scaleEncounter.environment,
             this.scaleEncounter.definition.id,
             this.current.loadedModelSha256,
@@ -6080,7 +6078,7 @@ export class ViewerController {
           this.renderer.domElement.dataset.scaleEncounterAnimalAttention = 'authored-idle'
           this.renderer.domElement.dataset.scaleEncounterAnimalAcknowledgements = '0'
         }
-        updateScaleEncounterEnvironment(
+        this.scaleEncounter.environmentRuntime.updateScaleEncounterEnvironment(
           this.scaleEncounter.environment,
           time / 1_000,
           this.reducedMotion,
