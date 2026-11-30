@@ -1,28 +1,35 @@
-name: Museum pull request checks
+name: Museum CI
 
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: museum-ci-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: museum-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    if: github.repository == 's010s/prehistoric-animal-museum'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
-      - run: npm run verify:model-optimization
-      - run: npm test -- --run --maxWorkers=1
-      - run: npm run build
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+      - name: Verify model optimization
+        run: npm run verify:model-optimization
+      - name: Run tests
+        run: npm test -- --run --maxWorkers=1
+      - name: Build production site
+        run: npm run build
