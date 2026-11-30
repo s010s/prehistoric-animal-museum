@@ -1,4 +1,4 @@
-import { preparePterosaurMotion } from './pterosaur-motion'
+import { loadPterosaurMotion } from './pterosaur-motion-loader'
 import { CameraReframe } from './CameraReframe'
 import {
   ACESFilmicToneMapping,
@@ -655,13 +655,15 @@ export class ViewerController {
       // parse finishing after its AbortSignal fires; isolating loader state
       // keeps that stale work from affecting the latest requested model.
       const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+      const motion = await loadPterosaurMotion(descriptor.id)
+      signal?.throwIfAborted()
       const gltf = await loader.parseAsync(buffer, resourceBase)
       if (signal?.aborted) {
         disposeObject3D(gltf.scene)
         signal.throwIfAborted()
       }
 
-      gltf.animations = preparePterosaurMotion(gltf.scene, descriptor.id, gltf.animations)
+      if (motion) gltf.animations = motion.preparePterosaurMotion(gltf.scene, descriptor.id, gltf.animations)
       const modelRoot = gltf.scene
       modelRoot.name = `${descriptor.id}-model`
       modelRoot.rotation.set(
