@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "4f332cf7e1e0cfc6b817aa9fd9e43447425e6f333cd5d5a30649d3b9dc83f094",
-      "bytes": 7709752
+      "sha256": "ff7050c710ac10536493bb06fa0ec54cab2273e020a6dfad02c8b0956834b271",
+      "bytes": 2766320
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Deinosuchus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "b4ac3d8d2d448c1b1a976d4b40c62fc55d8a12485aadb4ca715b1a9a545c9868",
-      "bytes": 56402
+      "sha256": "7c1743196e97f19921db2a27bbffab1172ac37cd9721e4648a5e84b3b4f60601",
+      "bytes": 56782
     },
     "modifications": [
       "Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Deinosuchus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "0dd43ac0e39692c88f315ecf136d73c07be281dc8def9f67d6ac60a5e349734d",
-      "bytes": 13180
+      "sha256": "146a0b155f5a9188cdcb63cb1445df0a362bad8a9ac86f3473529bd03dcc250c",
+      "bytes": 13308
     },
     "modifications": [
       "Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Deinosuchus collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "99b4da6c90885e4298dc14f07feb7a8c98877854c562e4da991670c3eec3d3b1",
-      "bytes": 24588
+      "sha256": "431abef08b7be2014792c4d6fa4c447855749a0beeaa46445b3e3ca46af71090",
+      "bytes": 24626
     },
     "modifications": [
       "Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees and composited the model over its landscape habitat."

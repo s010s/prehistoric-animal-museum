@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "621fb3b5252d18e856632221a3917b75e67d09bfdff351e51ca95c9b7ab9fe9c",
-      "bytes": 6617412
+      "sha256": "bb479e0b87da74a2af9dfb5e7edb215acfc07955a62ff08ffcc4dbb21125cd30",
+      "bytes": 3380316
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Brachiosaurus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "31aa980bfa82e78155faa82e6b76c7ff0ebc37d2a3193943f59bc3b52c9dce83",
-      "bytes": 62372
+      "sha256": "fb5d6e62c660179def633282df007d739fc61a6b4462018d7fc3631a919d1001",
+      "bytes": 63464
     },
     "modifications": [
       "Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Brachiosaurus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "2d106f2f92aeb722cd2688c7e909425148da768ebe7b4752449b9b46a762edc3",
-      "bytes": 16816
+      "sha256": "7f8c24543b0e2595dfb84f9adeeb03478fa779a81ec0022d16657234d2e9e4d0",
+      "bytes": 16850
     },
     "modifications": [
       "Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Brachiosaurus collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "317db38207237b4ed53fd2ef095f910746026b1ce31949ff9f892ba58e368d5a",
-      "bytes": 35148
+      "sha256": "ec71f4dfa0ad7aa9d46406b1e30d96a21c06cda591df6f90cd6c322b4f982872",
+      "bytes": 35208
     },
     "modifications": [
       "Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees and composited the model over its landscape habitat."

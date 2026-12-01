@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "bafa00efe0dc645047bf5057eaa567aa3b005cc4d48124d398ecadccd2ff8890",
-      "bytes": 9380112
+      "sha256": "156a2e75f631be044cf4664dd197fe09d7667f92cb85c38196e4eea2877aeb53",
+      "bytes": 4207456
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Microraptor gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "c349aab8b7c2659063e8cbb2038ac01d468267d404356776e6a493f026788612",
-      "bytes": 43344
+      "sha256": "3a9ff3b06997f0bf9c1247346d3849ab6f21f51d5a144cc4f19824316139a99a",
+      "bytes": 44402
     },
     "modifications": [
       "Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Microraptor gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "48dc74bc4e1fc75e5d482fb78d82c63dc253e4948a3ec6e67320480cc6a753e3",
-      "bytes": 18304
+      "sha256": "a672f3ba4cfca49b7f0876b65a74c4034325b0dc23bbfb819f0f62fa68f53e77",
+      "bytes": 18446
     },
     "modifications": [
       "Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Microraptor collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "4939fac6759609980ce4c5aa753348ba72cee164117a250137f8fc2d4fa2efa7",
-      "bytes": 44436
+      "sha256": "ce337590559946ffbdaedab551b7dd4e1fe6567bfa3dcf92a3f5d6905aaa2ae6",
+      "bytes": 44494
     },
     "modifications": [
       "Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat."

@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "8014eef3c61883bb94c2c667e37f48e20f3167c57ea31a6102affba2a4f06e98",
-      "bytes": 11404584
+      "sha256": "9a52ccbcfff2a8652f0812ec2158d7904cbbe2e66564233912a66a3f2795b53d",
+      "bytes": 4595056
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Archelon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "9ce395647c405d3d310e8f3af67bdc6f5238ea974a56b1999ea07a7da2769ec8",
-      "bytes": 53446
+      "sha256": "75ed8c516fdc91dea24941391fe8a6fcf975c602b335e00589f3cd1f64509847",
+      "bytes": 53820
     },
     "modifications": [
       "Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Archelon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "a2d2b8b905f0a946931e9d337d69e49e963891f2fe12f5e6761ff2bf4ed5a8f1",
-      "bytes": 13550
+      "sha256": "e30dc122d58e48d9f5dd0bb8b55b5d7cd7eb7ca2e5d306858c46594aaa8067a1",
+      "bytes": 13588
     },
     "modifications": [
       "Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Archelon collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "33f1555fd2dab6b0f12ed3e2ab0b7da1b49e13121e85297654c5c686ec3a68ea",
-      "bytes": 15958
+      "sha256": "de21344fa92db4a9446a758b920a0e267e234d9ad95ba43f5f928404c46679ed",
+      "bytes": 15858
     },
     "modifications": [
       "Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees and composited the model over its landscape habitat."

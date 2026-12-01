@@ -1,1 +1,3 @@
 The landscape and portrait posters show the museum adaptation of the attributed Lowpoly Vault model, rendered at 69/24 seconds in Idle with a gallery opening yaw of 19 degrees. The collection thumbnail combines this pose with the separately generated project habitat. The six responsive model previews show the opening frame of the same animation at the same gallery yaw. Original model terms and artwork terms are recorded alongside this file.
+
+The posters and the collection thumbnail were regenerated from the optimized runtime GLB (SHA-256 b9dfb62757b9bfcb3a941594ed8884bb2ee4c407190c197bcc0a95244e9968ad).

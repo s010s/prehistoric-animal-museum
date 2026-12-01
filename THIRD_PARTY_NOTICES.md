@@ -649,28 +649,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Archelon gallery poster, derived on 2026-11-30
+- Source: Archelon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `a2d2b8b905f0a946931e9d337d69e49e963891f2fe12f5e6761ff2bf4ed5a8f1`
+- Runtime SHA-256: `e30dc122d58e48d9f5dd0bb8b55b5d7cd7eb7ca2e5d306858c46594aaa8067a1`
 - Modifications:
   - Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Archelon gallery poster, derived on 2026-11-30
+- Source: Archelon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `9ce395647c405d3d310e8f3af67bdc6f5238ea974a56b1999ea07a7da2769ec8`
+- Runtime SHA-256: `75ed8c516fdc91dea24941391fe8a6fcf975c602b335e00589f3cd1f64509847`
 - Modifications:
   - Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Archelon collection card, derived on 2026-11-30
+- Source: Archelon collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `33f1555fd2dab6b0f12ed3e2ab0b7da1b49e13121e85297654c5c686ec3a68ea`
+- Runtime SHA-256: `de21344fa92db4a9446a758b920a0e267e234d9ad95ba43f5f928404c46679ed`
 - Modifications:
   - Rendered Idle at 36/24 seconds from the gallery opening yaw of 25 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -679,9 +679,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Archelon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/archelon/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `8014eef3c61883bb94c2c667e37f48e20f3167c57ea31a6102affba2a4f06e98`
+- Runtime SHA-256: `9a52ccbcfff2a8652f0812ec2158d7904cbbe2e66564233912a66a3f2795b53d`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 重爪龙 (`baryonyx`)
 
 ### `audio/narration.en.mp3`
@@ -805,28 +806,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Basilosaurus gallery poster, derived on 2026-11-30
+- Source: Basilosaurus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `8ef70c8bcd63315de87ef16d27fcda27fbfe324cf0a75cd98868bdbd90220fbd`
+- Runtime SHA-256: `74de85e65c928b4cfd72350e16b687c6092d6027766d1546d8cf7a1f863c9e5a`
 - Modifications:
   - Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Basilosaurus gallery poster, derived on 2026-11-30
+- Source: Basilosaurus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `056cae88175e79edb08f43d00a2e4cee626dd890416a4837c66297f8020174f8`
+- Runtime SHA-256: `dd20be9b2c789503907a8f4b11b72964b15d7a1da41ed3fce451be49bc496077`
 - Modifications:
   - Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Basilosaurus collection card, derived on 2026-11-30
+- Source: Basilosaurus collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `1e61d2ac3929c3ac9e3632f6d2748e213e1eb461a6894872d368356e65c094f5`
+- Runtime SHA-256: `6a0284b97df497eb47198b84540573cd9642640b5b369c290cf96866aa5067e0`
 - Modifications:
   - Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -835,9 +836,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Basilosaurus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/basilosaurus/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `fb87a59619d1e97b5cd654c2b025cc56c9344142c0a0904b18da4dcdfe248090`
+- Runtime SHA-256: `b9dfb62757b9bfcb3a941594ed8884bb2ee4c407190c197bcc0a95244e9968ad`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 腕龙 (`brachiosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -879,28 +881,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Brachiosaurus gallery poster, derived on 2026-11-30
+- Source: Brachiosaurus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `2d106f2f92aeb722cd2688c7e909425148da768ebe7b4752449b9b46a762edc3`
+- Runtime SHA-256: `7f8c24543b0e2595dfb84f9adeeb03478fa779a81ec0022d16657234d2e9e4d0`
 - Modifications:
   - Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Brachiosaurus gallery poster, derived on 2026-11-30
+- Source: Brachiosaurus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `31aa980bfa82e78155faa82e6b76c7ff0ebc37d2a3193943f59bc3b52c9dce83`
+- Runtime SHA-256: `fb5d6e62c660179def633282df007d739fc61a6b4462018d7fc3631a919d1001`
 - Modifications:
   - Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Brachiosaurus collection card, derived on 2026-11-30
+- Source: Brachiosaurus collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `317db38207237b4ed53fd2ef095f910746026b1ce31949ff9f892ba58e368d5a`
+- Runtime SHA-256: `ec71f4dfa0ad7aa9d46406b1e30d96a21c06cda591df6f90cd6c322b4f982872`
 - Modifications:
   - Rendered Idle at 74/24 seconds from the gallery opening yaw of 22 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -909,9 +911,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Brachiosaurus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/brachiosaurus/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `621fb3b5252d18e856632221a3917b75e67d09bfdff351e51ca95c9b7ab9fe9c`
+- Runtime SHA-256: `bb479e0b87da74a2af9dfb5e7edb215acfc07955a62ff08ffcc4dbb21125cd30`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 食肉牛龙 (`carnotaurus`)
 
 ### `audio/narration.en.mp3`
@@ -1035,28 +1038,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Coelodonta gallery poster, derived on 2026-11-30
+- Source: Coelodonta gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `5638a88c6ccafb81da3ae8880da1a0314f9c7224a713e7127365445c0e32d00b`
+- Runtime SHA-256: `21356fbc73bfd504d7d98c5db83f23c339306a80db08de9b0c74d30fc7685497`
 - Modifications:
   - Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Coelodonta gallery poster, derived on 2026-11-30
+- Source: Coelodonta gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `fcfd59626e608ec35b3744d51a86e25ed34af4892897f5ca1aa7dd8178d0d802`
+- Runtime SHA-256: `be21c6fbe996c3542e9f4765d82723860f23e47dbb9988cf83ea855145e8847a`
 - Modifications:
   - Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Coelodonta collection card, derived on 2026-11-30
+- Source: Coelodonta collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `c2cc6d0396f3b5649b2c123607ce525f1b591dd80e9a1170b5a833e9437258fb`
+- Runtime SHA-256: `76fdae67f65cbaa9bb70b9821d23b44ca4ecdd61b9738e988dc8fd62791aea71`
 - Modifications:
   - Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -1065,9 +1068,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Woolly rhinoceros 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/coelodonta/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `6cc26599789f479432d91042c7f2db6d2bc30c4551554825ce14e21d854fc3cf`
+- Runtime SHA-256: `3986e78edc46a30a42af401f66c6454d87a5007f3fc0bad9bb1db8ea8b4b75d4`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 达科龙 (`dakosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -1258,28 +1262,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Deinosuchus gallery poster, derived on 2026-11-30
+- Source: Deinosuchus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `0dd43ac0e39692c88f315ecf136d73c07be281dc8def9f67d6ac60a5e349734d`
+- Runtime SHA-256: `146a0b155f5a9188cdcb63cb1445df0a362bad8a9ac86f3473529bd03dcc250c`
 - Modifications:
   - Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Deinosuchus gallery poster, derived on 2026-11-30
+- Source: Deinosuchus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `b4ac3d8d2d448c1b1a976d4b40c62fc55d8a12485aadb4ca715b1a9a545c9868`
+- Runtime SHA-256: `7c1743196e97f19921db2a27bbffab1172ac37cd9721e4648a5e84b3b4f60601`
 - Modifications:
   - Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Deinosuchus collection card, derived on 2026-11-30
+- Source: Deinosuchus collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `99b4da6c90885e4298dc14f07feb7a8c98877854c562e4da991670c3eec3d3b1`
+- Runtime SHA-256: `431abef08b7be2014792c4d6fa4c447855749a0beeaa46445b3e3ca46af71090`
 - Modifications:
   - Rendered Idle at 37/24 seconds from the gallery opening yaw of 17 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -1288,9 +1292,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Deinosuchus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/deinosuchus/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `4f332cf7e1e0cfc6b817aa9fd9e43447425e6f333cd5d5a30649d3b9dc83f094`
+- Runtime SHA-256: `ff7050c710ac10536493bb06fa0ec54cab2273e020a6dfad02c8b0956834b271`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 双冠龙 (`dilophosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -1500,28 +1505,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Dunkleosteus gallery poster, derived on 2026-11-30
+- Source: Dunkleosteus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `af6799561b25b51a6cc224d0d0acc552fb33723bca4a0acce16c6efbaca5522d`
+- Runtime SHA-256: `b125c253a85effa2c33a281371c9fb5f3b1721d693c615ed9ae805c04b71065d`
 - Modifications:
   - Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Dunkleosteus gallery poster, derived on 2026-11-30
+- Source: Dunkleosteus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `ae5b53e808351c29eb8c2ba9c86cc7fb201c39b6c9021f2356756b360d92c65e`
+- Runtime SHA-256: `b61708edbec6f2440fff59705f8d351815aa7b30e41c2eb03bf0b54047fe9437`
 - Modifications:
   - Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Dunkleosteus collection card, derived on 2026-11-30
+- Source: Dunkleosteus collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `8a64398f27767b7024d150b6e17a5cd1e0c01b9537952e271a1018a659e09b36`
+- Runtime SHA-256: `063ef9758ef8467c5e3b34c2f8f2dc9ecfa5338845f93207054c6fc55c4d835e`
 - Modifications:
   - Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -1530,9 +1535,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Dunkleosteus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/dunkleosteus/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `8ac7bb83702f77a64bb310812faf5c424af433b3cc707c7cc68effeb1b2d0ad3`
+- Runtime SHA-256: `4df15feec85e899cbd082df5e383e81f0e74e50ae0666ff3f0878b6f7cf1b08a`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 似鸡龙 (`gallimimus`)
 
 ### `audio/narration.en.mp3`
@@ -1912,28 +1918,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Iguanodon gallery poster, derived on 2026-11-30
+- Source: Iguanodon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `923ff6e6df3aa36693d9d89c4c5d17b68ed6205d096b0870eacd603f5ba0d02a`
+- Runtime SHA-256: `b9e3da2eb9b22ec4b12deba794b151ee8feb34db9f070fd63cc0821f60452f9c`
 - Modifications:
   - Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Iguanodon gallery poster, derived on 2026-11-30
+- Source: Iguanodon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `641c144e843cef332e4ae587efee7d20b8ae3199a5b1bcece8787a772b7e6af9`
+- Runtime SHA-256: `310c6dc1324d52f70d3860e6929f60aa09d4433d0e25de5e4fac8f5695de087b`
 - Modifications:
   - Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Iguanodon collection card, derived on 2026-11-30
+- Source: Iguanodon collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `bbac4c788e5c35a72b98019f5d879ceb79178dc66fa6ea5e1f090e0f9b896d56`
+- Runtime SHA-256: `59927fad182a1d4930f5de3c0a53da44e6c3576a0d0a5dd69b9514d68ec2f8ac`
 - Modifications:
   - Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -1942,9 +1948,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Iguanodon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/iguanodon/phase4-t01-polish-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `ffe6bdb4cf444d54cceb915ec069850ce577573615b369b148bbaf94102ea1e5`
+- Runtime SHA-256: `9ee4c4df608d8ecec9dcd9b36e19421836d46b5b02ae9f1998c54825583dc284`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 滑齿龙 (`liopleurodon`)
 
 ### `audio/narration.en.mp3`
@@ -1986,28 +1993,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Liopleurodon gallery poster, derived on 2026-11-30
+- Source: Liopleurodon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `4972527478364521259e4b43d464ec421c76618e9fca95ef32e31432c5612894`
+- Runtime SHA-256: `0d10f1eec05b149da3bbcbe9c65fac9c89ad69abc7126679363c5abbf3e166be`
 - Modifications:
   - Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Liopleurodon gallery poster, derived on 2026-11-30
+- Source: Liopleurodon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `11bed834e7f2ccdb71a8a108bfbf7f7908ea0ca49e476e8d0be18323f8586cef`
+- Runtime SHA-256: `099d466a96e116fa2480de3ef7b36128b168611fde62ffe0d479dbf78023630d`
 - Modifications:
   - Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Liopleurodon collection card, derived on 2026-11-30
+- Source: Liopleurodon collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `3bd913ced32c03bcc05160b820fcf5678187202b1f80f3eb7304ad9268570ff3`
+- Runtime SHA-256: `1ba414322c3ac8f54ec17164b3f0f802cce5080ee9ae3312accae895f70ddff8`
 - Modifications:
   - Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -2016,9 +2023,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Liopleurodon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/liopleurodon/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `83899cafbff9f881f3669801f3a22a2677767c8d4743da2b78e1cdd61882bc8b`
+- Runtime SHA-256: `770271cb690f8ff2c0a662ac466e6028ea215a505d2a5d8c36327fc0f3f3515b`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 梅氏利维坦鲸 (`livyatan`)
 
 ### `audio/narration.en.mp3`
@@ -2568,28 +2576,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Megatherium gallery poster, derived on 2026-11-30
+- Source: Megatherium gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `b6cea885eb7bed2ac08f9cf26eeb09f57fe13745f69f7e5f3fee2e60f0028ac2`
+- Runtime SHA-256: `4559c1b3b58765eb4a111d483c03f78db31e82c6014afbbf56f5cf6e2f5458db`
 - Modifications:
   - Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Megatherium gallery poster, derived on 2026-11-30
+- Source: Megatherium gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `51d19c4186ef3d1b005a3598362ff44fbd23ed6951c17abbbf1f859da496a991`
+- Runtime SHA-256: `210f5179b1fa4c918776e73ad2d6f89e6046fa8e6fc21870419faeabb853b534`
 - Modifications:
   - Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Megatherium collection card, derived on 2026-11-30
+- Source: Megatherium collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `d8c642e05bc9503ee32aa8c2f2ebce957667a95aac5428daebaf17c4ead76ecc`
+- Runtime SHA-256: `3e4669c150fa7edd98c1624b7761ceafbf7b1c439637faff535c29074450fe30`
 - Modifications:
   - Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -2598,9 +2606,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Megatherium 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/megatherium/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `a58691ba10499e2434421fb59a81bd86583e10cadd36f4abc42b6e967dc2023b`
+- Runtime SHA-256: `b7727c070ff8fc1ade54b41fc674c2f3d1d763c24431d692dfbd1beebd882c39`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 小盗龙 (`microraptor`)
 
 ### `audio/narration.en.mp3`
@@ -2642,28 +2651,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Microraptor gallery poster, derived on 2026-11-30
+- Source: Microraptor gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `48dc74bc4e1fc75e5d482fb78d82c63dc253e4948a3ec6e67320480cc6a753e3`
+- Runtime SHA-256: `a672f3ba4cfca49b7f0876b65a74c4034325b0dc23bbfb819f0f62fa68f53e77`
 - Modifications:
   - Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Microraptor gallery poster, derived on 2026-11-30
+- Source: Microraptor gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `c349aab8b7c2659063e8cbb2038ac01d468267d404356776e6a493f026788612`
+- Runtime SHA-256: `3a9ff3b06997f0bf9c1247346d3849ab6f21f51d5a144cc4f19824316139a99a`
 - Modifications:
   - Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Microraptor collection card, derived on 2026-11-30
+- Source: Microraptor collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `4939fac6759609980ce4c5aa753348ba72cee164117a250137f8fc2d4fa2efa7`
+- Runtime SHA-256: `ce337590559946ffbdaedab551b7dd4e1fe6567bfa3dcf92a3f5d6905aaa2ae6`
 - Modifications:
   - Rendered Idle at 67/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -2672,9 +2681,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Microraptor 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/microraptor/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `bafa00efe0dc645047bf5057eaa567aa3b005cc4d48124d398ecadccd2ff8890`
+- Runtime SHA-256: `156a2e75f631be044cf4664dd197fe09d7667f92cb85c38196e4eea2877aeb53`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 沧龙 (`mosasaurus`)
 
 ### `audio/narration.en.mp3`
@@ -2886,28 +2896,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Oviraptor gallery poster, derived on 2026-11-30
+- Source: Oviraptor gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `be46a25935fc82b9335f373f1c8795ec1fa217fcc54d6906ca93203874e0e047`
+- Runtime SHA-256: `158ea5547bae40ef0fc364c1e746728f58e7064aa0f291105a382e8480335351`
 - Modifications:
   - Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Oviraptor gallery poster, derived on 2026-11-30
+- Source: Oviraptor gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `9f12b979a42f7a9dd684f6fbc75b1a3f2f4124160d523ed9eca7ef329ac2cfca`
+- Runtime SHA-256: `cf80ff32628f5d4a68648e572d718b293fbacdfd4602a117fa1825d31c56e63e`
 - Modifications:
   - Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Oviraptor collection card, derived on 2026-11-30
+- Source: Oviraptor collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `41020bf63569a7de0629a649b009b54c80cc6a4c7610e653f94ac2b03da56293`
+- Runtime SHA-256: `f4ff9fe0131ae049c20c85212ae0fcf83032abd8f09ad24e0488bb7eb9592746`
 - Modifications:
   - Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -2916,9 +2926,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Oviraptor 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/oviraptor/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `d0d7328554fae0d194ae9cfb79f9277723d816f38e5df853d383298ded17d810`
+- Runtime SHA-256: `d0691d6d39631ca7925d47ce4be7e2de00b331d1c43cc901f717257e1cf99dca`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 肿头龙 (`pachycephalosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -3286,28 +3297,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Protoceratops gallery poster, derived on 2026-11-30
+- Source: Protoceratops gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `9aeece0f93bf72cff121aca4d08b7393055d3c4bbb9bc14ecd91b48063949d97`
+- Runtime SHA-256: `c564054a5fc2bded60a94cd990dc9bafd6e9f33b5cccfae25f80e4827bc344ce`
 - Modifications:
   - Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Protoceratops gallery poster, derived on 2026-11-30
+- Source: Protoceratops gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `5f0550adfea7537f9989d8bf665197d7f652e55c51b21e985075f5526d59ee45`
+- Runtime SHA-256: `230ffbb5eb468199fde31ca18b979bb1084b8e313159d705c3b721ed5f6b0e45`
 - Modifications:
   - Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Protoceratops collection card, derived on 2026-11-30
+- Source: Protoceratops collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `37b0cbc823ef92d4973f0e4882e489c33a5c50f7a3e907506e7b6564b79737cc`
+- Runtime SHA-256: `939667cf15f0175408ea33e2e5a629aedcf84559b8b85afd033f6548cb75c878`
 - Modifications:
   - Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -3316,9 +3327,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Protoceratops 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/protoceratops/ws3-compress-20261125/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `800fd5c73a933730d8651d70d250fb704dfd2689bae46398385a1363eebffeba`
+- Runtime SHA-256: `2771d021bf4412654ffba9ab94abca12789325a2c744e883d1d49219d8076792`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 无齿翼龙 (`pteranodon`)
 
 ### `audio/narration.en.mp3`
@@ -3445,28 +3457,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Pterodactylus gallery poster, derived on 2026-11-30
+- Source: Pterodactylus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `6d69f3d802e45845097c4c785982edd0dd39837371443cbd63127cb7909d070d`
+- Runtime SHA-256: `d037f2f65df8deab7150964df45c76c2e47b6d4cf0bf584c4f2bbf37c96ad150`
 - Modifications:
   - Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Pterodactylus gallery poster, derived on 2026-11-30
+- Source: Pterodactylus gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `08da3859313728d81d2300f9aec4a9c0f35b0589d0a8275ac318a4e863ab2181`
+- Runtime SHA-256: `c2794215855ffe74d2363771dd5022efac18f1c24d24168d26ba424184e80ded`
 - Modifications:
   - Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Pterodactylus collection card, derived on 2026-11-30
+- Source: Pterodactylus collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `4a4e86e64817c006c7d8083448c34ccba23dd24c47f1ee6bca3f9537466ecb47`
+- Runtime SHA-256: `899c03f4e5c4b389ed818539430f8801ecf51a5f7b74f28885296ad7f7ebb637`
 - Modifications:
   - Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -3475,9 +3487,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Pterodactylus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/pterodactylus/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `b0b652ef0be932013b726f4dc79fc28da1d9f3e6964a818a65c888eb2de23469`
+- Runtime SHA-256: `1e5f93c2f2a72478b28fc84b5b23c6ab4d67f4a1c81324051e7478ba4fdff9cc`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 风神翼龙 (`quetzalcoatlus`)
 
 ### `audio/narration.en.mp3`
@@ -3928,28 +3941,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Smilodon gallery poster, derived on 2026-11-30
+- Source: Smilodon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `ef37911a17ca56588391def52d00717871aa36bec823d68d17702b45aa1c02ed`
+- Runtime SHA-256: `4d6a2dc99082a84114d4a3562cdbb7ab34944e382293a3f47dd1a2679d2e77d1`
 - Modifications:
   - Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Smilodon gallery poster, derived on 2026-11-30
+- Source: Smilodon gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `b41d96e3217d7ec43aae42914c2a6bfae6cd1489a3818f75cdeb5a93bd51aded`
+- Runtime SHA-256: `b493186456b67cc34aeda68484cc365a9a4309ba4df26c6e2545620a4199ca8a`
 - Modifications:
   - Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Smilodon collection card, derived on 2026-11-30
+- Source: Smilodon collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `9b2856dd00da3473ecf99aebeba26081fc1643e60f6a9b8c8729dc417a23e724`
+- Runtime SHA-256: `9fc018ee597a9f4f6069c0f22fc7bf3d027747af73759e0a42f3a584d01f23ae`
 - Modifications:
   - Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -3958,9 +3971,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Smilodon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/smilodon/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `4af0dd7847d227517f19909414e42924571aed99b69586a2a27217f614b65a20`
+- Runtime SHA-256: `1450c14b9d5c75a973e949cb8432adcab21bf8c0dabf80bb851c5722a63310db`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 索德斯翼龙 (`sordes`)
 
 ### `audio/narration.en.mp3`
@@ -4747,28 +4761,28 @@ content, contributions, and Brand Assets follow the separate scopes in
 ### `images/poster-portrait.webp`
 
 - Asset type: poster
-- Source: Velociraptor gallery poster, derived on 2026-11-30
+- Source: Velociraptor gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `934bf5b147c5687941b33a2bcf866381a8de4f2f36f2591a1b91e16d4359c863`
+- Runtime SHA-256: `c2e73989b0a62ff7636ccdd9717cf522f38c3e0fdc34868d4136a1394496361f`
 - Modifications:
   - Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees for the transparent portrait poster.
 ### `images/poster.webp`
 
 - Asset type: poster
-- Source: Velociraptor gallery poster, derived on 2026-11-30
+- Source: Velociraptor gallery poster, derived on 2026-12-01
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `b43f5e64508bd6764cb38a86066f1a2e2bed70162dfb07cac20bf07150930a5e`
+- Runtime SHA-256: `96faea7d3289e7fb50d8e32fb7e014a99e9b583c35494b03f3a0bd0d2891280c`
 - Modifications:
   - Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees for the transparent landscape poster.
 ### `images/thumbnail.webp`
 
 - Asset type: thumbnail
-- Source: Velociraptor collection card, derived on 2026-11-30
+- Source: Velociraptor collection card, derived on 2026-12-01
 - License: [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details. Habitat illustration by Leon Made This.
-- Runtime SHA-256: `4605153eaf7f0062ba469c29a4049594798d9d662c9534c01dfc321205bd8eb1`
+- Runtime SHA-256: `bac1939bd6c7b791ece2f799080e3ed321a81c0cc493332cc4a850f539ef06ba`
 - Modifications:
   - Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees and composited the model over its landscape habitat.
 ### `model/model.glb`
@@ -4777,9 +4791,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Velociraptor 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/velociraptor/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `3e896bb465af768287510a15137525e99e32b2e25fdfd90e3f3fc6b20c2c56cc`
+- Runtime SHA-256: `5947f58ad73fc2d4650e301935962f02446b9a22805d33ba7edeab418d1d3c0f`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 剑射鱼 (`xiphactinus`)
 
 ### `audio/narration.en.mp3`

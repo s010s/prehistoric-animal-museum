@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "800fd5c73a933730d8651d70d250fb704dfd2689bae46398385a1363eebffeba",
-      "bytes": 7349360
+      "sha256": "2771d021bf4412654ffba9ab94abca12789325a2c744e883d1d49219d8076792",
+      "bytes": 3368064
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Protoceratops gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "5f0550adfea7537f9989d8bf665197d7f652e55c51b21e985075f5526d59ee45",
-      "bytes": 73300
+      "sha256": "230ffbb5eb468199fde31ca18b979bb1084b8e313159d705c3b721ed5f6b0e45",
+      "bytes": 74588
     },
     "modifications": [
       "Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Protoceratops gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "9aeece0f93bf72cff121aca4d08b7393055d3c4bbb9bc14ecd91b48063949d97",
-      "bytes": 18338
+      "sha256": "c564054a5fc2bded60a94cd990dc9bafd6e9f33b5cccfae25f80e4827bc344ce",
+      "bytes": 18514
     },
     "modifications": [
       "Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Protoceratops collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "37b0cbc823ef92d4973f0e4882e489c33a5c50f7a3e907506e7b6564b79737cc",
-      "bytes": 23300
+      "sha256": "939667cf15f0175408ea33e2e5a629aedcf84559b8b85afd033f6548cb75c878",
+      "bytes": 23238
     },
     "modifications": [
       "Rendered Idle at 102/24 seconds from the gallery opening yaw of 28 degrees and composited the model over its landscape habitat."

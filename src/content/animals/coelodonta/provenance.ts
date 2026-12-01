@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "6cc26599789f479432d91042c7f2db6d2bc30c4551554825ce14e21d854fc3cf",
-      "bytes": 6682072
+      "sha256": "3986e78edc46a30a42af401f66c6454d87a5007f3fc0bad9bb1db8ea8b4b75d4",
+      "bytes": 3746436
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Coelodonta gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "fcfd59626e608ec35b3744d51a86e25ed34af4892897f5ca1aa7dd8178d0d802",
-      "bytes": 57036
+      "sha256": "be21c6fbe996c3542e9f4765d82723860f23e47dbb9988cf83ea855145e8847a",
+      "bytes": 58066
     },
     "modifications": [
       "Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Coelodonta gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "5638a88c6ccafb81da3ae8880da1a0314f9c7224a713e7127365445c0e32d00b",
-      "bytes": 21098
+      "sha256": "21356fbc73bfd504d7d98c5db83f23c339306a80db08de9b0c74d30fc7685497",
+      "bytes": 21120
     },
     "modifications": [
       "Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Coelodonta collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "c2cc6d0396f3b5649b2c123607ce525f1b591dd80e9a1170b5a833e9437258fb",
-      "bytes": 30226
+      "sha256": "76fdae67f65cbaa9bb70b9821d23b44ca4ecdd61b9738e988dc8fd62791aea71",
+      "bytes": 30166
     },
     "modifications": [
       "Rendered Idle at 62/24 seconds from the gallery opening yaw of 26 degrees and composited the model over its landscape habitat."

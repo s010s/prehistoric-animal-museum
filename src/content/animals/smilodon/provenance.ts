@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "4af0dd7847d227517f19909414e42924571aed99b69586a2a27217f614b65a20",
-      "bytes": 4532700
+      "sha256": "1450c14b9d5c75a973e949cb8432adcab21bf8c0dabf80bb851c5722a63310db",
+      "bytes": 2516356
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Smilodon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "b41d96e3217d7ec43aae42914c2a6bfae6cd1489a3818f75cdeb5a93bd51aded",
-      "bytes": 75802
+      "sha256": "b493186456b67cc34aeda68484cc365a9a4309ba4df26c6e2545620a4199ca8a",
+      "bytes": 76286
     },
     "modifications": [
       "Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Smilodon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "ef37911a17ca56588391def52d00717871aa36bec823d68d17702b45aa1c02ed",
-      "bytes": 23822
+      "sha256": "4d6a2dc99082a84114d4a3562cdbb7ab34944e382293a3f47dd1a2679d2e77d1",
+      "bytes": 24122
     },
     "modifications": [
       "Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Smilodon collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "9b2856dd00da3473ecf99aebeba26081fc1643e60f6a9b8c8729dc417a23e724",
-      "bytes": 36844
+      "sha256": "9fc018ee597a9f4f6069c0f22fc7bf3d027747af73759e0a42f3a584d01f23ae",
+      "bytes": 36812
     },
     "modifications": [
       "Rendered Idle at 88/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat."

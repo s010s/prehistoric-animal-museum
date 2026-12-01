@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "a58691ba10499e2434421fb59a81bd86583e10cadd36f4abc42b6e967dc2023b",
-      "bytes": 14465916
+      "sha256": "b7727c070ff8fc1ade54b41fc674c2f3d1d763c24431d692dfbd1beebd882c39",
+      "bytes": 5545656
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Megatherium gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "51d19c4186ef3d1b005a3598362ff44fbd23ed6951c17abbbf1f859da496a991",
-      "bytes": 57782
+      "sha256": "210f5179b1fa4c918776e73ad2d6f89e6046fa8e6fc21870419faeabb853b534",
+      "bytes": 58202
     },
     "modifications": [
       "Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Megatherium gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "b6cea885eb7bed2ac08f9cf26eeb09f57fe13745f69f7e5f3fee2e60f0028ac2",
-      "bytes": 22142
+      "sha256": "4559c1b3b58765eb4a111d483c03f78db31e82c6014afbbf56f5cf6e2f5458db",
+      "bytes": 22588
     },
     "modifications": [
       "Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Megatherium collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "d8c642e05bc9503ee32aa8c2f2ebce957667a95aac5428daebaf17c4ead76ecc",
-      "bytes": 42912
+      "sha256": "3e4669c150fa7edd98c1624b7761ceafbf7b1c439637faff535c29074450fe30",
+      "bytes": 42858
     },
     "modifications": [
       "Rendered Idle at 76/24 seconds from the gallery opening yaw of 30 degrees and composited the model over its landscape habitat."

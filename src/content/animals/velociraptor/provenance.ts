@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "3e896bb465af768287510a15137525e99e32b2e25fdfd90e3f3fc6b20c2c56cc",
-      "bytes": 11288572
+      "sha256": "5947f58ad73fc2d4650e301935962f02446b9a22805d33ba7edeab418d1d3c0f",
+      "bytes": 4841068
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Velociraptor gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "b43f5e64508bd6764cb38a86066f1a2e2bed70162dfb07cac20bf07150930a5e",
-      "bytes": 38160
+      "sha256": "96faea7d3289e7fb50d8e32fb7e014a99e9b583c35494b03f3a0bd0d2891280c",
+      "bytes": 38038
     },
     "modifications": [
       "Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Velociraptor gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "934bf5b147c5687941b33a2bcf866381a8de4f2f36f2591a1b91e16d4359c863",
-      "bytes": 19006
+      "sha256": "c2e73989b0a62ff7636ccdd9717cf522f38c3e0fdc34868d4136a1394496361f",
+      "bytes": 19244
     },
     "modifications": [
       "Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Velociraptor collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "4605153eaf7f0062ba469c29a4049594798d9d662c9534c01dfc321205bd8eb1",
-      "bytes": 27154
+      "sha256": "bac1939bd6c7b791ece2f799080e3ed321a81c0cc493332cc4a850f539ef06ba",
+      "bytes": 27186
     },
     "modifications": [
       "Rendered Idle at 22/24 seconds from the gallery opening yaw of 24 degrees and composited the model over its landscape habitat."

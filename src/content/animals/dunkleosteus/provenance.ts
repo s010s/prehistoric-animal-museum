@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "8ac7bb83702f77a64bb310812faf5c424af433b3cc707c7cc68effeb1b2d0ad3",
-      "bytes": 11378804
+      "sha256": "4df15feec85e899cbd082df5e383e81f0e74e50ae0666ff3f0878b6f7cf1b08a",
+      "bytes": 4354784
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Dunkleosteus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "ae5b53e808351c29eb8c2ba9c86cc7fb201c39b6c9021f2356756b360d92c65e",
-      "bytes": 53814
+      "sha256": "b61708edbec6f2440fff59705f8d351815aa7b30e41c2eb03bf0b54047fe9437",
+      "bytes": 53510
     },
     "modifications": [
       "Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Dunkleosteus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "af6799561b25b51a6cc224d0d0acc552fb33723bca4a0acce16c6efbaca5522d",
-      "bytes": 18774
+      "sha256": "b125c253a85effa2c33a281371c9fb5f3b1721d693c615ed9ae805c04b71065d",
+      "bytes": 18964
     },
     "modifications": [
       "Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Dunkleosteus collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "8a64398f27767b7024d150b6e17a5cd1e0c01b9537952e271a1018a659e09b36",
-      "bytes": 18132
+      "sha256": "063ef9758ef8467c5e3b34c2f8f2dc9ecfa5338845f93207054c6fc55c4d835e",
+      "bytes": 18520
     },
     "modifications": [
       "Rendered Idle at 55/24 seconds from the gallery opening yaw of 24 degrees and composited the model over its landscape habitat."

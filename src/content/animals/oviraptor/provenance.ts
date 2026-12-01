@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "d0d7328554fae0d194ae9cfb79f9277723d816f38e5df853d383298ded17d810",
-      "bytes": 6603080
+      "sha256": "d0691d6d39631ca7925d47ce4be7e2de00b331d1c43cc901f717257e1cf99dca",
+      "bytes": 3833664
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Oviraptor gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "9f12b979a42f7a9dd684f6fbc75b1a3f2f4124160d523ed9eca7ef329ac2cfca",
-      "bytes": 45816
+      "sha256": "cf80ff32628f5d4a68648e572d718b293fbacdfd4602a117fa1825d31c56e63e",
+      "bytes": 46068
     },
     "modifications": [
       "Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Oviraptor gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "be46a25935fc82b9335f373f1c8795ec1fa217fcc54d6906ca93203874e0e047",
-      "bytes": 20518
+      "sha256": "158ea5547bae40ef0fc364c1e746728f58e7064aa0f291105a382e8480335351",
+      "bytes": 20530
     },
     "modifications": [
       "Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Oviraptor collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "41020bf63569a7de0629a649b009b54c80cc6a4c7610e653f94ac2b03da56293",
-      "bytes": 33120
+      "sha256": "f4ff9fe0131ae049c20c85212ae0fcf83032abd8f09ad24e0488bb7eb9592746",
+      "bytes": 33224
     },
     "modifications": [
       "Rendered Idle at 54/24 seconds from the gallery opening yaw of 25 degrees and composited the model over its landscape habitat."

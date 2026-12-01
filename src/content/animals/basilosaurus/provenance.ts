@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "fb87a59619d1e97b5cd654c2b025cc56c9344142c0a0904b18da4dcdfe248090",
-      "bytes": 5726872
+      "sha256": "b9dfb62757b9bfcb3a941594ed8884bb2ee4c407190c197bcc0a95244e9968ad",
+      "bytes": 2541784
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
@@ -98,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Basilosaurus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -110,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "056cae88175e79edb08f43d00a2e4cee626dd890416a4837c66297f8020174f8",
-      "bytes": 23974
+      "sha256": "dd20be9b2c789503907a8f4b11b72964b15d7a1da41ed3fce451be49bc496077",
+      "bytes": 24050
     },
     "modifications": [
       "Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees for the transparent landscape poster."
@@ -129,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Basilosaurus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -141,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "8ef70c8bcd63315de87ef16d27fcda27fbfe324cf0a75cd98868bdbd90220fbd",
-      "bytes": 7870
+      "sha256": "74de85e65c928b4cfd72350e16b687c6092d6027766d1546d8cf7a1f863c9e5a",
+      "bytes": 7900
     },
     "modifications": [
       "Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees for the transparent portrait poster."
@@ -160,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Basilosaurus collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -173,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "1e61d2ac3929c3ac9e3632f6d2748e213e1eb461a6894872d368356e65c094f5",
-      "bytes": 6676
+      "sha256": "6a0284b97df497eb47198b84540573cd9642640b5b369c290cf96866aa5067e0",
+      "bytes": 6666
     },
     "modifications": [
       "Rendered Idle at 69/24 seconds from the gallery opening yaw of 19 degrees and composited the model over its landscape habitat."
