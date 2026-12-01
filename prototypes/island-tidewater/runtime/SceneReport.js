@@ -17,13 +17,15 @@ export function bindSceneReport(runtime,build){
    place:{arrivalId:a.currentLandmark,title:document.querySelector('#place-title')?.textContent,nearby:a.regionMap?.stats().label},
    camera:{position:p.toArray(),quaternion:q,headingDegrees:(Math.atan2(v.x,-v.z)*180/Math.PI+360)%360,pitchDegrees:Math.asin(Math.max(-1,Math.min(1,v.y)))*180/Math.PI,eulerYXZRadians:[e.x,e.y,e.z],fov:c.fov,zoom:c.zoom,freeCam:!!a.freeCam,mode:a.freeCam?'fly':a.player?.mode??'unknown',groundHeight:ground,heightAboveGround:Number.isFinite(ground)?p.y-ground:null},
    frame:{gpu:runtime.lastFrame?.frame??null,worldTime:G.time.value,running:runtime.running,output:[a.engine.width,a.engine.height],internal:[a.sceneRenderer.sceneRT.width,a.sceneRenderer.sceneRT.height],renderScale:a.settings.renderScale,aaMode:a.post?.aaMode},
-   environment:{timeOfDay:a.settings.timeOfDay,windSpeed:G.windSpeed.value,windDirection:G.windDir.value.toArray(),exposure:a.settings.exposure,post:{autoExposure:a.post.autoExposure.enabled.value,filmGrain:a.post.params.grain.value,sharpen:a.post.params.sharpen.value,lookupTexturesReady:!!(a.post.aa.area&&a.post.aa.search),smaaBuilt:!!a.post.aa._smaa,actualPreFilter:a.post.aaMode==='smaataa'?(a.post.aa.area&&a.post.aa.search?'smaa':'fxaa fallback'):'none'},cloudShadowStrength:a.clouds?.shadowStrength.value??null,cloudShadow:a.clouds?.stabilityStats?.()??null},
+   environment:{timeOfDay:a.settings.timeOfDay,worldEnvironment:a.worldEnv?.serialize?.()??null,windSpeed:G.windSpeed.value,windDirection:G.windDir.value.toArray(),exposure:a.settings.exposure,post:{autoExposure:a.post.autoExposure.enabled.value,filmGrain:a.post.params.grain.value,sharpen:a.post.params.sharpen.value,lookupTexturesReady:!!(a.post.aa.area&&a.post.aa.search),smaaBuilt:!!a.post.aa._smaa,actualPreFilter:a.post.aaMode==='smaataa'?(a.post.aa.area&&a.post.aa.search?'smaa':'fxaa fallback'):'none'},cloudShadowStrength:a.clouds?.shadowStrength.value??null,cloudShadow:a.clouds?.stabilityStats?.()??null},
    grass:gs?{visible:gs.visible,range:gs.range,cells:gs.cells,triangles:gs.triangles,visibility:gs.rangeAudit,groundAtCamera:grass.probeAt?.(p.x,p.z)??null}:null,
    review:{canopy:a.vegetation?.stats().canopyReview,ground:a.terrain?.review?Object.fromEntries(Object.entries(a.terrain.review.fields).map(([k,f])=>[k,f.value])):null,hillShadow:{...a.terrainGPU?.hillShadowStats,enabled:a.terrainGPU?.uSunBaked.value??null,terrainCast:a.terrain?.mesh.castShadow??null},habitatLegacyWater:a.creekData?.appearance.review.fields.legacyWater.value??null,surfPresentation:a.shoreSim?.stats().presentation??null,inlandPathLegacy:a.water?.material.depthReview.fields.pathLegacy.value??null,waterDebug:a.water?.material.debugMode?.value??0},
    axes:'metres; Y up; north=-Z; heading clockwise from north; pitch positive up',errors:runtime.errors.slice(-4)};
   const image=withImage?sceneImage(a.engine.canvas,packet):null;
   const f=n=>Number(n).toFixed(2);
-  const text=`史前天地现场 ${packet.id}\n${packet.place.title} · ${packet.place.nearby??''}\n坐标（米）X ${f(p.x)} / Y ${f(p.y)} / Z ${f(p.z)}\n朝向 ${f(packet.camera.headingDegrees)}° / 俯仰 ${f(packet.camera.pitchDegrees)}° / 视场 ${f(c.fov)}°\n${packet.camera.mode} · ${packet.frame.output.join('×')} · 版本 ${build.sourceHash.slice(0,12)}\n${packet.image?'配套截图 '+packet.image.filename:'截图请附上以下完整定位信息。'}\n坐标为虚拟场景，不含设备位置。\n\n${JSON.stringify(packet,null,2)}`;
+  const envStats=a.worldEnv?.stats?.();
+  const envLine=envStats?`时间 ${envStats.timeFormatted}（${envStats.timePeriod}） · 天气 ${envStats.weatherLabel}（${envStats.weatherResolved}）`:`时间 ${f(a.settings.timeOfDay)} 时`;
+  const text=`史前天地现场 ${packet.id}\n${packet.place.title} · ${packet.place.nearby??''}\n${envLine}\n坐标（米）X ${f(p.x)} / Y ${f(p.y)} / Z ${f(p.z)}\n朝向 ${f(packet.camera.headingDegrees)}° / 俯仰 ${f(packet.camera.pitchDegrees)}° / 视场 ${f(c.fov)}°\n${packet.camera.mode} · ${packet.frame.output.join('×')} · 版本 ${build.sourceHash.slice(0,12)}\n${packet.image?'配套截图 '+packet.image.filename:'截图请附上以下完整定位信息。'}\n坐标为虚拟场景，不含设备位置。\n\n${JSON.stringify(packet,null,2)}`;
   box.value=text;runtime.sceneReport={id:packet.id,capturedAt:packet.capturedAt,sourceHash:packet.sourceHash};
   return {packet,text,image};
  };
@@ -85,7 +87,15 @@ export function bindSceneReport(runtime,build){
    if(Math.abs(e.z)>.001)throw Error('此机位含滚转角，当前飞行相机暂不支持');
    const a=runtime.app;runtime.clearInput();a.setFreeCam(true);a.fly.setPose(new Vector3(...c.position),e.y,e.x);a.fly.velocity.set(0,0,0);a.camera.fov=c.fov;a.camera.zoom=Number.isFinite(c.zoom)&&c.zoom>=.5&&c.zoom<=8?c.zoom:1;a.camera.updateProjectionMatrix();
    a.query?.setCamera(c.position[0],c.position[2]);
-   if(Number.isFinite(data.environment?.timeOfDay)&&data.environment.timeOfDay>=0&&data.environment.timeOfDay<=24){a.settings.timeOfDay=data.environment.timeOfDay;a.updateSun();const select=document.querySelector('#light-time');if(select){const value=String(a.settings.timeOfDay);if(![...select.options].some(o=>o.value===value)){const option=document.createElement('option');option.value=value;option.textContent='现场 · '+value+' 时';select.add(option);}select.value=value;}}
+   if(a.worldEnv && data.environment?.worldEnvironment){
+    a.worldEnv.restore(data.environment.worldEnvironment);
+    runtime.syncEnvironmentUI?.();
+   }else if(Number.isFinite(data.environment?.timeOfDay)&&data.environment.timeOfDay>=0&&data.environment.timeOfDay<=24){
+    if(a.worldEnv)a.worldEnv.setTimeOfDay(data.environment.timeOfDay,{immediate:true});
+    else{a.settings.timeOfDay=data.environment.timeOfDay;a.updateSun();}
+    runtime.syncEnvironmentUI?.();
+    const select=document.querySelector('#light-time');if(select&&!a.worldEnv){const value=String(a.settings.timeOfDay);if(![...select.options].some(o=>o.value===value)){const option=document.createElement('option');option.value=value;option.textContent='现场 · '+value+' 时';select.add(option);}select.value=value;}
+   }
    const t=document.querySelector('#place-title');if(t)t.textContent='现场机位复现';const note=document.querySelector('#place-note');if(note)note.textContent='定点飞行观察，WASD 移动；地图可返回各区域。';
    a.currentLandmark='scene-report';runtime.resetHistory();runtime.resume();runtime.event('scene-report-restored',{id:typeof data.id==='string'?data.id.slice(0,80):null,versionMatches:data.sourceHash===build.sourceHash});details.open=false;
    message(data.sourceHash===build.sourceHash?'机位已还原 · 定点飞行观察':'机位已还原 · 来源版本不同，地形和画质可能有差异');

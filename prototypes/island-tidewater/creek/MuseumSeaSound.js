@@ -26,6 +26,7 @@ export class MuseumSeaSound extends SoundScape {
   this.surfProbeIn=0;
   this.surfExposure=0;this.surfEvents=[];this.surfCounts={crash:0,wash:0,back:0};
   this.forward=new Vector3();this.up=new Vector3();this.birdEvents=[];this.birdPeakRMS=0;this.flock=[];this.movementCounts={step:0,splash:0,swim:0,submerge:0,emerge:0};this.movementEvents=[];this.faunaAudioCounts={step:0,breath:0};
+  this._weatherAudio={rainIntensity:0,precipIntensity:0,snowFraction:0,dustFraction:0,dustStorm:0,daylight:1,windSpeed:3.2,overcast:0.25,rainGain:0,synthActive:false,dropTimer:0};
   try{this.savedChoice=localStorage.getItem('museum-natural-sound')??'off';}catch{this.savedChoice='off';}
  }
  _field(x,z,out){return this._shore.field.sampleRawAt?this._shore.field.sampleRawAt(x,z,out):super._field(x,z,out);}
@@ -119,11 +120,26 @@ export class MuseumSeaSound extends SoundScape {
  setIslandAmbience(plan){this.ambiencePlan=plan;this.freshwaterSound=new IslandFreshwaterSound(plan,this.seaLevel);}
  _bed(name,gain,now,tau,rate){
   const room=this.regionalSound;
-  if(name==='wind'||name==='crickets'){
-   if(!room||room.sample)gain=0;
-   else if(name==='crickets')gain*=room.insects;
-  }else if(name==='birds_dawn'&&room&&!room.sample)gain*=room.chorus;
-  else if(name==='surf_far'&&room)gain*=room.surfGain*(.24+.76*this.surfExposure);
+  const precipAmt=Math.max(this._weatherAudio?.precipIntensity??0,this._weatherAudio?.rainIntensity??0);
+  const snowFrac=this._weatherAudio?.snowFraction??0;
+  const dustStorm=this._weatherAudio?.dustStorm??0;
+  const birdQuiet=1-Math.min(1,Math.max(precipAmt*1.15,dustStorm*1.1));
+  const insectQuiet=1-Math.min(1,Math.max(precipAmt*1.15,snowFrac*1.2,dustStorm*1.1));
+  if(name==='wind'){
+   if(!room)gain=0;
+   else if(room.sample){
+    // Keep calm daytime sample creek quiet, while allowing breezy overcast/rain wind to swell naturally
+    const ws=this._weatherAudio?.windSpeed??3.2;
+    const windFactor=Math.max(0,Math.min(1,(ws-3.4)/2.4));
+    gain*=windFactor*windFactor*(3-2*windFactor)*0.68;
+   }
+  }else if(name==='crickets'){
+   if(!room)gain=0;
+   else if(room.sample)gain*=0.58*insectQuiet;
+   else gain*=room.insects*insectQuiet;
+  }else if(name==='birds_dawn'&&room){
+   gain*=(room.sample?0.85:room.chorus)*birdQuiet;
+  }else if(name==='surf_far'&&room)gain*=room.surfGain*(.24+.76*this.surfExposure);
   else if(name==='under_reef'&&room&&!room.sample&&!room.ocean)gain=0;
   return super._bed(name,gain,now,tau,rate);
  }
@@ -251,7 +267,102 @@ export class MuseumSeaSound extends SoundScape {
    }
   }
  }
- _life(dt){super._life(dt);} _whale(){} _reel(){}
+ _life(dt){
+  // Quiet gulls/terns during steady rain, active snowfall, or dust storms
+  if(Math.max(this._weatherAudio?.precipIntensity??0,this._weatherAudio?.rainIntensity??0,this._weatherAudio?.dustStorm??0)>0.38)return;
+  super._life(dt);
+ }
+ _birds(now,dt){
+  // Quiet daytime forest songbirds & doves during steady rain, active snowfall, or dust storms
+  if(Math.max(this._weatherAudio?.precipIntensity??0,this._weatherAudio?.rainIntensity??0,this._weatherAudio?.dustStorm??0)>0.35){
+   this._bed('birds_dawn',0,now,2);
+   this._singers.length=0;
+   return;
+  }
+  super._birds(now,dt);
+ }
+ _ensureRainSynth(){
+  if(this._rainNodes||!this.ctx||!this.above)return this._rainNodes;
+  const c=this.ctx,sr=c.sampleRate,seconds=3.0,len=Math.round(sr*seconds),fade=Math.round(sr*0.25);
+  const buf=c.createBuffer(2,len,sr);
+  for(let ch=0;ch<2;ch++){
+   const out=buf.getChannelData(ch);
+   // Smooth stereo pink-weighted noise (Paul Kellet filter) with seamless loop crossfade
+   let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+   const raw=new Float32Array(len+fade);
+   for(let i=0;i<raw.length;i++){
+    const w=Math.random()*2-1;
+    b0=0.99886*b0+w*0.0555179;
+    b1=0.99332*b1+w*0.0750759;
+    b2=0.96900*b2+w*0.1538520;
+    b3=0.86650*b3+w*0.3104856;
+    b4=0.55000*b4+w*0.5329522;
+    b5=-0.7616*b5-w*0.0168980;
+    raw[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.075;
+    b6=w*0.115926;
+   }
+   for(let i=0;i<len;i++){
+    let v=raw[i+fade];
+    if(i>=len-fade){
+     const t=(i-(len-fade))/fade;
+     v=v*Math.cos(t*Math.PI*0.5)+raw[i-(len-fade)]*Math.sin(t*Math.PI*0.5);
+    }
+    out[i]=v;
+   }
+  }
+  const bus=c.createGain();bus.gain.value=0;bus.connect(this.above);
+  const src=c.createBufferSource();src.buffer=buf;src.loop=true;
+  // Warm ground-patter body
+  const bodyBP=c.createBiquadFilter();bodyBP.type='bandpass';bodyBP.frequency.value=920;bodyBP.Q.value=0.62;
+  const bodyGain=c.createGain();bodyGain.gain.value=0.72;
+  // Soft foliage/canopy high shimmer
+  const leafBP=c.createBiquadFilter();leafBP.type='bandpass';leafBP.frequency.value=2650;leafBP.Q.value=0.82;
+  const leafLP=c.createBiquadFilter();leafLP.type='lowpass';leafLP.frequency.value=5600;
+  const leafGain=c.createGain();leafGain.gain.value=0.38;
+  src.connect(bodyBP).connect(bodyGain).connect(bus);
+  src.connect(leafBP).connect(leafLP).connect(leafGain).connect(bus);
+  src.start();
+  this._rainNodes={bus,src,bodyBP,bodyGain,leafBP,leafLP,leafGain};
+  return this._rainNodes;
+ }
+ _emitRainDrop(rainIntensity){
+  if(!this.ctx||!this._rainNodes||this.env.u>0.5)return;
+  const c=this.ctx,t=c.currentTime+0.004;
+  const src=c.createBufferSource();src.buffer=this._noiseBuffer();
+  const bp=c.createBiquadFilter();bp.type='bandpass';
+  bp.frequency.value=1350+Math.random()*2400;bp.Q.value=2.8+Math.random()*2.5;
+  const g=c.createGain(),peak=(0.010+Math.random()*0.016)*Math.min(1,rainIntensity*1.15);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(peak,t+0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.024+Math.random()*0.018);
+  const pan=c.createStereoPanner?c.createStereoPanner():null;
+  if(pan){pan.pan.value=(Math.random()*2-1)*0.82;src.connect(bp).connect(g).connect(pan).connect(this._rainNodes.bus);}
+  else src.connect(bp).connect(g).connect(this._rainNodes.bus);
+  src.start(t,Math.random()*0.8,0.05);
+  src.onended=()=>{bp.disconnect();g.disconnect();pan?.disconnect();};
+ }
+ _updateRainAudio(dt,envState){
+  const rain=Math.max(0,Math.min(1,envState?.rainIntensity??0));
+  this._weatherAudio.rainIntensity=rain;
+  if(rain>0.01&&this.ctx?.state==='running')this._ensureRainSynth();
+  if(!this._rainNodes||!this.ctx)return;
+  const now=this.ctx.currentTime;
+  // Gentle, non-fatiguing rain bed scaled by intensity (audible and cozy, never overpowering narration/animals)
+  const targetGain=rain>0.005?0.055+Math.pow(rain,0.85)*0.22:0;
+  this._rainNodes.bus.gain.setTargetAtTime(targetGain,now,0.35);
+  this._rainNodes.bodyBP.frequency.setTargetAtTime(780+rain*520,now,0.4);
+  this._rainNodes.leafBP.frequency.setTargetAtTime(2200+rain*1150,now,0.4);
+  this._weatherAudio.rainGain=targetGain;
+  this._weatherAudio.synthActive=targetGain>0.001;
+  if(rain>0.04&&this.ctx.state==='running'&&this.env.u<0.4){
+   this._weatherAudio.dropTimer-=dt;
+   if(this._weatherAudio.dropTimer<=0){
+    this._emitRainDrop(rain);
+    this._weatherAudio.dropTimer=0.075+Math.random()*(0.24-0.14*rain);
+   }
+  }
+ }
+ _whale(){} _reel(){}
  _flock(){
   this.flock.length=0;
   // Existing shore recordings are acoustic analogues for the real rendered coast flock.
@@ -299,7 +410,7 @@ export class MuseumSeaSound extends SoundScape {
   source.buffer=buffer;source.loop=true;source.connect(gain).connect(panner).connect(this.above);source.start();this.streamSource=source;
   this.streamState={...this.streamState,loaded:true,decodedSeconds:original.duration,loopSeconds:buffer.duration,channels:buffer.numberOfChannels,crossfadeSeconds:fade/original.sampleRate,sourceRMS:rms,sourcePeak:peak,gain:this.streamLevel,referenceMetres:2,maximumMetres:55,fadeMetres:[40,55],rolloff:1.4,underwater:'same native above-water lowpass and master',subjectiveListeningVerified:false};
  }
- updateAt(dt,camera,h,timeOfDay=12.6){
+ updateAt(dt,camera,h,timeOfDay=12.6,envState=null){
   if(!this.choice||this.paused)return;
   this._distanceAt-=dt;const p=camera.position;
   if(this.streamGain){
@@ -334,9 +445,20 @@ export class MuseumSeaSound extends SoundScape {
   if(this.ctx?.state==='running')this.freshwaterSound?.update(p,this.ctx,this.above,()=>this._want('pier_lap'),u);
   const shore=this._shore.shore;
   const surfIntensity=Math.min(1,shore.amplitude.value*shore.enabled.value/.6);
-  super.update(dt,{listener:{position:{x:p.x,y:p.y-this.seaLevel,z:p.z},forward:this.forward,up:this.up},underwater:u,depthBelowSurface:depth,distanceToShore:this._distance,coastDistance:(this.regionalSound.sample?this.terrain.heightAt(p.x,p.z)>this.seaLevel:!this.regionalSound.ocean)?-this._distance:this._distance,windSpeed:this.regionalSound.wind,surfIntensity,timeOfDay});
+  const daylight=envState?.daylight??1;
+  const weatherWindScale=Math.max(0.55,Math.min(2.4,(envState?.windSpeed??3.2)/3.2));
+  const combinedWind=(this.regionalSound?.wind??3.2)*weatherWindScale;
+  this._weatherAudio.daylight=daylight;
+  this._weatherAudio.windSpeed=combinedWind;
+  this._weatherAudio.overcast=envState?.overcast??0.25;
+  this._weatherAudio.precipIntensity=envState?.precipIntensity??envState?.rainIntensity??0;
+  this._weatherAudio.snowFraction=envState?.snowFraction??0;
+  this._weatherAudio.dustFraction=envState?.dustFraction??0;
+  this._weatherAudio.dustStorm=envState?.dustStorm??0;
+  this._updateRainAudio(dt,envState);
+  super.update(dt,{listener:{position:{x:p.x,y:p.y-this.seaLevel,z:p.z},forward:this.forward,up:this.up},underwater:u,depthBelowSurface:depth,distanceToShore:this._distance,coastDistance:(this.regionalSound.sample?this.terrain.heightAt(p.x,p.z)>this.seaLevel:!this.regionalSound.ocean)?-this._distance:this._distance,windSpeed:combinedWind,surfIntensity,daylight,timeOfDay});
  }
- stats(){let rms=0,birdRMS=0;if(this.analyser&&this.enabled){this.analyser.getFloatTimeDomainData(this.waveform);rms=Math.sqrt(this.waveform.reduce((a,x)=>a+x*x,0)/this.waveform.length);this.peakRMS=Math.max(this.peakRMS,rms);this.birdAnalyser.getFloatTimeDomainData(this.birdWaveform);birdRMS=Math.sqrt(this.birdWaveform.reduce((a,x)=>a+x*x,0)/this.birdWaveform.length);this.birdPeakRMS=Math.max(this.birdPeakRMS,birdRMS);}return {regional:{...this.regionalSound,freshwater:this.freshwaterSound?.stats()??[]},stream:{...this.streamState,distance:this.streamDistance??null,envelope:this.streamEnvelope??0,currentGain:this.streamGain?.gain.value??0},requested:this.choice,context:this.ctx?.state??'not-created',paused:this.paused,savedChoice:this.savedChoice,unlock:'explicit sound-button gesture; cold load is silent, never restores sound without a gesture',volume:this.volume,decoded:[...this._buffers.keys()],shoreDistance:this._distance,stations:this._stations?.length??0,surf:{exposure:this.surfExposure,counts:{...this.surfCounts},events:this.surfEvents.slice(-24)},movement:{counts:{...this.movementCounts},events:this.movementEvents.slice(-16)},faunaAudio:{...this.faunaAudioCounts},underwater:this.env.u,lowpassHz:this.muffle?.[0].frequency.value??null,outputRMS:rms,peakRMS:this.peakRMS,birdChannelRMS:birdRMS,birdChannelPeakRMS:this.birdPeakRMS,birdMeter:'post-HRTF/distance, before water filtering and master; total output measured post-limiter',birdEvents:this.birdEvents.slice(-24),voices:Object.fromEntries(Object.entries(this._voices).map(([k,v])=>[k,v.length])),failures:this.failures,source:'Tidewater CC0 audio/CREDITS.md',birdPerches:'actual nearest museum tree positions; modern shore-call analogues use the active, world-fixed Ichthyornis poses',singers:this._singers.map(s=>({x:s.x,y:s.y+this.seaLevel,z:s.z,bank:s.bank})),phase:'native ShoreWaves timing; positioned forest phrases and time-aware chorus'};}
+ stats(){let rms=0,birdRMS=0;if(this.analyser&&this.enabled){this.analyser.getFloatTimeDomainData(this.waveform);rms=Math.sqrt(this.waveform.reduce((a,x)=>a+x*x,0)/this.waveform.length);this.peakRMS=Math.max(this.peakRMS,rms);this.birdAnalyser.getFloatTimeDomainData(this.birdWaveform);birdRMS=Math.sqrt(this.birdWaveform.reduce((a,x)=>a+x*x,0)/this.birdWaveform.length);this.birdPeakRMS=Math.max(this.birdPeakRMS,birdRMS);}return {regional:{...this.regionalSound,freshwater:this.freshwaterSound?.stats()??[]},weatherAudio:{...this._weatherAudio},stream:{...this.streamState,distance:this.streamDistance??null,envelope:this.streamEnvelope??0,currentGain:this.streamGain?.gain.value??0},requested:this.choice,context:this.ctx?.state??'not-created',paused:this.paused,savedChoice:this.savedChoice,unlock:'explicit sound-button gesture; cold load is silent, never restores sound without a gesture',volume:this.volume,decoded:[...this._buffers.keys()],shoreDistance:this._distance,stations:this._stations?.length??0,surf:{exposure:this.surfExposure,counts:{...this.surfCounts},events:this.surfEvents.slice(-24)},movement:{counts:{...this.movementCounts},events:this.movementEvents.slice(-16)},faunaAudio:{...this.faunaAudioCounts},underwater:this.env.u,lowpassHz:this.muffle?.[0].frequency.value??null,outputRMS:rms,peakRMS:this.peakRMS,birdChannelRMS:birdRMS,birdChannelPeakRMS:this.birdPeakRMS,birdMeter:'post-HRTF/distance, before water filtering and master; total output measured post-limiter',birdEvents:this.birdEvents.slice(-24),voices:Object.fromEntries(Object.entries(this._voices).map(([k,v])=>[k,v.length])),failures:this.failures,source:'Tidewater CC0 audio/CREDITS.md + museum procedural Web Audio rain synthesis (zero external requests)',birdPerches:'actual nearest museum tree positions; modern shore-call analogues use the active, world-fixed Ichthyornis poses',singers:this._singers.map(s=>({x:s.x,y:s.y+this.seaLevel,z:s.z,bank:s.bank})),phase:'native ShoreWaves timing; positioned forest phrases, daylight/night chorus & procedural rain'};}
  async record(seconds=20,scope='mix'){
   if(!this.enabled||!this.choice||this.paused)throw Error('请先开启自然声并继续观察');
   const mimeType=['audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mimeType)throw Error('浏览器不支持本地声音记录');

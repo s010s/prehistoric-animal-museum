@@ -387,17 +387,26 @@ export class VaultEnvironmentFlight {
   }
  }
 
- update(time,camera,frustum,pxScale,sight,enabled) {
+ update(time,camera,frustum,pxScale,sight,enabled,env=null) {
   const cp=camera.position, terrain=this.data.terrain;
   this.visible={birds:0,insects:0,triangles:0};
   this.trackingFliers.length=0;
+  // Biological rhythm & weather coupling (P2-1):
+  // - Meganeura (insects) shelter as dusk/night falls or even light rain starts.
+  // - Ichthyornis & Sapeornis (birds) roost by night and retreat in moderate rain,
+  //   leaving only sparse stragglers during blue hour or light drizzle.
+  const night=env?.night??0, rain=env?.rain??0;
+  const insectActivity=(1-smooth(.10,.45,night))*(1-smooth(.06,.22,rain));
+  const birdActivity=(1-smooth(.20,.65,night))*(1-smooth(.08,.50,rain));
+  this.activity={insects:insectActivity,birds:birdActivity};
   const key=Math.floor(cp.x/WINDOW)+','+Math.floor(cp.z/WINDOW);
   for (const state of this.types.values()) {
    const {type,batch}=state;
    if (!batch) continue;
    const bird=type.kind==='bird', channel=bird?'birds':'insects';
+   const activeFrac=bird?birdActivity:insectActivity;
    for(const level of batch.levels)level.records.begin();
-   const local=enabled?(state.cells.get(key)??EMPTY):EMPTY;
+   const local=(enabled&&activeFrac>1e-3)?(state.cells.get(key)??EMPTY):EMPTY;
    if(local!==state.local){
     for(const f of state.local)if(!local.includes(f)){f.fresh=true;f.active=false;}
     state.local=local;
@@ -405,6 +414,7 @@ export class VaultEnvironmentFlight {
    for (const f of local) {
     const h=f.habitat, range=type.range, anchorDistance=Math.hypot(cp.x-h.x,cp.z-h.z);
     f.active=false;
+    if (activeFrac<.999 && (f.phase/TAU)>=activeFrac) {f.fresh=true;continue;}
     if (anchorDistance>range+Math.max(h.rx,h.rz)*1.2) {f.fresh=true;continue;}
     const angularVelocity=f.rate*f.direction;
     const a=time*angularVelocity+f.orbit,wobble=f.phase+time*(bird?.62:1.4);
@@ -469,6 +479,7 @@ export class VaultEnvironmentFlight {
    types:Object.fromEntries([...this.types.values()].map(s=>[s.id,{kind:s.type.kind,count:s.fliers.length,ready:!!s.batch,status:this.residency?.state(s.id)?.status??'outside',error:this.residency?.state(s.id)?.error??null,visible:s.batch?.levels.reduce((sum,l)=>sum+l.records.count,0)??0}])),
    habitats:this.habitats.map(h=>({id:h.id,species:h.species,center:[h.x,h.z],count:h.count})),
    visible:this.visible,
+   activity:this.activity??{insects:1,birds:1},
   };
  }
 }

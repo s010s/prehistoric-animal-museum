@@ -114,6 +114,14 @@ fn marineCrestsJoin(a:u32,b:u32)->bool{
   let neighbour=u32(continuation)*6u+slot*3u;
   endFade=select(0.0,1.0,marineCrestsJoin(e,neighbour));
  }`).replace(fade,'o.vLipFade = endFade * capA *');
+  // Calm turquoise backlit breaker-lip translucency at night so plunging waves
+  // stay deep ink-blue with subtle silver foam instead of glowing cyan.
+  const glowSeam='let glow = ( sun * tint * ( back * 0.9 + 0.08 ) + frame.skyIrradiance * tint * 1.4 ) * thin;';
+  const foamSeam='let foamLit = ( sun * ( max( dot( N, L ), 0.0 ) * 0.5 + 0.5 + back * 1.2 ) / PI + frame.skyIrradiance ) * 0.9;';
+  if(!mat.output.includes(glowSeam)||!mat.output.includes(foamSeam))throw Error('Pinned breaker night shading seam changed');
+  mat.output=mat.output
+   .replace(glowSeam,glowSeam.slice(0,-1)+' * ( 1.0 - frame.night * 0.88 );')
+   .replace(foamSeam,foamSeam.slice(0,-1)+' * mix( 1.0, 0.72, frame.night );');
   mat.needsUpdate=true;
  }
  _buildKernel() {

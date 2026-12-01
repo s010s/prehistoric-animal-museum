@@ -89,9 +89,13 @@ export class MuseumWaterMaterial extends WaterMaterial{
 #endif
 `);
   }
-  change('var thickness = pos.y - groundH;',`var thickness=pos.y-groundH;
+  change('var thickness = pos.y - groundH;',this.isMuseumOcean?`var thickness=pos.y-groundH;
  let receiver=worldFromDepth(screenUV,_waterSceneDepthAt(screenUV));
- if(receiver.y<pos.y+.04){thickness=min(thickness,max(pos.y-receiver.y,0.0));}`);
+ if(receiver.y<pos.y+.04){thickness=min(thickness,max(pos.y-receiver.y,0.0));}`:`var thickness=pos.y-groundH;
+ let receiver=worldFromDepth(screenUV,_waterSceneDepthAt(screenUV));
+ let recDist=length(receiver-pos);
+ let recWaterY=creekMeanAt(receiver.xz);
+ if(receiver.y<recWaterY+.04){thickness=min(thickness,max(max(recWaterY-receiver.y,0.0),smoothstep(.6,2.0,recDist)));}`);
   change('max( fwidth( thickness ) * 1.5, 0.004 )','max(fwidth(thickness)*1.5,0.025)');
   if(this.isMuseumOcean){
    change('if(receiver.y<pos.y+.04){thickness=min(thickness,max(pos.y-receiver.y,0.0));}',`
@@ -128,6 +132,13 @@ export class MuseumWaterMaterial extends WaterMaterial{
   change('outCol = mix( transmittedU * ( 1.0 - F ) + deepCol * F, foamUnder, sat( foam ) * 0.7 );',`museumReflect=museumUnderReflection(pos+Rr*.03,Rr,sigT,deepCol);
   let reflected=mix(deepCol,museumReflect.rgb,museumReflect.a);
   outCol=mix(transmittedU*(1.0-F)+reflected*F,foamUnder,sat(foam)*.7);`);
+  // Prevent shallow night ocean & wave crests from glowing neon cyan under
+  // night auto-exposure: keep nighttime water volume deep ink-blue while
+  // lunar specular & sky reflections carry the silver moonlight band.
+  change('let inAmb = frame.skyIrradiance * ( sigS * 0.25 + albedoMS * sigT ) * ( 1.0 - exp( - kAmb * pathLen ) ) / kAmb;',
+   'let inAmb = frame.skyIrradiance * mix(1.0, 0.24, frame.night) * ( sigS * 0.25 + albedoMS * sigT ) * ( 1.0 - exp( - kAmb * pathLen ) ) / kAmb;');
+  change('let sss = sunLight * sssCol * back * crest * mat.sss * smoothstep( 0.0, 0.25, L.y );',
+   'let sss = sunLight * sssCol * back * crest * mat.sss * smoothstep( 0.0, 0.25, L.y ) * ( 1.0 - frame.night * 0.88 );');
   change('r.color = vec4f( res, 1.0 );',`if(dbg==14){res=vec3f(seenFromBelow);}
  if(dbg==15){res=vec3f(museumF);}
  if(dbg==16){res=museumReflect.rgb;}

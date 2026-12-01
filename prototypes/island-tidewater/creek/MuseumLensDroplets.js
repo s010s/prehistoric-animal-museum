@@ -128,6 +128,9 @@ export class MuseumLensDroplets extends LensDroplets {
   // An atlas jump never carries the previous camera through a water surface.
   this._wasUnder=false;
   this.wet.value=0;
+  this._rainWet=0;
+  this._rainActive=false;
+  this._splashWet=0;
   this.age.value=this.duration;
  }
 
@@ -139,11 +142,71 @@ export class MuseumLensDroplets extends LensDroplets {
       this.duration=existing.duration;
       this._wasUnder=existing._wasUnder;
     }
+    this._rainWet=0;
+    this._rainActive=false;
+    this._splashWet=0;
     this.nativeModule=existing?.module??this.module;
     this.tileMask=new StorageBuffer({label:'lens tile bits',type:'u32',count:4});
     this.raster=null;
     this.module=new ShaderModule({name:this.nativeModule.name,code:sparseLensCode(this.nativeModule.code),
       bindings:{...this.nativeModule.bindings,sparseLensMask:{storage:()=>this.tileMask}}});
+  }
+
+  update(dt,underwater,rainOpts=null){
+    const safeDt=Math.min(0.1,Math.max(0,dt));
+    if(underwater){
+      this._splashWet=0;
+      this._rainWet=0;
+      this._rainActive=false;
+      this.wet.value=0;
+      this._wasUnder=true;
+      return;
+    }
+    if(this._wasUnder){
+      this._splashWet=1;
+      this.age.value=0;
+      this.seed.value=Math.random()*97;
+    }
+    this._wasUnder=false;
+    this._splashWet=Math.max(0,this._splashWet-safeDt/this.duration);
+
+    const rainBase=rainOpts?.rain??0;
+    const pitchUp=rainOpts?.pitchUp??0.5;
+    const shelter=rainOpts?.shelter??1.0;
+    // Visibility-thresholded lens droplets with hysteresis:
+    // - Dense forest canopy & horizontal drizzle stay inactive (wet = 0) so
+    //   lens.prepare() and final-pass droplet math skip 100% in steady state.
+    // - Exposed moderate rain or looking up into rain activates cleanly into
+    //   [0.30..0.44] with smooth ramp-in/ramp-out, single re-seed on dry->wet
+    //   onset, and monotonic age (never teleports droplets backward after splash).
+    const canopyExposure=Math.max(0,Math.min(1.15,(shelter-0.35)/0.65));
+    const rawRain=rainBase>0.01?rainBase*(0.44+0.56*pitchUp)*canopyExposure:0;
+    const RAIN_ON=0.20;
+    const RAIN_OFF=0.15;
+    const wasActive=this._rainActive;
+    if(rawRain>=RAIN_ON)this._rainActive=true;
+    else if(rawRain<=RAIN_OFF)this._rainActive=false;
+
+    const rainTarget=this._rainActive?Math.min(0.44,Math.max(0.30,rawRain*1.18)):0;
+    if(!wasActive&&this._rainActive&&this.wet.value<=LENS_WET_THRESHOLD&&this._splashWet<=0.01){
+      this.age.value=0;
+      this.seed.value=(this.seed.value+23.17)%97;
+    }
+    const tau=rainTarget>this._rainWet?0.85:1.5;
+    const k=safeDt>0?1-Math.exp(-safeDt/tau):0;
+    const dw=rainTarget-this._rainWet;
+    this._rainWet=Math.abs(dw)<0.001?rainTarget:this._rainWet+dw*k;
+    if(rainTarget===0&&this._rainWet<0.015)this._rainWet=0;
+
+    this.wet.value=Math.max(this._splashWet,this._rainWet);
+    if(this._splashWet>0.01){
+      this.age.value+=safeDt;
+    }else if(this._rainWet>0.01){
+      // Advance gently during rain without ever decreasing age after a splash handoff
+      if(this.age.value<3.4)this.age.value=Math.min(3.4,this.age.value+safeDt*0.42);
+    }else{
+      this.age.value+=safeDt;
+    }
   }
 
   // Precompile with PostFX so the first surfacing never compiles a shader during play.

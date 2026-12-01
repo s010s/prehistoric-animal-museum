@@ -1,6 +1,7 @@
 // Small, world-anchored environmental life. Native Tidewater fish/bird drawing
 // and articulation, with museum hydrology, habitat placement and routes.
 import {Group,Vector3,Quaternion,Euler,Matrix4,Frustum,Sphere} from '../vendor/tidewater/src/engine/index.js';
+import {G} from '../vendor/tidewater/src/core/Globals.js';
 import {ReefBatch} from '../vendor/tidewater/src/world/reef/ReefBatch.js';
 import {fishGeometry} from '../vendor/tidewater/src/world/fish/FishGeometry.js';
 import {SPECIES} from '../vendor/tidewater/src/world/fish/FishSpecies.js';
@@ -186,7 +187,7 @@ export class IslandLife{
   this.benthos={corals:[],shells:[],sponges:[]};
   this.benthicResidency=null;
   this.vaultLocationReady=false;
-  app.scene.add(this.group);this.q=new Quaternion();this.euler=new Euler(0,0,0,'YXZ');this.frustum=new Frustum();this.refractionFrustum=new Frustum();this.viewProjection=new Matrix4();this.sphere=new Sphere();this.screen=new Vector3();this.frameSight={fish:[],shrimp:[],birds:[],insects:[]};this.trackingSwimmers=[];this.enabled=true;this.update(0,app.camera);
+  app.scene.add(this.group);this.q=new Quaternion();this.euler=new Euler(0,0,0,'YXZ');this.frustum=new Frustum();this.refractionFrustum=new Frustum();this.viewProjection=new Matrix4();this.sphere=new Sphere();this.screen=new Vector3();this.frameSight={fish:[],shrimp:[],birds:[],insects:[]};this.trackingSwimmers=[];this._flightEnv={night:0,rain:0};this.enabled=true;this.update(0,app.camera);
  }
  createSwimBatch(name,kinds,count,configure,reviewed){
   const batch=new ReefBatch(name,kinds,{maxInstances:Math.max(1,count),dynamic:true,fade:true});
@@ -369,7 +370,9 @@ export class IslandLife{
    this.drawnTriangles+=batch.kinds.reduce((sum,k,i)=>sum+k.geometry.index.count/3*(batch.counts[i]+batch.fadeCounts[i]),0);
   }
   this.visibleFish=live;this.visibleShrimp=0;
-  this.environment.update(this.time,camera,this.frustum,this.pxScale,this.frameSight,this.enabled);
+  this._flightEnv.night=G.night?.value??0;
+  this._flightEnv.rain=this.app.worldEnv?.effectivePrecipIntensity?.()??0;
+  this.environment.update(this.time,camera,this.frustum,this.pxScale,this.frameSight,this.enabled,this._flightEnv);
   this.visibleBirds=this.environment.visible.birds;
   this.audit.minBirdGroundClearance=this.frameSight.birds.reduce((min,b)=>Math.min(min,b.groundClearance),Infinity);
   this.benthicDetails?.update(camera);this.marineBed?.update(cp);

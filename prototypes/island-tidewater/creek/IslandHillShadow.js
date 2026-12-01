@@ -175,14 +175,25 @@ fn terrainSunShadowAt(P:vec3f)->f32{
     this._focusZ = pos.z;
   };
 
-  gpu.updateSunShadow = function updateSunShadow(renderer, force = false) {
+  gpu.hillShadowPolicy = null;
+
+  gpu.updateSunShadow = function updateSunShadow(renderer, forceOrOpts = undefined) {
+    const opts = typeof forceOrOpts === 'object' && forceOrOpts !== null
+      ? forceOrOpts
+      : (forceOrOpts === true
+        ? { force: true }
+        : (this.hillShadowPolicy ? this.hillShadowPolicy() : { force: false }));
+    const force = !!opts?.force;
+    const minAngle = typeof opts?.minAngle === 'number' ? opts.minAngle : 0.0015;
     const L = G.sunDir.value;
-    const sunMoved = force || !this._sunBaked || L.angleTo(this.uSunBake.value) >= 0.0015;
+    const sunMoved = force || !this._sunBaked || (Number.isFinite(minAngle) && L.angleTo(this.uSunBake.value) >= minAngle);
     if (sunMoved) {
       this.uSunBake.value.copy(L);
       this.sunShadowKernel.dispatch([N / 8, N / 8, 1]);
       this._sunBaked = true;
       this.uSunBaked.value = this.hillShadowEnabled ? 1 : 0;
+      this.hillShadowStats.globalRebakes = (this.hillShadowStats.globalRebakes ?? 0) + 1;
+      opts?.onBaked?.();
     }
     const ox = Math.round(this._focusX / NEAR_SNAP) * NEAR_SNAP - NEAR_SIZE * 0.5;
     const oz = Math.round(this._focusZ / NEAR_SNAP) * NEAR_SNAP - NEAR_SIZE * 0.5;

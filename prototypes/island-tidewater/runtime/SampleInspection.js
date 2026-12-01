@@ -20,10 +20,10 @@ export function sampleState(app){
 export function bindSampleInspection(runtime,build){
  const a=runtime.app,select=document.querySelector('#sample-place'),compare=document.querySelector('#sample-compare'),profile=document.querySelector('#sample-profile');
  if(!select)return;
- select.onchange=()=>{if(runtime.phase!=='ready'||runtime.recordingVideo||runtime.measuring)return;runtime.clearInput();a.showLandmark(select.value);runtime.resetHistory();runtime.resume();};
+ select.onchange=()=>{if(runtime.phase!=='ready'||runtime.recordingVideo||runtime.measuring)return;runtime.clearInput();a.showLandmark(select.value);runtime.syncEnvironmentUI?.();runtime.resetHistory();runtime.resume();};
  compare.onclick=()=>{
   if(runtime.phase!=='ready'||runtime.recordingVideo||runtime.measuring)return;
-  sessionStorage.setItem('museum-sample-comparison',JSON.stringify({position:a.camera.position.toArray(),quaternion:a.camera.quaternion.toArray(),fov:a.camera.fov,time:a.settings.timeOfDay,place:a.currentLandmark}));
+  sessionStorage.setItem('museum-sample-comparison',JSON.stringify({position:a.camera.position.toArray(),quaternion:a.camera.quaternion.toArray(),fov:a.camera.fov,time:a.settings.timeOfDay,env:a.worldEnv?.serialize?.()??null,place:a.currentLandmark}));
   const url=new URL(location.href);if(url.searchParams.get('sample')==='baseline')url.searchParams.delete('sample');else url.searchParams.set('sample','baseline');location.assign(url.href);
  };
  compare.textContent=new URLSearchParams(location.search).get('sample')==='baseline'?'返回连续样板':'本机位原版对照';
@@ -34,7 +34,7 @@ export function bindSampleInspection(runtime,build){
  };
  runtime.restoreSampleComparison=()=>{
   const raw=sessionStorage.getItem('museum-sample-comparison');if(!raw)return;sessionStorage.removeItem('museum-sample-comparison');
-  const p=JSON.parse(raw),q=new Quaternion(...p.quaternion),e=new Euler().setFromQuaternion(q,'YXZ');a.setFreeCam(true);a.fly.setPose(new Vector3(...p.position),e.y,e.x);a.fly.velocity.set(0,0,0);a.camera.fov=p.fov;a.camera.updateProjectionMatrix();a.settings.timeOfDay=p.time;a.updateSun();a.query.setCamera(p.position[0],p.position[2]);a.currentLandmark=p.place;
+  const p=JSON.parse(raw),q=new Quaternion(...p.quaternion),e=new Euler().setFromQuaternion(q,'YXZ');a.setFreeCam(true);a.fly.setPose(new Vector3(...p.position),e.y,e.x);a.fly.velocity.set(0,0,0);a.camera.fov=p.fov;a.camera.updateProjectionMatrix();if(a.worldEnv&&p.env)a.worldEnv.restore(p.env);else{a.settings.timeOfDay=p.time;a.updateSun();}runtime.syncEnvironmentUI?.();a.query.setCamera(p.position[0],p.position[2]);a.currentLandmark=p.place;
   const baseline=new URLSearchParams(location.search).get('sample')==='baseline';document.querySelector('#place-title').textContent=(baseline?'原版 · ':'')+(a.islandVisits?.[p.place]?.title??'同机位对照');runtime.resetHistory();runtime.event('sample-comparison-restored',{baseline,position:p.position});
  };
 }

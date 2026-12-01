@@ -60,6 +60,7 @@ export class NearbyFaunaGuide {
     this.cancel = document.querySelector('#wildlife-cancel');
     this.label = document.querySelector('#wildlife-label');
     this.labelName = this.label.querySelector('span');
+    this.helpEl = document.querySelector('#visit-help');
     this.mode = document.querySelector('#wildlife-mode');
     this.tracking = new FaunaTracking(app);
     this.snapshot = {target:null, near:[], lock:null};
@@ -152,7 +153,12 @@ export class NearbyFaunaGuide {
     if (Math.abs(view.x) > .91 || Math.abs(view.y) > .91) return;
     this.label.dataset.marker = animal.live ? 'live' : 'habitat';
     this.label.hidden = false;
-    const x = (view.x*.5+.5)*innerWidth, y = (.5-view.y*.5)*innerHeight;
+    const x = (view.x*.5+.5)*innerWidth;
+    let y = (.5-view.y*.5)*innerHeight;
+    const helpRect = this.helpEl?.getBoundingClientRect();
+    if (helpRect && helpRect.width > 0 && helpRect.height > 0 && x + 12 > helpRect.left && x - 12 < helpRect.right && y + 12 > helpRect.top) {
+      y = clamp(helpRect.top - 14, 24, innerHeight - 24);
+    }
     this.label.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
   }
 
@@ -181,11 +187,17 @@ export class NearbyFaunaGuide {
     if (!best) return false;
     if (identifiedInLoupe) return true;
     delete this.label.dataset.marker;
-    view.set(best.x, best.y + best.halfHeight, best.z).project(camera);
-    const x = clamp((cx*.5+.5)*innerWidth, 75, innerWidth-75);
-    const y = clamp((.5-Math.max(cy, view.y)*.5)*innerHeight-4, 32, innerHeight-25);
-    this.label.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-100%)';
     setText(this.labelName, best.name);
+    view.set(best.x, best.y + best.halfHeight, best.z).project(camera);
+    const halfW = Math.max(this.label.offsetWidth || 160, 120) * 0.5 + 8;
+    const x = clamp((cx*.5+.5)*innerWidth, Math.min(halfW, innerWidth * 0.4), Math.max(innerWidth - halfW, innerWidth * 0.6));
+    let y = clamp((.5-Math.max(cy, view.y)*.5)*innerHeight-4, 32, innerHeight-25);
+    // Keep floating wildlife nameplates clear of the bottom-right tools/help card.
+    const helpRect = this.helpEl?.getBoundingClientRect();
+    if (helpRect && helpRect.width > 0 && helpRect.height > 0 && x + halfW > helpRect.left && x - halfW < helpRect.right && y > helpRect.top - 10) {
+      y = clamp(helpRect.top - 12, 32, innerHeight - 25);
+    }
+    this.label.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-100%)';
     return true;
   }
 }

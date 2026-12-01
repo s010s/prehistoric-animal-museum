@@ -11,6 +11,7 @@ import { Underwater } from '../vendor/tidewater/src/post/Underwater.js';
 import { SceneLighting } from '../vendor/tidewater/src/materials/SceneLighting.js';
 import { LAYERS } from '../vendor/tidewater/src/core/SceneRenderer.js';
 import {creekFlowMap} from './CreekFlowMap.js';
+import {waterRainRippleModule} from './WorldEnvironment.js';
 
 export function installCreekLighting(field,terrain,clouds,ocean=null) {
   const deps=[field.module,terrain.module,clouds?.module].filter(Boolean);
@@ -253,7 +254,7 @@ export function createCreekWater({scene,sky,clouds,sceneRenderer,field,terrain,r
  geometry.setAttribute('position',new Float32BufferAttribute(positions.slice(0,fineVertices*3),3));geometry.setAttribute('nodeData',new Float32BufferAttribute(nodes.slice(0,fineVertices*4),4));geometry.setIndex(indices.slice(0,fineTriangles*3));
  const params=new UniformBlock('CreekSurfaceParams',{slopeScale:['f32',.35],rippleScale:['f32',1]},{label:'Creek surface'});
  const flowMap=creekFlowMap(field);
- const module=new ShaderModule({name:'creekSurface',deps:[field.module,terrain.module],uniforms:params,uniformName:'waterSurface',bindings:{creekFoam:{texture:foamTexture},creekRapids:{texture:flowMap.texture}},code:`
+ const module=new ShaderModule({name:'creekSurface',deps:[field.module,terrain.module,waterRainRippleModule],uniforms:params,uniformName:'waterSurface',bindings:{creekFoam:{texture:foamTexture},creekRapids:{texture:flowMap.texture}},code:`
 var<private> creekFlow:vec4f;
 fn creekSheetFlag()->f32{return select(max(creekFlow.z,0.0),1.0,abs(creekFlow.z+3.0)<.1||abs(creekFlow.z+6.0)<.1||abs(creekFlow.z+7.0)<.1);}
 fn creekHash(p:vec2f)->f32{return fract(sin(dot(p,vec2f(127.1,311.7)))*43758.5453);}
@@ -296,7 +297,6 @@ fn waterSurfaceFragment(lagXZ:vec2f,footprint:f32,depth:f32,vertexFoam:f32,shore
  let obstacleRipple=creekNoise(uv*vec2f(16.0,9.5)+vec2f(3.7,-frame.time*1.35)).yz*(jamCollar*.048+jamWake*.028+apronWake*.032+shallowRiffle*.016)*bandB;
  let rip=waterSurface.rippleScale*estuaryRamp*(.45+.55*smoothstep(.55,2.2,f.x-frame.seaLevel))*(a.yz*0.017*bandA+b.yz*0.010*bandB+c.yz*0.004*bandC+thread.yz*vec2f(.045,.009)*sheet*bandB+obstacleRipple)*mix(0.55,1.0,smoothstep(0.1,0.7,speed));
  let len=length(f.zw);let along=normalize(f.zw+vec2f(1e-4));let across=vec2f(along.y,-along.x);
- let slopes=grad+across*rip.x+along*rip.y;
  let mapUV=(lagXZ-vec2f(-72.0,-96.0))/96.0;
  let inside=select(0.0,1.0,all(mapUV>vec2f(0.0))&&all(mapUV<vec2f(1.0)));
  let source=textureSampleLevel(creekRapids,smpLinearClamp,mapUV,0.0)*inside;
@@ -304,6 +304,9 @@ fn waterSurfaceFragment(lagXZ:vec2f,footprint:f32,depth:f32,vertexFoam:f32,shore
  let rapid=max(max(source.y,springEnergy.x),clamp(jamCollar*.75+jamWake*.48+apronWake*.52+shallowRiffle*.24,0.0,1.0));
  let landing=max(max(source.x,springEnergy.y),jamCollar*.42+apronWake*.28);
  let riffle=source.z*(1.0-smoothstep(0.12,0.48,depth));
+ let rainCalm=(1.0-sheet*0.88)*(1.0-sat(rapid*1.35+landing*1.6))*smoothstep(0.02,0.10,depth);
+ let rainRip=worldEnvRainRipples(lagXZ,footprint,frame.time,worldEnv.climate.w*rainCalm);
+ let slopes=grad+across*rip.x+along*rip.y+rainRip;
  // Native foam RGBA = foam coverage / bubbles / macro mottle / streaks.
  // The old blue-channel threshold displayed only the large mottle blobs.
  let tile=mix(vec2f(1.2,2.0),vec2f(.55,3.8),sheet);

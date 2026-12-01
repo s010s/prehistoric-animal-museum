@@ -22,6 +22,7 @@ import {SurfFoam} from '../vendor/tidewater/src/ocean/SurfFoam.js';
 import {Caustics} from '../vendor/tidewater/src/ocean/Caustics.js';
 import {installUnderwaterLighting} from '../vendor/tidewater/src/ocean/UnderwaterLighting.js';
 import {Spray} from '../vendor/tidewater/src/fx/Spray.js';
+import {waterRainRippleModule} from './WorldEnvironment.js';
 
 const names=['waterQueryDispAt','waterQueryHeightAtXZ','waterQueryResult','waterQueryHeightAt','waterQueryCameraState'];
 function renderCopy(module){
@@ -64,16 +65,22 @@ fn museumCameraInland(p:vec2f)->bool{
 }
 fn waterQueryHeightAtXZ(p:vec2f)->f32{
  if(museumHasCreek(p)){return creekMeanAt(p);}
+ let s=oceanQueryCameraState();
+ // When the lens is well below a calm estuary/sea surface (> 14 cm, beyond the
+ // 10 cm near clip plane), no pixel without a water hit can start in air.
+ if(frame.cameraPos.y<s.x-0.14&&dot(s.yz,s.yz)<0.04){return 1e4;}
  if(terrainHeightAt(p)>=frame.seaLevel+0.6){return -90.0;}
- let s=oceanQueryCameraState();let ny=sqrt(max(1.0-dot(s.yz,s.yz),0.01));
- let delta=p-frame.cameraPos.xz;if(length(delta)>2.0){return frame.seaLevel;}
+ let estuaryBase=mix(frame.seaLevel,creekMeanAt(p),museumEstuaryBlend(p));
+ let ny=sqrt(max(1.0-dot(s.yz,s.yz),0.01));
+ let delta=p-frame.cameraPos.xz;
+ if(length(delta)>2.0){return select(estuaryBase,max(estuaryBase,s.x),frame.cameraPos.y<s.x);}
  return s.x-dot(delta,s.yz)/ny;
 }
 `});
   this.module=new ShaderModule({name:'museum-water-volumes',deps:[this.resultsModule,domain,height],code:`
 fn waterQueryHeightAtXZ(p:vec2f)->f32{
  if(museumHasCreek(p)){return creekMeanAt(p);}
- if(terrainHeightAt(p)<frame.seaLevel+0.6){return oceanQueryHeightAtXZ(p);}
+ if(terrainHeightAt(p)<frame.seaLevel+0.6){return mix(oceanQueryHeightAtXZ(p),creekMeanAt(p),museumEstuaryBlend(p));}
  return -90.0;
 }
 fn waterQueryHeightAt(slot:u32)->f32{return oceanQueryHeightAt(slot);}
@@ -163,7 +170,7 @@ export function createCoastalOcean(app,data){
  let cell=distance(frame.cameraPos,P)/80.0;
  let unresolved=museumMainTidalWeight(P.xz)*smoothstep(.75,2.75,cell);
  lw.height=mix(lw.height,lw.mean,unresolved);lw.slope*=1.0-unresolved;lw.foam*=1.0-unresolved;`);
- const oceanModule=surface.module; oceanModule.deps.push(data.field.module,mainTidalShading);
+ const oceanModule=surface.module; oceanModule.deps.push(data.field.module,mainTidalShading,waterRainRippleModule);
  // A plunging crest is sub-metre geometry. At aerial CDLOD spacings its
  // vertex normals/foam alias into white diamonds. Retain the native close
  // waves; converge their unresolved component continuously to its mean.
@@ -207,7 +214,21 @@ export function createCoastalOcean(app,data){
  let estuaryFade=museumEstuaryBlend(lagXZ);let estuaryGrad=creekGradient(lagXZ);
 #endif
 
- o.normal=normalize(mix(normal,normalize(vec3f(-estuaryGrad.x,1.0,-estuaryGrad.y)),estuaryFade));`).replace('o.foam = foam;\n\to.coverage', 'o.foam=foam*(1.0-estuaryFade);\n\to.coverage').replace('o.slopes = slopes;', 'o.slopes=mix(slopes,estuaryGrad,estuaryFade);').replace('o.rough = rough;', 'o.rough=mix(rough,.35,estuaryFade);').replace('o.aeration = sat( aeration );','o.aeration=sat(aeration)*(1.0-estuaryFade);');
+ var rainSlopes=slopes;
+ var rainNormal=normal;
+ if(estuaryFade>0.001){
+  rainSlopes=mix(slopes,estuaryGrad,estuaryFade);
+  rainNormal=normalize(mix(normal,normalize(vec3f(-estuaryGrad.x,1.0,-estuaryGrad.y)),estuaryFade));
+ }
+ if(worldEnv.climate.w>0.002&&footprint<0.18&&depth<9.0){
+  let rainCalm=smoothstep(9.0,1.0,depth)*smoothstep(0.03,0.14,depth)*(1.0-sat(foam*1.45));
+  if(rainCalm>0.01){
+   let rainCoastSlope=worldEnvRainRipples(lagXZ,footprint,frame.time,worldEnv.climate.w*rainCalm);
+   rainSlopes+=rainCoastSlope;
+   rainNormal=normalize(rainNormal+vec3f(-rainCoastSlope.x,0.0,-rainCoastSlope.y));
+  }
+ }
+ o.normal=rainNormal;`).replace('o.foam = foam;\n\to.coverage', 'o.foam=foam*(1.0-estuaryFade);\n\to.coverage').replace('o.slopes = slopes;', 'o.slopes=rainSlopes;').replace('o.rough = rough;', 'o.rough=mix(rough,.35,estuaryFade);').replace('o.aeration = sat( aeration );','o.aeration=sat(aeration)*(1.0-estuaryFade);');
  const query=new CreekSeaQuery(engine,surface,data.field,data.terrain);
  const material=new MuseumWaterMaterial({surface,sky,sceneCopy:sceneRenderer.opaqueCopy,sceneDepthHalf:sceneRenderer.opaqueDepthHalf.texture,refraction});material.isMuseumOcean=true;material.inlandField=data.field;
  material.clouds=clouds;material.cameraWaterHeightNode=query.cameraState().x;

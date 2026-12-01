@@ -69,6 +69,8 @@ import {createIslandVisits} from './IslandVisits.js';
 import {ISLAND_PLAN} from '../island/plan.js';
 import { CreekPlayer } from './CreekPlayer.js';
 import { CreekRefraction, CreekUnderwater, clipCreekRefraction, createCreekWater, installCreekLighting } from './CreekWater.js';
+import { WorldEnvironment } from './WorldEnvironment.js';
+import { MuseumRain } from './MuseumRain.js';
 
 export class CreekApp extends MuseumApp {
   constructor(){super();this.settings.timeOfDay=9.4;}
@@ -165,6 +167,9 @@ export class CreekApp extends MuseumApp {
     this.haze=new ForestAir({depthTexture:this.sceneRenderer.sceneRT.depthTexture,underwater:this.underwater,atmosphere:this.atmosphere,sky:this.sky,clouds:this.clouds,terrain:this.terrainGPU,csm:this.csm},data.terrain);
     this.post=new PostFX(engine,{sceneRenderer:this.sceneRenderer,camera,underwater:this.underwater,clouds:this.clouds,sunDir:this.atmosphere.sunDir,haze:this.haze});
     this.post.lens=new MuseumLensDroplets();this.post.lens.compile();
+    this.worldEnv=new WorldEnvironment(this);
+    this.terrainGPU.hillShadowPolicy=()=>this.worldEnv.hillShadowOptions();
+    this.rain=new MuseumRain({terrain:this.terrainGPU,field:data.field,clouds:this.clouds});scene.add(this.rain.mesh);
     // Native morphological prefilter stabilises fine needle edges before TAA.
     // Calm sub-pixel camera-motion jitter on dense woodland/meadow slopes while
     // retaining full stationary super-sampling and native sharpening.
@@ -177,11 +182,19 @@ export class CreekApp extends MuseumApp {
     const arrivalURL=new URL(location.href);
     const requested=arrivalURL.searchParams.get('place');
     const waterView=arrivalURL.searchParams.get('water');
+    const requestedTime=arrivalURL.searchParams.get('time');
+    const requestedWeather=arrivalURL.searchParams.get('weather');
     const destinations=new Set([...Object.keys(this.islandVisits),...this.geography.landmarks.map(p=>p.id),
       ...data.hydrology.coasts.map(p=>p.id),...Array.from(document.querySelectorAll('[data-place]'),button=>button.dataset.place)]);
     document.getElementById('specimen-loupe').onclick = () => this.toggleSpecimenLens();
     this.showLandmark(destinations.has(requested)?requested:'entrance');
     if(waterView && [...document.querySelectorAll('[data-water-view]')].some(b=>b.dataset.waterView===waterView))this.waterView(waterView);
+    if(requestedTime!==null){
+      const named={dawn:5.7,morning:8.4,noon:12.6,dusk:17.5,blue:18.6,night:22.5}[requestedTime];
+      const hour=named!==undefined?named:Number(requestedTime);
+      if(Number.isFinite(hour))this.worldEnv.setTimeOfDay(hour,{immediate:true});
+    }
+    if(requestedWeather)this.worldEnv.setWeather(requestedWeather,{immediate:true});
     await this.life.prepareNearby(this.camera);
     engine.domElement.addEventListener('click',()=>this.input.requestLock());
     this.gpu=GPU;window.__app=this;
@@ -189,6 +202,14 @@ export class CreekApp extends MuseumApp {
     await progress(.96,'准备观察点…');for(let i=0;i<2;i++){this.frame(1/60);await GPU.queue.onSubmittedWorkDone();}
     this.geometryAudit=await data.field.auditGPU(this.terrainGPU);
     await this.vegetation.grass.auditGround();
+  }
+  updateSun(){
+    if(this.worldEnv)this.worldEnv.syncCelestialState();
+    else super.updateSun();
+  }
+  applyAtmosphereReadback(){
+    if(this.worldEnv)this.worldEnv.applyLightingReadback();
+    else super.applyAtmosphereReadback();
   }
   setFreeCam(on){
     if (on) this.leaveSpecimenLens();
@@ -285,6 +306,7 @@ export class CreekApp extends MuseumApp {
       this.islandVisits[id] = frameFaunaVisit({ terrain: this.terrainData, field: this.creekData.field, colliders: this.colliders }, actor, original, this.camera);
     }
     this._showLandmark(id);
+    this.worldEnv?.onLandmarkChanged(this.currentLandmark,this.islandVisits?.[this.currentLandmark]);
     if(this.currentLandmark===id)this.setVisitURL('place',id);
     const animal=this.islandVisits?.[id]?.animalId;
     if(animal)this.islandFauna?.observe(animal);
@@ -305,7 +327,6 @@ export class CreekApp extends MuseumApp {
     const coast=this.creekData.coast.coast;
     this.fly.velocity.set(0,0,0);
     const visit=this.islandVisits?.[id];
-    if(document.querySelector('#light-time')?.value==='auto')this.settings.timeOfDay=visit?.time??({coast:10.7,'rock-cove':14.5,estuary:15.5}[id]??9.4);
     if(visit){
       if(visit.target)this.vegetation.setReview({target:visit.target});
       if(visit.diveLevel!==undefined){
@@ -317,7 +338,6 @@ export class CreekApp extends MuseumApp {
         document.querySelector('#place-title').textContent=visit.title;
         document.querySelector('#place-note').textContent=visit.note;return;
       }
-      if(document.querySelector('#light-time')?.value==='auto')this.settings.timeOfDay=visit.time;
       if(visit.fly){this.camera.position.set(...visit.p);this.camera.lookAt(new Vector3(...visit.gaze));this.setFreeCam(true);this.query.setCamera(this.camera.position.x,this.camera.position.z);this.currentLandmark=id;document.querySelector('#place-title').textContent=visit.title;document.querySelector('#place-note').textContent=visit.note;return;}
     }
     const reviewPlaces=Object.fromEntries(ISLAND_PLAN.pilots.flatMap(p=>[[p.id,{id:p.id,title:p.name,note:p.id==='mixed-forest'?'从针叶林走向扇叶混交林，观察林冠和林下层次。':'沿山腰走，看矮针林、裸岩和开阔草坡。',p:p.arrival??p.local,gaze:p.arrivalGaze??p.gaze}],['compare-'+p.id,{id:'compare-'+p.id,title:p.name+' · 原机位对照',note:'与外延前相同的相机位置和方向。',p:p.local,gaze:p.gaze}]]));
@@ -366,6 +386,7 @@ export class CreekApp extends MuseumApp {
     this.post?.lens?.resetForArrival();
     this.leaveSpecimenLens();
     this._waterView(view);
+    this.worldEnv?.onLandmarkChanged(this.currentLandmark,null);
     this.setVisitURL('water',view);
     this.islandFauna?.scan(this.camera.position,null);
   }
@@ -468,19 +489,22 @@ export class CreekApp extends MuseumApp {
     this.followObservedSubject(dt);
     if(this.freeCam)this.fly.update(dt);else this.player.update(dt);
     this.regionMap?.update(performance.now());
-    this.islandFauna.update(dt,this.camera);this.animals.update(dt);this.sampleMuseumLife?.update(dt,this.camera);this.updateSun();this.atmosphere.update(dt,this.camera.position.y);this.applyAtmosphereReadback();
+    this.islandFauna.update(dt,this.camera);this.animals.update(dt);this.sampleMuseumLife?.update(dt,this.camera);
+    if(this.worldEnv)this.worldEnv.update(dt,this.camera);else this.updateSun();
+    this.atmosphere.update(dt,this.camera.position.y);this.applyAtmosphereReadback();
     this.fft.update(dt);this.seaDetail.update(dt);
     this.query.setCamera(this.camera.position.x,this.camera.position.z);this.query.update();const h=this.query.cpu[0];this.cameraWaterHeight=h;G.cameraWaterHeight.value=h;G.cameraUnderwater.value=this.camera.position.y<h-LENS_REACH?1:0;
     // The FFT clock never pauses. Prewarm surf well before reaching the coast;
     // the opaque valley ridge hides the sea while these cached maps are idle.
     const c=this.camera.position;
     this.submergedBed?.update(this.camera);
-    this.airMotes?.update(dt,this.camera,h);this.life?.update(dt,this.camera);this.habitatEnrichment?.update(dt,this.camera);this.landscapeDetails?.update(this.camera);this.islandEcology?.update(this.camera);this.openHabitatHorizon?.update(this.camera);this.islandLandmarkProps?.update(this.camera);this.sampleDetails?.update(this.camera);this.shoreHabitats.update(this.camera);this.coveRocks?.update(this.camera);this.shelfReef?.update(this.camera);this.marineSnow.opacity.value=h>1?.12:.42;this.marineSnow.update(this.camera,c.y<h+LENS_REACH&&h>-89);this.audio.updateAt(dt,this.camera,h,this.settings.timeOfDay);
+    const compiling=this.engine.meshRenderer.precompiling;
+    this.rain?.update(dt,this.camera,h,this.worldEnv?.effectivePrecipIntensity?.()??0,compiling);
+    this.airMotes?.update(dt,this.camera,h);this.life?.update(dt,this.camera);this.habitatEnrichment?.update(dt,this.camera);this.landscapeDetails?.update(this.camera);this.islandEcology?.update(this.camera);this.openHabitatHorizon?.update(this.camera);this.islandLandmarkProps?.update(this.camera);this.sampleDetails?.update(this.camera);this.shoreHabitats.update(this.camera);this.coveRocks?.update(this.camera);this.shelfReef?.update(this.camera);this.marineSnow.opacity.value=h>1?.12:.42;this.marineSnow.update(this.camera,c.y<h+LENS_REACH&&h>-89);this.audio.updateAt(dt,this.camera,h,this.settings.timeOfDay,this.worldEnv?.audioState?.());
     const edge=Math.max(Math.abs(c.x),Math.abs(c.z));
-    const active=this.engine.meshRenderer.precompiling||(this.coastalActive?(edge>340||c.y>100):(edge>420||c.y>120));
+    const active=compiling||(this.coastalActive?(edge>340||c.y>100):(edge>420||c.y>120));
     this.coastalActive=active;
     this.coastActivity.update(c.x,c.z);
-    const compiling=this.engine.meshRenderer.precompiling;
     const surf=active && (compiling || this.coastActivity.surf);
     const marineLight=active && (compiling || this.coastActivity.lighting);
     this.ocean.visible=active && this.reviewOcean!==false;
@@ -496,7 +520,9 @@ export class CreekApp extends MuseumApp {
     if(marineLight || this.marineLightActive)this.underwaterLighting.update(this.camera);
     this.marineLightActive=marineLight;
     if(surf){this.breakers.update(this.camera);this.spray.update();}
-    this.clouds.update(dt,this.camera);this.environment.update(dt);this.terrain.update(this.camera);
+    this.clouds.update(dt,this.camera);
+    if(this.worldEnv)this.worldEnv.updateEnvironment(dt);else this.environment.update(dt);
+    this.terrain.update(this.camera);
     const crushers=[];
     for(const actor of this.islandFauna.residents){
       if(!actor.active||actor.site.medium!=='ground')continue;
@@ -507,9 +533,8 @@ export class CreekApp extends MuseumApp {
     }
     if(crushers.length>4)crushers.sort((a,b)=>a.d2-b.d2);
     this.vegetation.grass?.setCrushers(crushers);
-    this.haze?.updateRegion?.(this.camera,this.settings.timeOfDay);
     this.vegetation.update(dt,this.camera);this.localLights.update(this.camera,dt);
-    G.exposure.value=this.settings.exposure;updateCameraVelocity(this.camera);this.post.lens.update(dt,this.camera.position.y<h);
+    G.exposure.value=this.settings.exposure;updateCameraVelocity(this.camera);this.post.lens.update(dt,this.camera.position.y<h,this.worldEnv?.lensRainOptions?.(this.camera));
     if(this.post.flare){this.post.flare.setDepthHeight(this.sceneRenderer.sceneRT.height);this.post.flare.update(this.camera,dt,{aboveWater:this.camera.position.y>h-.02});}
     this.post.beginFrame();this.underwater.updateCamera(this.camera);
     this.shadows.render(this.scene,this.terrainShadowRenderer,this.shadows.update(this.camera,G.sunDir.value));
@@ -517,5 +542,5 @@ export class CreekApp extends MuseumApp {
     this.post.lens.prepare(this.post._outW,this.post._outH);
     this.post.render();this.post.endFrame();GPU.submit();this.input.endFrame();
   }
-  sliceState(){if(!this.player||!this.water||!this.breakers||!this.groveDetails||!this.haze||!this.shoreHabitats||!this.shelfReef||!this.audio)return {loading:true};return {cloudShadow:this.clouds.stabilityStats(),regionMap:this.regionMap?.stats(),name:'溪畔的巨影',region:this.geography.region,sourceOrigin:this.geography.sourceOrigin,translationOnly:this.geography.translationOnly,relief:this.geography.relief,sourceAnimalSites:this.geography.animals,currentLandmark:this.currentLandmark,conditions:{timeOfDay:this.settings.timeOfDay,windSpeed:G.windSpeed.value,waterAbsorption:G.waterAbsorption.value.toArray(),waterScattering:G.waterScattering.value.toArray(),shadowMapSize:2048,shadowSplits:[10,60,400]},player:{position:this.player.position.toArray(),mode:this.player.mode,waterH:this.player.waterH,waterMean:this.player.waterMean,wet:this.player.wet,boundaryHits:this.player.boundaryHits},navigationCollisions:this.colliders.hitCount??0,hillShadow:{...this.terrainGPU.hillShadowStats,enabled:this.terrainGPU.uSunBaked.value,terrainCast:this.terrain.mesh.castShadow},terrainShadow:this.terrainShadowRenderer?.reportStats?.()??null,groundReview:Object.fromEntries(Object.entries(this.terrain.review.fields).map(([k,f])=>[k,f.value])),habitatRepair:this.creekData.habitatRepair,bedRevision:this.creekData.bedRevision,landscapeDetails:this.landscapeDetails?.stats(),life:this.life?.stats(),sampleMuseumLife:this.sampleMuseumLife?.stats(),islandFauna:this.islandFauna?.stats(),habitatEnrichment:this.habitatEnrichment?.stats(),islandEcology:this.islandEcology?.stats(),openHabitatHorizon:this.openHabitatHorizon?.stats(),submergedBed:this.submergedBed?.stats(),islandLandmarkProps:this.islandLandmarkProps?.stats(),shoreHabitats:this.shoreHabitats.stats(),shelfReef:this.shelfReef.stats(),shallowCove:{...this.creekData.cove,continuous:this.creekData.cove.continuous.summary,edgeAt:undefined,shelves:this.creekData.cove.shelves.map(({shore,at,...s})=>s),rocks:this.coveRocks.stats(),waveField:this.shoreField.localCove},marineSnow:{count:12000,box:8,opacity:this.marineSnow.opacity.value,visible:this.marineSnow.mesh.visible,space:'native neighbourhood/disc drawing with museum analytic world-space advection and previous pose; 1–6mm flecks, inland wave exclusion; wrapping fades at edges'},audio:this.audio.stats(),hydrology:{size:this.creekData.hydrology.size,riverStart:this.creekData.hydrology.riverStart,riverEnd:this.creekData.hydrology.riverStart+(this.creekData.hydrology.riverCount-1)*4,mouth:this.creekData.hydrology.mouth,coasts:this.creekData.hydrology.coasts},water:{...this.water.stats(),cameraWaterHeight:this.cameraWaterHeight,cameraUnderwater:G.cameraUnderwater.value,gpuReadbackCamera:{valid:this.query.ocean.cpuValid,height:this.query.ocean.cpu[0],normal:[this.query.ocean.cpu[1],this.query.ocean.cpu[2]],bed:this.query.ocean.cpu[3],input:Array.from(this.query.ocean.resultInputs.slice(0,2)),ageSeconds:this.query.ocean.latency},waterDepthAtCamera:this.cameraWaterHeight-this.camera.position.y,deepWaterPoint:this._deep??null},forest:{...this.vegetation.stats(),details:this.groveDetails.stats(),air:this.haze.stats(),motes:this.airMotes.stats()},geographyAudit:this.geometryAudit,coast:{...this.creekData.coast.coast,terrainSize:this.terrainData.size,terrainTexels:{core:1,outer:4},fineCore:this.terrainGPU.fineCore,seaLevel:-.7,pixelSeaDepth:this.oceanMaterial.depthReview.fields.pixelDepth.value,shoreDetailLegacy:this.oceanSurface.shoreReview.fields.legacy.value,nativeFFT:true,nativeShoreSim:true,oceanLocalWind:this.fft.local.windSpeed,oceanSwellWind:this.fft.swell.windSpeed,breakerStations:this.breakers.NS,surfWindow:this.shoreSim.stats(),breakerWindow:this.breakers.stats(),surfActive:this.coastalActive&&this.coastActivity.surf,marineLightActive:this.marineLightActive,simulation:'Continuous ocean FFT. Near-shore emitters and history follow the sea-level contour; marine light maps also cover open water.',active:this.coastalActive,cpuQueryLatencySeconds:this.query.ocean.latency},island:{size:this.terrainData.size,regionCount:9,visits:this.islandVisits,gridLayers:this.terrainGPU.fineCore,terrainLOD:{patches:this.terrain.lod.count,grid:64,rangeFactor:3,levels:this.terrain.lod.levels,triangles:this.terrain.lod.count*64*64*2},oceanLOD:{levels:this.oceanLOD.levels,patches:this.oceanLOD.count}},omitted:['village','boat','fishing','wake','whale'],underwaterCaustics:'native ocean caustics; creek attenuation without river-specific caustics',lensHeight:'one hybrid camera query per frame in native GPU results buffer; local ocean plane / exact inland field'};}
+  sliceState(){if(!this.player||!this.water||!this.breakers||!this.groveDetails||!this.haze||!this.shoreHabitats||!this.shelfReef||!this.audio)return {loading:true};return {worldEnvironment:this.worldEnv?.stats()??null,rain:this.rain?.stats()??null,lens:{wet:this.post?.lens?.wet?.value??0,rainWet:this.post?.lens?._rainWet??0},cloudShadow:this.clouds.stabilityStats(),regionMap:this.regionMap?.stats(),name:'溪畔的巨影',region:this.geography.region,sourceOrigin:this.geography.sourceOrigin,translationOnly:this.geography.translationOnly,relief:this.geography.relief,sourceAnimalSites:this.geography.animals,currentLandmark:this.currentLandmark,conditions:{timeOfDay:this.settings.timeOfDay,weather:this.worldEnv?.resolvedWeatherId??'partly',windSpeed:G.windSpeed.value,waterAbsorption:G.waterAbsorption.value.toArray(),waterScattering:G.waterScattering.value.toArray(),shadowMapSize:2048,shadowSplits:[10,60,400]},player:{position:this.player.position.toArray(),mode:this.player.mode,waterH:this.player.waterH,waterMean:this.player.waterMean,wet:this.player.wet,boundaryHits:this.player.boundaryHits},navigationCollisions:this.colliders.hitCount??0,hillShadow:{...this.terrainGPU.hillShadowStats,enabled:this.terrainGPU.uSunBaked.value,terrainCast:this.terrain.mesh.castShadow},terrainShadow:this.terrainShadowRenderer?.reportStats?.()??null,groundReview:Object.fromEntries(Object.entries(this.terrain.review.fields).map(([k,f])=>[k,f.value])),habitatRepair:this.creekData.habitatRepair,bedRevision:this.creekData.bedRevision,landscapeDetails:this.landscapeDetails?.stats(),life:this.life?.stats(),sampleMuseumLife:this.sampleMuseumLife?.stats(),islandFauna:this.islandFauna?.stats(),habitatEnrichment:this.habitatEnrichment?.stats(),islandEcology:this.islandEcology?.stats(),openHabitatHorizon:this.openHabitatHorizon?.stats(),submergedBed:this.submergedBed?.stats(),islandLandmarkProps:this.islandLandmarkProps?.stats(),shoreHabitats:this.shoreHabitats.stats(),shelfReef:this.shelfReef.stats(),shallowCove:{...this.creekData.cove,continuous:this.creekData.cove.continuous.summary,edgeAt:undefined,shelves:this.creekData.cove.shelves.map(({shore,at,...s})=>s),rocks:this.coveRocks.stats(),waveField:this.shoreField.localCove},marineSnow:{count:12000,box:8,opacity:this.marineSnow.opacity.value,visible:this.marineSnow.mesh.visible,space:'native neighbourhood/disc drawing with museum analytic world-space advection and previous pose; 1–6mm flecks, inland wave exclusion; wrapping fades at edges'},audio:this.audio.stats(),hydrology:{size:this.creekData.hydrology.size,riverStart:this.creekData.hydrology.riverStart,riverEnd:this.creekData.hydrology.riverStart+(this.creekData.hydrology.riverCount-1)*4,mouth:this.creekData.hydrology.mouth,coasts:this.creekData.hydrology.coasts},water:{...this.water.stats(),cameraWaterHeight:this.cameraWaterHeight,cameraUnderwater:G.cameraUnderwater.value,gpuReadbackCamera:{valid:this.query.ocean.cpuValid,height:this.query.ocean.cpu[0],normal:[this.query.ocean.cpu[1],this.query.ocean.cpu[2]],bed:this.query.ocean.cpu[3],input:Array.from(this.query.ocean.resultInputs.slice(0,2)),ageSeconds:this.query.ocean.latency},waterDepthAtCamera:this.cameraWaterHeight-this.camera.position.y,deepWaterPoint:this._deep??null},forest:{...this.vegetation.stats(),details:this.groveDetails.stats(),air:this.haze.stats(),motes:this.airMotes.stats()},geographyAudit:this.geometryAudit,coast:{...this.creekData.coast.coast,terrainSize:this.terrainData.size,terrainTexels:{core:1,outer:4},fineCore:this.terrainGPU.fineCore,seaLevel:-.7,pixelSeaDepth:this.oceanMaterial.depthReview.fields.pixelDepth.value,shoreDetailLegacy:this.oceanSurface.shoreReview.fields.legacy.value,nativeFFT:true,nativeShoreSim:true,oceanLocalWind:this.fft.local.windSpeed,oceanSwellWind:this.fft.swell.windSpeed,breakerStations:this.breakers.NS,surfWindow:this.shoreSim.stats(),breakerWindow:this.breakers.stats(),surfActive:this.coastalActive&&this.coastActivity.surf,marineLightActive:this.marineLightActive,simulation:'Continuous ocean FFT. Near-shore emitters and history follow the sea-level contour; marine light maps also cover open water.',active:this.coastalActive,cpuQueryLatencySeconds:this.query.ocean.latency},island:{size:this.terrainData.size,regionCount:9,visits:this.islandVisits,gridLayers:this.terrainGPU.fineCore,terrainLOD:{patches:this.terrain.lod.count,grid:64,rangeFactor:3,levels:this.terrain.lod.levels,triangles:this.terrain.lod.count*64*64*2},oceanLOD:{levels:this.oceanLOD.levels,patches:this.oceanLOD.count}},omitted:['village','boat','fishing','wake','whale'],underwaterCaustics:'native ocean caustics; creek attenuation without river-specific caustics',lensHeight:'one hybrid camera query per frame in native GPU results buffer; local ocean plane / exact inland field'};}
 }

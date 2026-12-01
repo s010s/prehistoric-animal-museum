@@ -30,6 +30,20 @@ export class NativeRuntime {
     const reportError = console.error.bind(console);
     console.error = (...args) => { reportError(...args); this.fail(args.map(x => x?.message ?? String(x)).join(' ')); };
     const hudToggle=document.querySelector('#hud-toggle');if(hudToggle)hudToggle.onclick=()=>{const collapsed=document.body.classList.toggle('hud-collapsed');hudToggle.textContent=collapsed?'展开导览':'收起导览';hudToggle.setAttribute('aria-expanded',String(!collapsed));hudToggle.setAttribute('aria-label',collapsed?'展开导览面板':'收起导览面板');};
+    const envPill=document.querySelector('#env-pill');
+    if(envPill)envPill.onclick=()=>{
+      if(document.body.classList.contains('hud-collapsed'))hudToggle?.click();
+      const panel=document.querySelector('.env-panel');
+      if(panel){
+        panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+        panel.classList.remove('env-highlight');
+        void panel.offsetWidth;
+        panel.classList.add('env-highlight');
+        clearTimeout(this._envHighlightTimer);
+        this._envHighlightTimer=setTimeout(()=>panel.classList.remove('env-highlight'),1400);
+      }
+      document.querySelector('#weather-mode')?.focus({preventScroll:true});
+    };
     for(const id of ['inspection','raw-diagnostics'])document.querySelector('#'+id)?.addEventListener('toggle',()=>this.publish());
     document.querySelector('#pause').onclick = () => { if (this.running) this.stop('user'); else if (!this.routeOwnsInput) this.resume(); };
     document.querySelector('#capture').onclick = () => this.saveObservation();
@@ -47,8 +61,49 @@ export class NativeRuntime {
     for (const button of document.querySelectorAll('[data-animal]')) button.onclick = () => { if (this.recording || this.measuring || this.walkingSample) return; app.animals?.lookAt(button.dataset.animal); this.resetHistory(); if (this.phase === 'ready') this.resume(); };
     document.querySelector('#walk').onclick = () => { if (this.phase !== 'ready' || this.recording || this.measuring || this.walkingSample) return; app.freeCam = false; app.dropPlayerAtCamera(); this.resetHistory(); this.event('native-ground-walk'); this.resume(); };
     const fly=document.querySelector('#fly');if(fly)fly.onclick=()=>{if(this.phase!=='ready'||this.recording||this.measuring||this.walkingSample)return;app.setFreeCam(!app.freeCam);this.event('free-flight',{enabled:app.freeCam});this.resume();};
-    const region=document.querySelector('#region-place');if(region)region.onchange=()=>{if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;app.showLandmark(region.value);this.clearInput();this.resetHistory();this.resume();};
-    const light=document.querySelector('#light-time');if(light)light.onchange=()=>{if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;app.settings.timeOfDay=light.value==='auto'?(app.islandVisits?.[app.currentLandmark]?.time??12.6):Number(light.value);app.updateSun();this.resetHistory();this.event('light-time',{hour:app.settings.timeOfDay});this.resume();};
+    const region=document.querySelector('#region-place');if(region)region.onchange=()=>{if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;app.showLandmark(region.value);this.syncEnvironmentUI();this.clearInput();this.resetHistory();this.resume();};
+    const light=document.querySelector('#light-time');if(light)light.onchange=()=>{if(this.phase!=='ready'||this.measuring||this.recordingVideo||light.value==='custom')return;if(app.worldEnv)app.worldEnv.setTimeMode(light.value==='auto'?'auto':'manual',light.value==='auto'?null:Number(light.value),{immediate:true});else{app.settings.timeOfDay=light.value==='auto'?(app.islandVisits?.[app.currentLandmark]?.time??12.6):Number(light.value);app.updateSun();}this.syncEnvironmentUI();this.resetHistory();this.event('light-time',{mode:light.value,hour:app.settings.timeOfDay});this.resume();};
+    const timeSlider=document.querySelector('#time-slider');
+    if(timeSlider){
+      const startScrub=()=>{if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;app.worldEnv?.beginTimeScrub?.();if(!this.running)this.resume();};
+      const endScrub=()=>{if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;if(!app.worldEnv?.timeScrubbing&&!app.worldEnv?._pendingHillSettle)return;app.worldEnv?.endTimeScrub?.();this.syncEnvironmentUI();this.event('time-slider',{hour:app.settings.timeOfDay});};
+      timeSlider.addEventListener('pointerdown',startScrub);
+      timeSlider.addEventListener('input',()=>{
+        if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;
+        const hour=Number(timeSlider.value);
+        if(app.worldEnv)app.worldEnv.setTimeOfDay(hour,{scrubbing:true});
+        else{app.settings.timeOfDay=hour;app.updateSun();}
+        this.syncEnvironmentUI({skipSlider:true});
+        if(!this.running)this.resume();
+      });
+      timeSlider.addEventListener('change',endScrub);
+      timeSlider.addEventListener('pointerup',endScrub);
+      timeSlider.addEventListener('pointercancel',endScrub);
+      timeSlider.addEventListener('keyup',endScrub);
+      const endWindowScrub=()=>{if(app.worldEnv?.timeScrubbing)endScrub();};
+      timeSlider.addEventListener('blur',endWindowScrub);
+      window.addEventListener('pointerup',endWindowScrub);
+      window.addEventListener('pointercancel',endWindowScrub);
+      window.addEventListener('blur',endWindowScrub);
+    }
+    const weatherSelect=document.querySelector('#weather-mode');
+    if(weatherSelect)weatherSelect.onchange=()=>{
+      if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;
+      app.worldEnv?.setWeather?.(weatherSelect.value,{immediate:false});
+      this.syncEnvironmentUI();
+      this.event('weather-mode',{mode:weatherSelect.value,resolved:app.worldEnv?.resolvedWeatherId??null});
+      if(!this.running)this.resume();
+      this.publish();
+    };
+    const timeAdvance=document.querySelector('#time-advance');
+    if(timeAdvance)timeAdvance.onclick=()=>{
+      if(this.phase!=='ready'||this.measuring||this.recordingVideo)return;
+      const playing=app.worldEnv?.toggleTimePlaying?.()??false;
+      this.syncEnvironmentUI();
+      this.event('time-advance',{playing});
+      if(playing&&!this.running)this.resume();
+      this.publish();
+    };
     const speed=document.querySelector('#flight-speed');if(speed)speed.onchange=()=>{app.fly.speed=Number(speed.value);app.fly.velocity.set(0,0,0);this.event('flight-speed',{metresPerSecond:app.fly.speed,shiftMultiplier:6});this.publish();};
     const duration=document.querySelector('#duration');if(duration)duration.onchange=()=>{if(this.running){this.deadline=Number(duration.value)>0?performance.now()+Number(duration.value)*1000:Infinity;}this.event('observation-duration',{seconds:Number(duration.value)});this.publish();};
     const waterDebug=document.querySelector('#water-debug');if(waterDebug)waterDebug.onchange=()=>{if(this.phase!=='ready'||this.recording||this.measuring||this.walkingSample)return;for(const m of [app.water?.material,app.oceanMaterial])if(m?.debugMode)m.debugMode.value=Number(waterDebug.value);this.resetHistory();this.event('water-debug',{mode:Number(waterDebug.value)});this.publish();};
@@ -59,7 +114,7 @@ export class NativeRuntime {
     const boundsAudit=document.querySelector('#grass-bounds-audit');if(boundsAudit)boundsAudit.onchange=()=>{app.vegetation?.grass?.setBoundsAudit(boundsAudit.checked);this.publish();};
     const oldBounds=document.querySelector('#grass-legacy-bounds');if(oldBounds)oldBounds.onchange=()=>{app.vegetation?.grass?.setLegacyBounds(oldBounds.checked);this.resetHistory();this.publish();};
     const oldCloudShadow=document.querySelector('#cloud-legacy-centre');if(oldCloudShadow)oldCloudShadow.onchange=()=>{app.clouds?.setLegacyShadowRecentre(oldCloudShadow.checked);this.resetHistory();this.publish();};
-    const cloudShadow=document.querySelector('#cloud-shadow-visible');if(cloudShadow)cloudShadow.onchange=()=>{if(app.clouds?.shadowStrength)app.clouds.shadowStrength.value=cloudShadow.checked ? .85 : 0;this.resetHistory();this.publish();};
+    const cloudShadow=document.querySelector('#cloud-shadow-visible');if(cloudShadow)cloudShadow.onchange=()=>{if(app.worldEnv)app.worldEnv.setCloudShadowUserEnabled(cloudShadow.checked);else if(app.clouds?.shadowStrength)app.clouds.shadowStrength.value=cloudShadow.checked ? .85 : 0;this.resetHistory();this.publish();};
     const inlandBedLegacy=document.querySelector('#inland-bed-legacy');if(inlandBedLegacy)inlandBedLegacy.onchange=()=>{app.terrain.review.fields.inlandBedLegacy.value=inlandBedLegacy.checked?1:0;this.resetHistory();this.resume();this.publish();};
     const bedDebug=document.querySelector('#bed-debug');if(bedDebug)bedDebug.onchange=()=>{app.terrain.review.fields.bedDebug.value=Number(bedDebug.value);this.resetHistory();this.resume();this.publish();};
     const hillShadow=document.querySelector('#hill-shadow-visible');if(hillShadow)hillShadow.onchange=()=>{app.terrainGPU.hillShadowEnabled=hillShadow.checked;app.terrainGPU.uSunBaked.value=hillShadow.checked?1:0;this.resetHistory();this.resume();this.publish();};
@@ -89,11 +144,12 @@ export class NativeRuntime {
       try {
         if (button.dataset.place) app.showLandmark?.(button.dataset.place);
         else app.waterView?.(button.dataset.waterView);
+        this.syncEnvironmentUI();
         this.resetHistory(); this.event('viewpoint', { place: button.dataset.place ?? button.dataset.waterView }); this.resume();
       } catch (error) { this.fail(error); }
     };
     const shelfReport=document.querySelector('#shelf-report');if(shelfReport)shelfReport.onclick=async()=>{if(this.phase!=='ready'||this.recording||this.measuring||this.recordingVideo)return;await this.save('acceptance',{kind:'continuous-shelf-depth-audit',build:buildInfo,coast:app.creekData.cove.continuous.audit,state:this.state()});document.querySelector('#status').textContent='环岛岸线与水深剖面已保存';};
-    const coastPlace=document.querySelector('#coast-place');if(coastPlace)coastPlace.onchange=()=>{if(this.phase!=='ready'||this.recording||this.measuring||this.recordingVideo)return;app.showLandmark(coastPlace.value);this.resetHistory();this.resume();};
+    const coastPlace=document.querySelector('#coast-place');if(coastPlace)coastPlace.onchange=()=>{if(this.phase!=='ready'||this.recording||this.measuring||this.recordingVideo)return;app.showLandmark(coastPlace.value);this.syncEnvironmentUI();this.resetHistory();this.resume();};
     const sound=document.querySelector('#sea-sound');if(sound)sound.onclick=async()=>{if(this.phase!=='ready'||this.measuring||this.recording)return;if(!this.running)this.resume();await app.audio.toggle();this.event('sea-sound',{requested:app.audio.choice});this.publish();};
     const forestAir=document.querySelector('#forest-air');if(forestAir)forestAir.onchange=()=>{app.haze?.setLocalEnabled(forestAir.checked);if(app.airMotes)app.airMotes.active=forestAir.checked;this.resetHistory();this.resume();};
     const lifeVisible=document.querySelector('#life-visible');if(lifeVisible)lifeVisible.onchange=()=>{if(app.life){app.life.enabled=lifeVisible.checked;this.resetHistory();this.resume();}};
@@ -196,7 +252,7 @@ export class NativeRuntime {
     for (const [key, method, label] of [
       ['animals', 'update', 'animals'], ['player', 'update', 'navigation'], ['fly', 'update', 'flyCamera'],
       ['terrain', 'update', 'terrain'], ['vegetation', 'update', 'vegetation'], ['debris', 'update', 'debris'],
-      ['islandFauna','update','islandFauna'],['sampleMuseumLife','update','museumLife'],['life','update','smallLife'],['habitatEnrichment','update','habitatPlants'],['landscapeDetails','update','benthicDetails'],['airMotes','update','airMotes'],
+      ['islandFauna','update','islandFauna'],['sampleMuseumLife','update','museumLife'],['life','update','smallLife'],['habitatEnrichment','update','habitatPlants'],['landscapeDetails','update','benthicDetails'],['airMotes','update','airMotes'],['rain','update','rain'],['worldEnv','update','worldEnv'],
       ['clouds', 'update', 'clouds'], ['environment', 'update', 'environment'], ['fft', 'update', 'oceanFFT'],
       ['shoreSim', 'update', 'shoreSimulation'], ['sceneRenderer', 'render', 'sceneRenderInclusive'],
       ['shadows', 'render', 'shadows'], ['post', 'render', 'post'],
@@ -212,6 +268,7 @@ export class NativeRuntime {
         if (this.phase!=='ready' || this.recording || this.measuring || this.walkingSample || this.recordingVideo || this.recordingAudio) return false;
         this.clearInput();
         this.app.showLandmark(place);
+        this.syncEnvironmentUI();
         this.event('map-travel', {place});
         this.resume();
         return true;
@@ -246,7 +303,42 @@ export class NativeRuntime {
     this.event('ready', { loadMs: this.loadedAt - this.loaderStarted });
     document.querySelector('#cancel').hidden = true;
     for (const button of document.querySelectorAll('[data-ready]')) button.disabled = false;
+    this.syncEnvironmentUI();
     this.resume();
+  }
+  syncEnvironmentUI({ skipSlider = false } = {}) {
+    const env = this.app.worldEnv?.stats?.();
+    if (!env) return;
+    const slider = document.querySelector('#time-slider');
+    if (slider && !skipSlider && !env.timeScrubbing) {
+      slider.value = String(Number(env.timeOfDay).toFixed(2));
+    }
+    const readout = document.querySelector('#time-readout');
+    if (readout) readout.textContent = `${env.timeFormatted} · ${env.timePeriod}`;
+    const weather = document.querySelector('#weather-mode');
+    if (weather && document.activeElement !== weather && [...weather.options].some(o => o.value === env.weatherMode)) {
+      weather.value = env.weatherMode;
+    }
+    const light = document.querySelector('#light-time');
+    if (light && document.activeElement !== light) {
+      if (env.timeMode === 'auto') light.value = 'auto';
+      else {
+        const match = [...light.options].find(o => o.value !== 'auto' && o.value !== 'custom' && Math.abs(Number(o.value) - env.timeOfDay) < 0.08);
+        if (match) light.value = match.value;
+        else if ([...light.options].some(o => o.value === 'custom')) light.value = 'custom';
+      }
+    }
+    const adv = document.querySelector('#time-advance');
+    if (adv) {
+      adv.setAttribute('aria-pressed', String(!!env.timePlaying));
+      adv.textContent = env.timePlaying ? '流逝中 · 暂停' : '时间流逝';
+    }
+    const envPill = document.querySelector('#env-pill');
+    if (envPill) {
+      const summary = `${env.timeFormatted} · ${env.weatherLabel}`;
+      if (envPill.textContent !== summary) envPill.textContent = summary;
+      envPill.setAttribute('aria-label', `当前 ${summary}，点击展开并调节时间与天气`);
+    }
   }
   resetHistory() {
     this.app.animals?.hold();
@@ -269,6 +361,7 @@ export class NativeRuntime {
   }
   stop(reason) {
     if (this.recording) this.interruptedDuringTiming = true;
+    if (this.app.worldEnv?.timeScrubbing) this.app.worldEnv.endTimeScrub();
     this.running = false; this.app.audio?.setPaused?.(true).catch(e=>this.event('audio-state-error',{message:String(e)})); if (!this.lost && this.phase !== 'error') this.app.animals?.hold();
     if (!this.lost && this.phase !== 'error') { this.app.sampleMuseumLife?.hold(); this.app.islandFauna?.hold(); this.app.life?.hold(); }
     this.clearInput();
@@ -364,7 +457,9 @@ export class NativeRuntime {
       recordingVideo:!!this.recordingVideo,videoResult:this.videoResult??null,
       input: a.input ? { locked:a.input.locked, keys:[...a.input.keys], mouseDown:a.input.mouseDown, rightDown:a.input.rightDown, look:{...a.input.look} } : null,
       interactionEvents:this.events.filter(e=>['pointer-lock','pointer-lock-rejected','canvas-reenter','pause','resume'].includes(e.kind)).slice(-12),
-      sceneConditions:{timeOfDay:a.settings.timeOfDay,windSpeed:G.windSpeed.value,exposure:a.settings.exposure,autoExposure:a.post?.autoExposure.enabled.value,filmGrain:a.post?.params.grain.value,sharpen:a.post?.params.sharpen.value,jitterMoving:a.post?.taau?.jitterMoving},
+      sceneConditions:{timeOfDay:a.settings.timeOfDay,timeMode:a.worldEnv?.timeMode??null,timePlaying:a.worldEnv?.timePlaying??false,weatherMode:a.worldEnv?.weatherMode??null,weatherResolved:a.worldEnv?.resolvedWeatherId??null,rainIntensity:a.worldEnv?.current?.rainIntensity??0,surfaceWetness:a.worldEnv?.surfaceWetness??0,windSpeed:G.windSpeed.value,exposure:a.settings.exposure,autoExposure:a.post?.autoExposure.enabled.value,filmGrain:a.post?.params.grain.value,sharpen:a.post?.params.sharpen.value,jitterMoving:a.post?.taau?.jitterMoving},
+      worldEnvironment: a.worldEnv?.stats?.() ?? null,
+      rain: a.rain?.stats?.() ?? null,
       renderScale: a.settings.renderScale, waterQuality:a.waterBudget?.state(), aaMode: a.post?.aaMode,
       dynamicMuseumShadows:a.dynamicMuseumShadows?.stats()??null,
       canopyLightFrustum:a.canopyLightFrustum?.stats()??null,
@@ -387,6 +482,7 @@ export class NativeRuntime {
   }
   publish() {
     this.visitorGuide?.update();
+    this.syncEnvironmentUI();
     const a=this.app,inspection=document.querySelector('#inspection'),raw=document.querySelector('#raw-diagnostics');
     // Full evidence stays available through state(). Build the large JSON only
     // while it is visible; disclosure events refresh it immediately on opening.

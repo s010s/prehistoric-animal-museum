@@ -5,6 +5,7 @@ import {CDLOD} from '../vendor/tidewater/src/core/CDLOD.js';
 import {UniformBlock} from '../vendor/tidewater/src/engine/gpu/Uniforms.js';
 import { terrainShadingModule, srgb } from '../vendor/tidewater/src/world/terrain/TerrainShading.js';
 import { groundNoiseModule } from './GroundNoise.js';
+import { worldEnvModule } from './WorldEnvironment.js';
 
 const naturalStrand = () => new ShaderModule({name:'museumNaturalStrand',deps:[groundNoiseModule()],code:`
 struct StrandSurface {
@@ -102,7 +103,7 @@ export class CreekTerrain extends Terrain {
     mat.modules.push(new ShaderModule({name:'museumShoreLandforms',code:data.landforms.materialWGSL}));
     mat.appliesHillShadow=true;mat.defines.MATERIAL_SUN_MODULATION=1;mat.defines.MUSEUM_TERRAIN_RECEIVER=1;
     this.review=new UniformBlock('MuseumGroundReview',{snow:['f32',1],bump:['f32',1],filtered:['f32',1],seabedLegacy:['f32',0],bedDebug:['f32',0],inlandBedLegacy:['f32',0],naturalStrand:['f32',1]});
-    mat.modules.push(new ShaderModule({name:'museumGroundReview',uniforms:this.review}),naturalStrand());
+    mat.modules.push(new ShaderModule({name:'museumGroundReview',uniforms:this.review}),naturalStrand(),worldEnvModule);
     mat.surface=`
  let P=in.P;let nr=terrainNormalRock(P.xz);let filteredN=normalize(vec3f(nr.x,sqrt(max(1.0-dot(nr.xy,nr.xy),.0025)),nr.y));var N=normalize(filteredN);
  // The level-zero comparison samples every active terrain atlas a second time.
@@ -376,6 +377,13 @@ export class CreekTerrain extends Terrain {
   let snowLine=545.0+snowField*62.0+N.z*25.0;
   snow=highland*smoothstep(snowLine,snowLine+65.0+footprint*2.0,P.y)*smoothstep(.42,.81,N.y)*(1.0-underBed);
  }
+ // Cross-landform per-pixel elevation snowline hook (zero extra bindings; skipped
+ // 100% below snowLine - halfBand so current lowland/coast pay zero GPU cost).
+ let alpineSnowAmt=max(worldEnv.alpine.z,worldEnv.alpine.w);
+ if(P.y>worldEnv.alpine.x-worldEnv.alpine.y&&alpineSnowAmt>0.002){
+  let elevSnow=smoothstep(worldEnv.alpine.x-worldEnv.alpine.y,worldEnv.alpine.x+worldEnv.alpine.y+footprint*2.0,P.y)*smoothstep(.40,.80,N.y)*(1.0-underBed);
+  snow=max(snow,elevSnow*alpineSnowAmt);
+ }
  let snowColour=mix(${srgb(.62,.67,.68)},${srgb(.87,.88,.85)},d.w*.45+.35);
  ground=mix(ground,snowColour,snow*.94*museumGroundReview.snow);
  // Below a few pixels per crown, forest becomes a filtered canopy field.
@@ -530,7 +538,7 @@ export class CreekTerrain extends Terrain {
  let legacyRough=mix(mix(mix(mix(groundRough,rockRough,rockW),.44,surfaceWet),mix(.86,rockRough,stoneShare*.7),underBed),.28,dampFilm);
  s.albedo=mix(legacyAlbedo,naturalSurface.albedo,strandWeight);
  s.roughness=mix(legacyRough,naturalSurface.roughness,strandWeight);
- s.specularIntensity=mix(.22+.24*dampFilm,naturalSurface.specular,strandWeight);
+ s.specularIntensity=mix(.22+.24*dampFilm,naturalSurface.specular,strandWeight)*mix(1.0,0.74,frame.night*max(surfaceWet,max(dampFilm,strandWeight)));
  // Fade each relief scale cleanly before its screen-space Nyquist limit, and
  // soften extreme grazing slopes where dpdx/dpdy otherwise shimmer in motion.
  let litterWeight=1.0-smoothstep(.014,.055,reliefFootprint);
@@ -553,6 +561,27 @@ export class CreekTerrain extends Terrain {
  let legacyRelief=groundRelief+exposedCut+bedRelief+sandRipples+grainRelief;
  let strandRelief=naturalSurface.relief+exposedCut+bedRelief+sandRipples;
  s.normal=terrainPerturbNormal(P,mesoN,mix(legacyRelief,strandRelief,strandWeight)*viewTilt*museumGroundReview.bump,1.0);
+ // Single consolidated rain-wetness & puddle block placed after normal perturbation
+ // so dry daytime frames hold zero extra live registers across relief evaluation.
+ if(worldEnv.weather.y>0.002){
+  let belowSnowLine=1.0-smoothstep(worldEnv.alpine.x-worldEnv.alpine.y,worldEnv.alpine.x+worldEnv.alpine.y,P.y);
+  let rainWet=clamp(worldEnv.weather.y*worldEnv.climate.x,0.0,1.0)*(1.0-underBed)*(1.0-snow*museumGroundReview.snow)*belowSnowLine*smoothstep(0.18,0.78,N.y+0.14);
+  if(rainWet>0.002){
+   let mineralShore=clamp(max(max(rockW,bank),max(beach,max(mouthSand,cover.r*0.75))),0.0,1.0);
+   let litterSoil=clamp(max(cover.a,marsh),0.0,1.0)*(1.0-mineralShore);
+   let turfShare=clamp(1.0-mineralShore-litterSoil,0.0,1.0);
+   let rainPuddle=smoothstep(0.91,0.99,N.y)*smoothstep(0.58,0.80,1.0-gf.fbm)*(1.0-rockW)*(0.18+0.82*clamp(mineralShore+litterSoil,0.0,1.0))*smoothstep(0.35,0.92,rainWet);
+   let dryShare=1.0-max(surfaceWet,dampFilm);
+   s.albedo*=mix(1.0,mix(0.72,0.58,rainPuddle),rainWet*(0.45+0.55*dryShare));
+   let baseWetRough=mineralShore*0.38+litterSoil*0.56+turfShare*0.72;
+   let wetTargetRough=mix(baseWetRough,0.14,rainPuddle);
+   s.roughness=min(s.roughness,mix(s.roughness,wetTargetRough,rainWet));
+   let baseWetSpec=mineralShore*0.42+litterSoil*0.28+turfShare*0.22;
+   let wetTargetSpec=mix(baseWetSpec,0.72,rainPuddle)*mix(1.0,0.70,frame.night);
+   s.specularIntensity=max(s.specularIntensity,mix(0.22,wetTargetSpec,rainWet));
+   if(rainPuddle>0.002){s.normal=normalize(mix(s.normal,N,rainPuddle*0.72));}
+  }
+ }
  let dryMicroAO=mix(1.0,gf.microAO,mesoMask);
  s.ao=clamp(mix(.72,1.0,nr.w)*dryMicroAO,0.0,1.0);
  if(underBed>.5){if(museumGroundReview.bedDebug==1.0){s.albedo=vec3f(.2);}if(museumGroundReview.bedDebug==2.0){s.normal=vec3f(0.0,1.0,0.0);}if(museumGroundReview.bedDebug==3.0){s.albedo=vec3f(.15+(wf.x-P.y)*.025);s.normal=vec3f(0.0,1.0,0.0);}if(museumGroundReview.bedDebug==4.0){s.albedo=vec3f(.2);s.normal=vec3f(0.0,1.0,0.0);s.ao=1.0;}}
