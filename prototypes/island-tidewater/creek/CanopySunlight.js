@@ -3,12 +3,11 @@ import { ShaderModule } from '../vendor/tidewater/src/engine/gpu/Shader.js';
 import { FullscreenPass } from '../vendor/tidewater/src/engine/render/FullscreenPass.js';
 import { G } from '../vendor/tidewater/src/core/Globals.js';
 
-const BOUNDS = [0, 10, 30, 60, 156]; // metres along the view ray
+const BAND_ENDS = [10, 30, 60, 156]; // metres along the view ray
 const STEPS_PER_BAND = 16;
 const MIN_SUN_COSINE = 0.45;
-const vec4 = values => 'vec4f(' + values.map(x => x.toFixed(1)).join(', ') + ')';
-const starts = vec4(BOUNDS.slice(0, -1));
-const ends = vec4(BOUNDS.slice(1));
+const MIN_LIT_TAU = 0.007;
+const ends = 'vec4f(' + BAND_ENDS.map(x => x.toFixed(1)).join(', ') + ')';
 
 // Integrate sunlight through free air independently of the visible surface.
 // Each channel holds the lit optical depth of one distance interval. Only
@@ -19,18 +18,9 @@ export class CanopySunlight {
     this.enabled = haze.localAir.fields.canopyLight;
     this.shadows = haze.csm;
     this.view = haze.uw;
-    const air = new ShaderModule({
-      name: 'canopyAirDensity',
-      deps: [haze.module],
-      code: `
-fn canopyBackgroundSigma() -> f32 {
-  let h = max(underwaterParams.camPos.y - frame.seaLevel, 0.0);
-  return hazeParams.density * (HZ_MARINE_SIGMA * exp(-h / HZ_MARINE_H) + HZ_AEROSOL_SIGMA * exp(-h / HZ_AEROSOL_H));
-}`,
-    });
     this.filter = new FullscreenPass({
       label: 'filter canopy sunlight',
-      modules: [air],
+      modules: [haze.module],
       defines: haze._defines(),
       colorFormats: ['rgba16float'],
       code: `
@@ -39,14 +29,18 @@ fn fragment(in: FSIn) -> vec4f {
   let ray = underwaterWorldDir(in.uv);
   if (dot(ray, frame.sunDir) <= ${MIN_SUN_COSINE}) { return vec4f(0.0); }
   let integral = groveAirIntegral(cam, ray);
+  if (integral.x <= 0.0) { return vec4f(0.0); }
   let sigma = integral.x * integral.y / 0.886226925;
-  let background = canopyBackgroundSigma();
-  let starts = ${starts};
   let ends = ${ends};
+  let starts = vec4f(0.0, ends.xyz);
+  // At three Gaussian radii the density is under 0.013% of its peak.
+  let support = (vec2f(-3.0, 3.0) - integral.z) / integral.y;
   var bands = vec4f(0.0);
   for (var b = 0; b < 4; b++) {
     let begin = starts[b];
     let end = ends[b];
+    if (begin >= support.y) { break; }
+    if (end <= support.x) { continue; }
     let cascade = shadowCascadeOf(end - 0.01);
     if (cascade < 0) { continue; }
     let matrix = shadowParams.matrices[cascade];
@@ -55,11 +49,14 @@ fn fragment(in: FSIn) -> vec4f {
     let step = (end - begin) / ${STEPS_PER_BAND}.0;
     let mid = (begin + end) * 0.5;
     let sky = hazeVisibilityRest(cam + ray * mid, 1.0);
+    if (sky <= 0.0) { continue; }
     // Integrate both halves of each step with a small fixed penumbra. Nearby
     // needles keep their narrow shadows without turning into isolated dots.
     let quarter = delta * (0.25 * step);
     let radius = max(0.065, mid * 0.0015) / (shadowParams.cascades[cascade].y * shadowParams.mapSize);
-    for (var i = 0; i < ${STEPS_PER_BAND}; i++) {
+    // Keep the sample spacing fixed as the view crosses the edge of the mist.
+    let samples = clamp(ceil((support - begin) / step - 0.5), vec2f(0.0), vec2f(${STEPS_PER_BAND}.0));
+    for (var i = i32(samples.x); i < i32(samples.y); i++) {
       let t = begin + (f32(i) + 0.5) * step;
       let sc = origin + delta * t;
       let uv = sc.xy * vec2f(0.5, -0.5) + 0.5;
@@ -68,32 +65,37 @@ fn fragment(in: FSIn) -> vec4f {
       let visibility = 0.5 * (_shadowTap(uv - offset, cascade, z - quarter.z) +
                               _shadowTap(uv + offset, cascade, z + quarter.z));
       let along = integral.y * t + integral.z;
-      bands[b] += visibility * (background + sigma * exp(-along * along));
+      bands[b] += visibility * exp(-along * along);
     }
-    bands[b] *= step * sky;
+    bands[b] *= step * sky * sigma;
   }
   return bands;
 }`,
     });
     this.module = new ShaderModule({
       name: 'canopySunlight',
-      deps: [air],
+      deps: [haze.module],
       bindings: { canopySunlightTex: { texture: () => this.target.texture } },
       code: `
 fn canopySunScatter(uv: vec2f, dir: vec3f, dist: f32, integral: vec4f, tau: f32) -> f32 {
   let angle = dot(dir, frame.sunDir);
-  if (forestAir.canopyLight < 0.5 || angle <= ${MIN_SUN_COSINE}) { return 0.0; }
+  if (forestAir.canopyLight < 0.5 || angle <= ${MIN_SUN_COSINE} || tau <= ${MIN_LIT_TAU}) { return 0.0; }
   let lit = textureSampleLevel(canopySunlightTex, smpLinearClamp, uv, 0.0);
-  let fraction = clamp((dist - ${starts}) / (${ends} - ${starts}), vec4f(0.0), vec4f(1.0));
-  let reach = min(dist, ${BOUNDS.at(-1)}.0);
-  var local = tau;
-  if (dist > reach) { local = groveAirRayTau(integral, reach); }
-  let available = local + reach * canopyBackgroundSigma();
-  let through = smoothstep(0.03, 0.94, dot(lit, fraction) / max(available, 1e-6));
-  // Replace the direct part of the uniform mist with light that actually
-  // passed through the crowns. Sky fill remains in the dark gaps.
-  let direct = (1.0 - exp(-available)) * through;
-  return (0.92 * direct - 0.18 * (1.0 - exp(-local))) * smoothstep(${MIN_SUN_COSINE}, 0.90, angle);
+  let ends = ${ends};
+  let complete = step(ends, vec4f(dist));
+  var litTau = dot(lit, complete);
+  if (dist < ends.w) {
+    // A trunk can cut through a band. Count only the light that could not
+    // have come from the air behind its surface.
+    let band = u32(dot(complete, vec4f(1.0)));
+    let behindSurface = max(0.0, groveAirRayTau(integral, ends[band]) - tau);
+    litTau += max(0.0, lit[band] - behindSurface);
+  }
+  litTau = min(litTau, tau);
+  // Fade short gaps into the diffuse skylight. Long sunlit paths through
+  // the local mist have enough optical depth to form a distinct shaft.
+  let opacity = (1.0 - exp(-litTau)) * smoothstep(${MIN_LIT_TAU}, 0.032, litTau);
+  return 0.72 * opacity * smoothstep(${MIN_SUN_COSINE}, 0.90, angle);
 }`,
     });
   }
@@ -122,7 +124,7 @@ fn canopySunScatter(uv: vec2f, dir: vec3f, dist: f32, integral: vec4f, tau: f32)
     return {
       active: Boolean(this.enabled.value),
       resolution: [this.target.width, this.target.height],
-      stepsPerRay: this.enabled.value ? STEPS_PER_BAND * (BOUNDS.length - 1) : 0,
+      stepsPerRay: this.enabled.value ? STEPS_PER_BAND * BAND_ENDS.length : 0, // upper bound inside the mist
     };
   }
 }

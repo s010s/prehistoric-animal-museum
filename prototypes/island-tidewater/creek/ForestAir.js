@@ -131,8 +131,8 @@ fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
           // Broad skylight and forward scatter in the mist under the crowns.
           // Use the optical depth to this pixel's actual surface even at sky gaps.
           let skyFill = frame.skyIrradiance / PI;
-          // Only a fraction of the direct sky light reaches the sheltered air.
-          let sunFill = 0.22 * Ep;
+          // Diffuse bounce in the shade. The canopy pass supplies direct sun.
+          let sunFill = 0.045 * Ep;
           let mist = mix(fog, skyFill + sunFill, sat(hazeParams.shafts)) * forestAir.tint;
           let background = mix(fog, c.rgb, exp(-tauBackground));
           sheltered = mix(mist, background, exp(-tauLocal));
