@@ -99,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Iguanodon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -111,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "641c144e843cef332e4ae587efee7d20b8ae3199a5b1bcece8787a772b7e6af9",
-      "bytes": 78734
+      "sha256": "310c6dc1324d52f70d3860e6929f60aa09d4433d0e25de5e4fac8f5695de087b",
+      "bytes": 78388
     },
     "modifications": [
       "Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees for the transparent landscape poster."
@@ -130,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Iguanodon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -142,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "923ff6e6df3aa36693d9d89c4c5d17b68ed6205d096b0870eacd603f5ba0d02a",
-      "bytes": 19900
+      "sha256": "b9e3da2eb9b22ec4b12deba794b151ee8feb34db9f070fd63cc0821f60452f9c",
+      "bytes": 20088
     },
     "modifications": [
       "Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees for the transparent portrait poster."
@@ -161,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Iguanodon collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -174,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "bbac4c788e5c35a72b98019f5d879ceb79178dc66fa6ea5e1f090e0f9b896d56",
-      "bytes": 38578
+      "sha256": "59927fad182a1d4930f5de3c0a53da44e6c3576a0d0a5dd69b9514d68ec2f8ac",
+      "bytes": 39004
     },
     "modifications": [
       "Rendered Idle at 100/24 seconds from the gallery opening yaw of 23 degrees and composited the model over its landscape habitat."

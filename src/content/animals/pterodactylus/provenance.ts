@@ -99,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Pterodactylus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -111,7 +111,7 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "08da3859313728d81d2300f9aec4a9c0f35b0589d0a8275ac318a4e863ab2181",
+      "sha256": "c2794215855ffe74d2363771dd5022efac18f1c24d24168d26ba424184e80ded",
       "bytes": 49818
     },
     "modifications": [
@@ -130,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Pterodactylus gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -142,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "6d69f3d802e45845097c4c785982edd0dd39837371443cbd63127cb7909d070d",
-      "bytes": 24538
+      "sha256": "d037f2f65df8deab7150964df45c76c2e47b6d4cf0bf584c4f2bbf37c96ad150",
+      "bytes": 24626
     },
     "modifications": [
       "Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees for the transparent portrait poster."
@@ -161,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Pterodactylus collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -174,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "4a4e86e64817c006c7d8083448c34ccba23dd24c47f1ee6bca3f9537466ecb47",
-      "bytes": 28408
+      "sha256": "899c03f4e5c4b389ed818539430f8801ecf51a5f7b74f28885296ad7f7ebb637",
+      "bytes": 28516
     },
     "modifications": [
       "Rendered Idle at 61/24 seconds from the gallery opening yaw of 36 degrees and composited the model over its landscape habitat."

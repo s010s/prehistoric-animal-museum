@@ -99,7 +99,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Liopleurodon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -111,8 +111,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "11bed834e7f2ccdb71a8a108bfbf7f7908ea0ca49e476e8d0be18323f8586cef",
-      "bytes": 52492
+      "sha256": "099d466a96e116fa2480de3ef7b36128b168611fde62ffe0d479dbf78023630d",
+      "bytes": 52634
     },
     "modifications": [
       "Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees for the transparent landscape poster."
@@ -130,7 +130,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Liopleurodon gallery poster",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb"
       ],
@@ -142,8 +142,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "4972527478364521259e4b43d464ec421c76618e9fca95ef32e31432c5612894",
-      "bytes": 11782
+      "sha256": "0d10f1eec05b149da3bbcbe9c65fac9c89ad69abc7126679363c5abbf3e166be",
+      "bytes": 11822
     },
     "modifications": [
       "Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees for the transparent portrait poster."
@@ -161,7 +161,7 @@ export const provenance = [
     "source": {
       "type": "derived",
       "title": "Liopleurodon collection card",
-      "generatedOn": "2026-11-30",
+      "generatedOn": "2026-12-01",
       "inputAssetPaths": [
         "model/model.glb",
         "backgrounds/landscape.webp"
@@ -174,8 +174,8 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     },
     "runtime": {
-      "sha256": "3bd913ced32c03bcc05160b820fcf5678187202b1f80f3eb7304ad9268570ff3",
-      "bytes": 11672
+      "sha256": "1ba414322c3ac8f54ec17164b3f0f802cce5080ee9ae3312accae895f70ddff8",
+      "bytes": 11738
     },
     "modifications": [
       "Rendered Idle at 29/24 seconds from the gallery opening yaw of 23 degrees and composited the model over its landscape habitat."
