@@ -679,9 +679,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Archelon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/archelon/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `8014eef3c61883bb94c2c667e37f48e20f3167c57ea31a6102affba2a4f06e98`
+- Runtime SHA-256: `9a52ccbcfff2a8652f0812ec2158d7904cbbe2e66564233912a66a3f2795b53d`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 重爪龙 (`baryonyx`)
 
 ### `audio/narration.en.mp3`
@@ -835,9 +836,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Basilosaurus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/basilosaurus/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `fb87a59619d1e97b5cd654c2b025cc56c9344142c0a0904b18da4dcdfe248090`
+- Runtime SHA-256: `b9dfb62757b9bfcb3a941594ed8884bb2ee4c407190c197bcc0a95244e9968ad`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 腕龙 (`brachiosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -909,9 +911,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Brachiosaurus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/brachiosaurus/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `621fb3b5252d18e856632221a3917b75e67d09bfdff351e51ca95c9b7ab9fe9c`
+- Runtime SHA-256: `bb479e0b87da74a2af9dfb5e7edb215acfc07955a62ff08ffcc4dbb21125cd30`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 食肉牛龙 (`carnotaurus`)
 
 ### `audio/narration.en.mp3`
@@ -1065,9 +1068,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Woolly rhinoceros 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/coelodonta/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `6cc26599789f479432d91042c7f2db6d2bc30c4551554825ce14e21d854fc3cf`
+- Runtime SHA-256: `3986e78edc46a30a42af401f66c6454d87a5007f3fc0bad9bb1db8ea8b4b75d4`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 达科龙 (`dakosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -1288,9 +1292,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Deinosuchus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/deinosuchus/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `4f332cf7e1e0cfc6b817aa9fd9e43447425e6f333cd5d5a30649d3b9dc83f094`
+- Runtime SHA-256: `ff7050c710ac10536493bb06fa0ec54cab2273e020a6dfad02c8b0956834b271`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 双冠龙 (`dilophosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -1530,9 +1535,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Dunkleosteus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/dunkleosteus/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `8ac7bb83702f77a64bb310812faf5c424af433b3cc707c7cc68effeb1b2d0ad3`
+- Runtime SHA-256: `4df15feec85e899cbd082df5e383e81f0e74e50ae0666ff3f0878b6f7cf1b08a`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 似鸡龙 (`gallimimus`)
 
 ### `audio/narration.en.mp3`
@@ -1942,9 +1948,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Iguanodon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/iguanodon/phase4-t01-polish-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `ffe6bdb4cf444d54cceb915ec069850ce577573615b369b148bbaf94102ea1e5`
+- Runtime SHA-256: `9ee4c4df608d8ecec9dcd9b36e19421836d46b5b02ae9f1998c54825583dc284`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 滑齿龙 (`liopleurodon`)
 
 ### `audio/narration.en.mp3`
@@ -2016,9 +2023,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Liopleurodon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/liopleurodon/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `83899cafbff9f881f3669801f3a22a2677767c8d4743da2b78e1cdd61882bc8b`
+- Runtime SHA-256: `770271cb690f8ff2c0a662ac466e6028ea215a505d2a5d8c36327fc0f3f3515b`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 梅氏利维坦鲸 (`livyatan`)
 
 ### `audio/narration.en.mp3`
@@ -2598,9 +2606,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Megatherium 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/megatherium/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `a58691ba10499e2434421fb59a81bd86583e10cadd36f4abc42b6e967dc2023b`
+- Runtime SHA-256: `b7727c070ff8fc1ade54b41fc674c2f3d1d763c24431d692dfbd1beebd882c39`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 小盗龙 (`microraptor`)
 
 ### `audio/narration.en.mp3`
@@ -2672,9 +2681,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Microraptor 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/microraptor/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `bafa00efe0dc645047bf5057eaa567aa3b005cc4d48124d398ecadccd2ff8890`
+- Runtime SHA-256: `156a2e75f631be044cf4664dd197fe09d7667f92cb85c38196e4eea2877aeb53`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 沧龙 (`mosasaurus`)
 
 ### `audio/narration.en.mp3`
@@ -2916,9 +2926,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Oviraptor 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/oviraptor/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `d0d7328554fae0d194ae9cfb79f9277723d816f38e5df853d383298ded17d810`
+- Runtime SHA-256: `d0691d6d39631ca7925d47ce4be7e2de00b331d1c43cc901f717257e1cf99dca`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 肿头龙 (`pachycephalosaurus`)
 
 ### `audio/narration.en.mp3`
@@ -3316,9 +3327,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Protoceratops 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/protoceratops/ws3-compress-20261125/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `800fd5c73a933730d8651d70d250fb704dfd2689bae46398385a1363eebffeba`
+- Runtime SHA-256: `2771d021bf4412654ffba9ab94abca12789325a2c744e883d1d49219d8076792`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 无齿翼龙 (`pteranodon`)
 
 ### `audio/narration.en.mp3`
@@ -3475,9 +3487,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Pterodactylus 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/pterodactylus/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `b0b652ef0be932013b726f4dc79fc28da1d9f3e6964a818a65c888eb2de23469`
+- Runtime SHA-256: `1e5f93c2f2a72478b28fc84b5b23c6ab4d67f4a1c81324051e7478ba4fdff9cc`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 风神翼龙 (`quetzalcoatlus`)
 
 ### `audio/narration.en.mp3`
@@ -3958,9 +3971,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Smilodon 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/smilodon/phase4-smooth-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `4af0dd7847d227517f19909414e42924571aed99b69586a2a27217f614b65a20`
+- Runtime SHA-256: `1450c14b9d5c75a973e949cb8432adcab21bf8c0dabf80bb851c5722a63310db`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 索德斯翼龙 (`sordes`)
 
 ### `audio/narration.en.mp3`
@@ -4777,9 +4791,10 @@ content, contributions, and Brand Assets follow the separate scopes in
 - Source: [Velociraptor 3D model](https://github.com/s010s/lowpoly-vault/blob/a4e316f33fa5deacfce79dc037384bc2eb8308db/assets/additions/velociraptor/phase3-metric-yaw-20261126/model.glb) by Leon Made This / s010s
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 - Attribution: Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.
-- Runtime SHA-256: `3e896bb465af768287510a15137525e99e32b2e25fdfd90e3f3fc6b20c2c56cc`
+- Runtime SHA-256: `5947f58ad73fc2d4650e301935962f02446b9a22805d33ba7edeab418d1d3c0f`
 - Modifications:
   - Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.
+  - Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression.
 ## 剑射鱼 (`xiphactinus`)
 
 ### `audio/narration.en.mp3`

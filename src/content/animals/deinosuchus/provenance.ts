@@ -19,11 +19,12 @@ export const provenance = [
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "runtime": {
-      "sha256": "4f332cf7e1e0cfc6b817aa9fd9e43447425e6f333cd5d5a30649d3b9dc83f094",
-      "bytes": 7709752
+      "sha256": "ff7050c710ac10536493bb06fa0ec54cab2273e020a6dfad02c8b0956834b271",
+      "bytes": 2766320
     },
     "modifications": [
-      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle."
+      "Adapted the Lowpoly Vault mesh for the museum, added skeletal binding and animated an in-place Idle cycle.",
+      "Prepared the museum delivery GLB with lossless WebP textures and Meshopt compression."
     ],
     "attribution": "Leon Made This / s010s, Lowpoly Vault. Museum adaptation adds skeletal binding, motion and surface details.",
     "redistributionAllowed": true,
