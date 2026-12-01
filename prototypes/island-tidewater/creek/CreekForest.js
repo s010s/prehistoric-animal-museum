@@ -193,6 +193,7 @@ fn creekRootNormal(p:vec3f,base:vec3f,n:vec3f,wood:f32,seed:f32)->vec3f{
     mid.surface=mid.surface.replace('if(bayer4(in.pixel)<fade){discard;}',`let farFade=smoothstep(in.vs.vGeometryEnd*(1.0-VEG_LOD_BAND/2.0),in.vs.vGeometryEnd*(1.0+VEG_LOD_BAND/2.0),in.vs.vDistance);if(bayer4(in.pixel)>=fade||bayer4(in.pixel)<farFade){discard;}`);
     mid.varyings={...mid.varyings,vGeometryEnd:'f32'};mid.vertex+='\no.vGeometryEnd=museumTreeFar(v.iDat.z,v.iDat.w,v.iDat.y);';
     const far=this.atlas.createMaterial({isGroup1:()=> 'false',variantOf:seed=>`creekVariant(${seed})`,nearDist:()=>`museumTreeFar(iDat.z,iDat.w,iDat.y)`,colorOf:()=> `vec3f(bright,leaf,cr)`});
+    far.defines.MUSEUM_CROWN_SHADOW_RECEIVER=1;
     far.modules.push(shader);
     const thinSeam='let thin = smoothstep( 140.0, 320.0, d );';
     if(!far.vertex.includes(thinSeam))throw Error('Native conifer thinning seam changed');

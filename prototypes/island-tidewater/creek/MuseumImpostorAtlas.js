@@ -306,6 +306,28 @@ ${ common }
 	if ( ! ( vA.w > 0.42 && bayer4( in.pixel ) < fade ) ) { discard; }
 
 	let cov = max( vA.w, 1e-3 );
+#if MUSEUM_CROWN_SHADOW_RECEIVER
+	// The camera-facing card cuts through the tree. Sample the existing shadow
+	// map at the visible side of the crown, where the depicted needles sit.
+	// Solve the view ray against an ellipsoid in units of its radii.
+	museumCrownShadowPosition = in.P;
+	if ( vdir.y > 0.0 ) {
+		let radius = Rh * si;
+		let halfHeight = 0.5 * iDat.z * ( si / iPos.w );
+		let invRadii = 1.0 / max( vec3f( radius, halfHeight, radius ), vec3f( 1e-3 ) );
+		let center = base + vec3f( 0.0, halfHeight, 0.0 );
+		let q = ( in.P - center ) * invRadii;
+		let ray = in.V * invRadii;
+		let a = dot( ray, ray );
+		let b = dot( q, ray );
+		let discriminant = b * b - a * ( dot( q, q ) - 1.0 );
+		// Use the tangent limit at the atlas silhouette. Blend back to the
+		// card for bark and grazing views, where it already describes the trunk.
+		let front = clamp( ( sqrt( max( discriminant, 0.0 ) ) - b ) / a, 0.0, dot( -Dw, in.V ) );
+		let crownWeight = clamp( vB.z / cov, 0.0, 1.0 ) * smoothstep( 0.0, 1.0, vdir.y );
+		museumCrownShadowPosition += in.V * ( front * crownWeight );
+	}
+#endif
  museumImpHit=hit.xyz/max(hit.w,1e-3);
 	let bright = vA.x / cov; let leaf = vA.y / cov; let cr = vA.z / cov;
 	// exposure (baked crown AO): the inside and underside of the crown in deep shade
@@ -335,6 +357,9 @@ var<private> museumImpBend:vec3f;
 var<private> museumImpCentre:f32;
 var<private> museumImpHeight:f32;
 var<private> museumImpHit:vec3f;
+#if MUSEUM_CROWN_SHADOW_RECEIVER
+var<private> museumCrownShadowPosition:vec3f;
+#endif
 fn museumUnbend(p:vec3f)->vec3f{
  let hf=clamp((p.y+museumImpCentre)/museumImpHeight,0.0,1.15);return p-museumImpBend*hf*hf;
 }

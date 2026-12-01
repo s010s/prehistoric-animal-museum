@@ -54,7 +54,9 @@ fn hookAmbientModulation(P:vec3f,N:vec3f)->vec3f {
 }`});
   const shadow=new ShaderModule({name:'creekShadowEntry',deps:[field.module,ocean?.shadowPos].filter(Boolean),code:`
 fn hookShadowPosition(P:vec3f,N:vec3f,pixel:vec2f)->vec3f {
-#if IS_WATER || UNDERWATER_LIGHTING == 0
+#if MUSEUM_CROWN_SHADOW_RECEIVER
+ return museumCrownShadowPosition;
+#elif IS_WATER || UNDERWATER_LIGHTING == 0
  return P;
 #else
  let inland=museumReceiverLightWeight(P.xz);
