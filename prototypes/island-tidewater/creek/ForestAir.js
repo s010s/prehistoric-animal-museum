@@ -7,7 +7,7 @@ import { AirHaze } from '../vendor/tidewater/src/post/AirHaze.js';
 import { AirMotes } from '../vendor/tidewater/src/fx/AirMotes.js';
 import { ShaderModule, UniformBlock } from '../vendor/tidewater/src/engine/gpu/Shader.js';
 import { FullscreenPass } from '../vendor/tidewater/src/engine/render/FullscreenPass.js';
-import { Vector3 } from '../vendor/tidewater/src/engine/index.js';
+import { MathUtils, Vector3 } from '../vendor/tidewater/src/engine/index.js';
 import { G } from '../vendor/tidewater/src/core/Globals.js';
 import { groveModule, groveWeight } from './GroveDesign.js';
 import { worldEnvModule } from './WorldEnvironment.js';
@@ -27,6 +27,7 @@ export class ForestAir extends AirHaze {
       tint: ['vec3f', new Vector3(1, 1, 0.98)],
       overcastMist: ['f32', 0],
       mistColor: ['vec3f', new Vector3(0.45, 0.50, 0.56)],
+      canopyShelter: ['f32', 0],
     }, { label: 'world-fixed regional local atmosphere' });
     this.localModule = new ShaderModule({
       name: 'museumForestAir',
@@ -75,13 +76,6 @@ fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
     const m = super.module;
     if (!this._forestModule) {
       m.deps.push(this.localModule);
-      m.code += `
-fn groveAirInScatter(cam:vec3f,dir:vec3f,d:f32)->f32{
- let hc=max(cam.y-frame.seaLevel,0.0);
- let tau=(hazeLayerDepth(HZ_MARINE_SIGMA,HZ_MARINE_H,hc,dir.y,d)+hazeLayerDepth(HZ_AEROSOL_SIGMA,HZ_AEROSOL_H,hc,dir.y,d))*hazeParams.density+groveAirTau(cam,dir,d);
- return 1.0-exp(-tau);
-}
-`;
       this._forestModule = true;
     }
     return m;
@@ -92,9 +86,12 @@ fn groveAirInScatter(cam:vec3f,dir:vec3f,d:f32)->f32{
     if (!this._forestComposite) {
       const raySeam = 'let dist = R.dist; let dir = R.dir; let sky = R.sky;';
       const fogAtmoSeam = 'var fog = atmosphereSkyLuminance( vh );';
-      const a = 'let tau = ( hazeLayerDepth( HZ_MARINE_SIGMA, HZ_MARINE_H, camH, dir.y, dist ) + hazeLayerDepth( HZ_AEROSOL_SIGMA, HZ_AEROSOL_H, camH, dir.y, dist ) ) * hazeParams.density;';
-      const b = 'hazeInScatter( camH, dir.y, min( dist, 2500.0 ) )';
-      if (!m.code.includes(raySeam) || !m.code.includes(fogAtmoSeam) || !m.code.includes(a) || !m.code.includes(b)) {
+      const globalDepth = '( hazeLayerDepth( HZ_MARINE_SIGMA, HZ_MARINE_H, camH, dir.y, dist ) + hazeLayerDepth( HZ_AEROSOL_SIGMA, HZ_AEROSOL_H, camH, dir.y, dist ) ) * hazeParams.density';
+      const depthLine = `let tau = ${globalDepth};`;
+      const geometry = 'if ( ! sky ) {';
+      const initial = 'var out = c.rgb;';
+      const result = 'return vec4f( out, c.a );';
+      if (![raySeam, fogAtmoSeam, depthLine, geometry, initial, result].every(seam => m.code.includes(seam))) {
         throw Error('Pinned native haze composite seam changed');
       }
       // Ultra-far ocean pixels (z > 231 km near camera.far = 300 km at high altitude)
@@ -114,19 +111,44 @@ fn groveAirInScatter(cam:vec3f,dir:vec3f,d:f32)->f32{
       m.code = m.code.replace(fogAtmoSeam, '#if HZ_MOON\n\t\t\tvar fog = skyAtmoWeather( vh );\n#else\n\t\t\tvar fog = atmosphereSkyLuminance( vh );\n#endif');
       // At high altitude in overcast/rain, gently boost far-horizon extinction so the
       // 60 km far ocean edge reaches full fog opacity before meeting the sky backdrop.
-      m.code = m.code.replace(a, `let highOcBoost = 1.0 + smoothstep( 0.35, 0.90, worldEnv.weather.w ) * smoothstep( 120.0, 750.0, camH ) * 0.65;
-				let tau = ( hazeLayerDepth( HZ_MARINE_SIGMA, HZ_MARINE_H, camH, dir.y, dist ) + hazeLayerDepth( HZ_AEROSOL_SIGMA, HZ_AEROSOL_H, camH, dir.y, dist ) ) * hazeParams.density * highOcBoost + groveAirTau(underwaterParams.camPos,dir,dist);`);
+      m.code = m.code.replace(initial, `var out = c.rgb;
+        var sheltered = c.rgb;
+        var shelter = 0.0;`)
+        .replace(geometry, `
+        let tauLocal = groveAirTau(underwaterParams.camPos, dir, dist);
+        var tauGlobal = 0.0;
+        var tauBackground = 0.0;
+        if (!sky) {
+          let highOcBoost = 1.0 + smoothstep(0.35, 0.90, worldEnv.weather.w) * smoothstep(120.0, 750.0, camH) * 0.65;
+          tauGlobal = ${globalDepth};
+          tauBackground = tauGlobal * highOcBoost;
+        }
+        shelter = forestAir.canopyShelter;
+        if (shelter > 0.0) {
+          // Broad skylight and forward scatter in the mist under the crowns.
+          // Use the optical depth to this pixel's actual surface even at sky gaps.
+          let skyFill = frame.skyIrradiance / PI;
+          // Only a fraction of the direct sky light reaches the sheltered air.
+          let sunFill = 0.22 * Ep;
+          let mist = mix(fog, skyFill + sunFill, sat(hazeParams.shafts)) * forestAir.tint;
+          let background = mix(fog, c.rgb, exp(-tauBackground));
+          sheltered = mix(mist, background, exp(-tauLocal));
+          if (shelter >= 1.0) { return vec4f(sheltered, c.a); }
+        }
+        ` + geometry)
+        .replace(depthLine, 'let tau = tauBackground + tauLocal;')
+        .replace(result, 'return vec4f(mix(out, sheltered, shelter), c.a);');
       m.code = m.code.replace('var acc = vec2f( 0.0 );', 'var acc = vec3f( 0.0 );').replace('acc += s.xy * wt;', 'acc += s.xyw * wt;');
       const hook = 'out = max( out + near - deficit, vec3f( 0.0 ) );';
       if (!m.code.includes(hook)) throw Error('Pinned native haze energy composite changed');
       m.code = m.code.replace(hook, hook + `
-    let tauLocal=groveAirTau(underwaterParams.camPos,dir,dist);
     if(tauLocal>1e-5){
      let exactGlobal=hazeInScatter(camH,dir.y,min(dist,2500.0));
-     let exactTotal=groveAirInScatter(underwaterParams.camPos,dir,min(dist,2500.0));
+     var localMarchTau = tauLocal;
+     if (dist > 2500.0) { localMarchTau = groveAirTau(underwaterParams.camPos,dir,2500.0); }
+     let exactTotal = 1.0 - (1.0 - exactGlobal) * exp(-localMarchTau);
      let globalAll=clamp(sh.y*exactGlobal,0.0,exactTotal);let localAll=max(exactTotal-globalAll,0.0);
      let globalLit=sat(sh.x)*globalAll;let localLit=sat(sh.z)*localAll;
-     let tauGlobal=(hazeLayerDepth(HZ_MARINE_SIGMA,HZ_MARINE_H,camH,dir.y,dist)+hazeLayerDepth(HZ_AEROSOL_SIGMA,HZ_AEROSOL_H,camH,dir.y,dist))*hazeParams.density;
      let localFog=fog*forestAir.tint;let localEp=Ep*forestAir.tint;
      var physical=c.rgb*exp(-tauGlobal-tauLocal)+fog*globalAll*(1.0-fSun*(1.0-h));
      physical+=(Ep*globalLit*(1.0-h)+localEp*localLit)*hazeParams.shafts-fog*fSun*(globalAll-globalLit)*h;
@@ -265,29 +287,72 @@ fn fragment(in:FSIn)->vec4f{
       bindings: { hzCur: { texture: () => this.low.texture }, hzPrev: { texture: () => this.hist[src].texture } },
       colorFormats: ['rgba16float'],
       code: `
-fn fragment(in:FSIn)->vec4f{
- let size=vec2i(textureDimensions(hzCur));let p=vec2i(in.pos.xy);let cur=textureLoad(hzCur,p,0);var out=cur;
- if(hazeParams.histValid>.5){
-  var lo=cur.xyw;var hi=cur.xyw;
-  for(var k=0;k<9;k++){let s=textureLoad(hzCur,clamp(p+vec2i(k%3-1,k/3-1),vec2i(0),size-1),0).xyw;lo=min(lo,s);hi=max(hi,s);}
-  let R=hazeRay(in.uv);let world=underwaterParams.camPos+R.dir*cur.z;let clip=frame.prevViewProjNoJitter*vec4f(world,1.0);
-  if(clip.w>1e-4){let puv=clip.xy/clip.w*vec2f(.5,-.5)+.5;if(all(puv>=vec2f(0.0))&&all(puv<=vec2f(1.0))){
-   let prev=textureSampleLevel(hzPrev,smpLinearClamp,puv,0.0);let expect=length(world-frame.prevCameraPos);
-   if(abs(prev.z-expect)<expect*.05+.3){let val=mix(clamp(prev.xyw,lo,hi),cur.xyw,.12);out=vec4f(val.x,val.y,cur.z,val.z);}
-  }}
- }
- return out;
+fn fragment(in: FSIn) -> vec4f {
+  let size = vec2i(textureDimensions(hzCur));
+  let pixel = vec2i(in.pos.xy);
+  let cur = textureLoad(hzCur, pixel, 0);
+  if (hazeParams.histValid < 0.5) { return cur; }
+
+  let world = underwaterParams.camPos + underwaterWorldDir(in.uv) * cur.z;
+  let clip = frame.prevViewProjNoJitter * vec4f(world, 1.0);
+  if (clip.w <= 1e-4) { return cur; }
+  let uv = clip.xy / clip.w * vec2f(0.5, -0.5) + 0.5;
+  if (any(uv < vec2f(0.0)) || any(uv > vec2f(1.0))) { return cur; }
+
+  // Filter visibility only among matching depths. Interpolating depth first
+  // invents a surface between branch and sky and discards both histories.
+  let at = uv * vec2f(size) - 0.5;
+  let base = vec2i(floor(at));
+  let fr = fract(at);
+  let expected = length(world - frame.prevCameraPos);
+  var history = vec3f(0.0);
+  var sum = 0.0;
+  for (var k = 0; k < 4; k++) {
+    let offset = vec2i(k & 1, k >> 1u);
+    let sample = textureLoad(hzPrev, clamp(base + offset, vec2i(0), size - 1), 0);
+    if (abs(sample.z - expected) < expected * 0.05 + 0.3) {
+      let w = select(1.0 - fr, fr, offset == vec2i(1));
+      let weight = w.x * w.y;
+      history += weight * sample.xyw;
+      sum += weight;
+    }
+  }
+  if (sum < 1e-4) { return cur; }
+  var lo = cur.xyw;
+  var hi = cur.xyw;
+  for (var k = 0; k < 9; k++) {
+    let q = pixel + vec2i(k % 3 - 1, k / 3 - 1);
+    let s = textureLoad(hzCur, clamp(q, vec2i(0), size - 1), 0);
+    if (abs(s.z - cur.z) < cur.z * 0.05 + 0.3) {
+      lo = min(lo, s.xyw);
+      hi = max(hi, s.xyw);
+    }
+  }
+  let visibility = mix(cur.xyw, clamp(history / sum, lo, hi), 0.88 * sum);
+  return vec4f(visibility.xy, cur.z, visibility.z);
 }
 `,
     });
   }
 
+  update() {
+    super.update();
+    const { x, y, z } = this.uw.camPos.value;
+    const grove = this.localAir.fields.enabled.value ? groveWeight(x, z) : 0;
+    // Mature crowns rise 58–93 m. Bring the open-sky shafts back gradually
+    // through the crown layer and across the planted edge of the stand.
+    const shelter = grove > 0
+      ? grove * (1 - MathUtils.smoothstep(y - this.terrainData.heightAt(x, z), 32, 93))
+      : 0;
+    this.localAir.fields.canopyShelter.value = shelter;
+  }
+
   render() {
     if (!this._passes) this._build();
-    // Skip both half-res 4K haze march & temporal render passes completely when
-    // shafts are inactive (full night, overcast, drizzle, rain, or underwater),
-    // because hazeApply skips reading hazeLow & hazeSS whenever shafts <= 0.
-    if (this.enabled.value <= 0.5 || this.shafts.value <= 0 || (G.cameraUnderwater?.value ?? 0) > 0.5) {
+    // The sheltered composite uses no shaft textures. Re-enter the open-air
+    // march with fresh history after the camera crosses the canopy or water.
+    if (this.localAir.fields.canopyShelter.value >= 1 || this.enabled.value <= 0.5 ||
+        this.shafts.value <= 0 || (G.cameraUnderwater?.value ?? 0) > 0.5) {
       this._histValid = false;
       return;
     }
@@ -377,6 +442,7 @@ fn fragment(in:FSIn)->vec4f{
   }
 
   stats() {
+    const shelter = this.localAir.fields.canopyShelter.value;
     return {
       enabled: this.localAir.fields.enabled.value,
       activeZone: this.activeZone,
@@ -388,8 +454,12 @@ fn fragment(in:FSIn)->vec4f{
       radius: this.localAir.fields.radius.value.toArray(),
       sigma: this.localAir.fields.sigma.value,
       tint: this.localAir.fields.tint.value.toArray(),
-      pass: 'native haze march + temporal + depth-aware composite; declarative BiomeClimate ellipsoid + zero-binding overcast mist blend',
-      steps: { global: 16, local: 8 },
+      pass: shelter >= 1 ? 'full-resolution analytic canopy mist' : 'native haze march + temporal + depth-aware composite',
+      canopyShelter: shelter,
+      steps: {
+        global: this._histValid ? 16 : 0,
+        local: this._histValid && this.localAir.fields.enabled.value ? 8 : 0,
+      },
       normalization: 'same analytic Gaussian in extinction, march transmittance and exact in-scatter',
       history: this._histValid,
     };
