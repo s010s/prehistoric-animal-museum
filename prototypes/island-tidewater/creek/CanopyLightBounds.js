@@ -20,7 +20,7 @@ let branch=sin(t*1.65+ph)*w*(.18+H*.008)*(.38+.62*g)*tip;
 let flutter=sin(t*4.4+ph*2.1)*w*.052*tip;
 return trunk+vegWindDir3()*branch+vegWindPerp3()*flutter;}`;
 const ROOT=`fn creekRootContact(p:vec3f,base:vec3f,wood:f32,seed:f32)->vec3f{
-var q=p;if(seed>=4.0&&wood<.5){let w=1.0-smoothstep(.8,6.0,max(0.0,p.y-base.y));q.y+=(terrainHeightAt(p.xz)-base.y-.06)*w;}return q;}`;
+var q=p;if(seed>=4.0&&wood<.5&&p.y-base.y<6.0){let w=1.0-smoothstep(.8,6.0,max(0.0,p.y-base.y));q.y+=(terrainHeightAt(p.xz)-base.y-.06)*w;}return q;}`;
 const VERTEX=`let variant=creekVariant(v.iDat.w);let keep=select(0.0,1.0,abs(v.aMat.w-variant)<0.1);
 let base=v.iPos.xyz;let d=length(vegParams.camPos-base);let nd=museumNear(v.iDat.w);let limit=select(nd*(1.0+MUSEUM_LOD_BAND/2.0),nd*1.5,museumCanopy.mode==1.0);
 let vis=select(0.0,1.0,museumCanopy.solo<.5||distance(base.xz,museumCanopy.probeXZ)<.05);
@@ -65,9 +65,9 @@ export function measureCanopyTemplate(geometry){
 // Interval product of packed-f32 draw.model*instanceMatrix, then the local
 // bounding box. gamma16 covers separate/fused multiply-add rounding at both
 // stages; an extra fixed 5cm also covers the final base+(q-base) expression.
-export function canopyInstanceEnvelope(template,instanceMatrix,iPos,iDat,objectMatrix,limits=CANOPY_LIGHT_LIMITS){
+export function canopyInstanceEnvelope(template,instanceMatrix,iPos,iDat,objectMatrix,limits=CANOPY_LIGHT_LIMITS,terrainBounds){
  if(!template.known)return UNKNOWN(template.reason);
- if(iDat[3]>=4)return UNKNOWN('giant-root-contact-unproved');
+ if(iDat[3]>=4&&!terrainBounds)return UNKNOWN('giant-root-contact-unproved');
  const im=Array.from(instanceMatrix),obj=Array.from(objectMatrix,Math.fround),base=Array.from(iPos).slice(0,3);
  if(im.length!==16||obj.length!==16||![...im,...obj,...iPos,...iDat].every(finite)||
   [im,obj].some(m=>m[3]!==0||m[7]!==0||m[11]!==0||m[15]!==1))return UNKNOWN('nonfinite-or-nonaffine-matrix');
@@ -90,6 +90,16 @@ export function canopyInstanceEnvelope(template,instanceMatrix,iPos,iDat,objectM
  const branch=S*w*(.18+H*.008)*template.leafTip,flutter=S*w*.052*template.leafTip;
  const wind=(trunk+branch+flutter)*limits.windDirLengthMax*1.01+limits.roundingMetres;
  min[0]-=wind;max[0]+=wind;min[2]-=wind;max[2]+=wind;
+ if(iDat[3]>=4){
+  // The root shader changes only Y. Its weight is in [0,1] below six metres
+  // from the base and exactly zero above. Query the complete swept footprint.
+  const [groundMin,groundMax]=terrainBounds(min[0],min[2],max[0],max[2]);
+  if(!finite(groundMin)||!finite(groundMax)||groundMin>groundMax)return UNKNOWN('unknown-giant-ground');
+  const lowOffset=Math.min(0,groundMin-base[1]-.06);
+  const highOffset=Math.max(0,groundMax-base[1]-.06);
+  min[1]+=lowOffset-limits.roundingMetres;
+  max[1]=Math.max(max[1],base[1]+6+highOffset+limits.roundingMetres);
+ }
  for(let k=0;k<3;k++){min[k]=Math.min(min[k],base[k]-limits.roundingMetres);max[k]=Math.max(max[k],base[k]+limits.roundingMetres);}
  if(![...min,...max,wind].every(finite))return UNKNOWN('nonfinite-envelope');
  return {known:true,reason:'full-template-full-wind-envelope',min,max,wind,trunk,branch,flutter};

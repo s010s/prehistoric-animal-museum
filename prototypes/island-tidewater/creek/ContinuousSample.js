@@ -61,15 +61,46 @@ export function createContinuousSample() {
       const key=k+','+j;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(segment);
     }
   }
+  // Each search cell includes stream segments from a 120-metre apron. During a
+  // terrain bake, projecting every metre-long segment at every texel dominated
+  // the cost. Bound short runs of the same candidates and try central runs first.
+  for (const [key, segments] of bins) {
+    const [col, row] = key.split(',').map(Number);
+    const x = (col + .5) * cell, z = (row + .5) * cell;
+    const runs = [];
+    for (let start = 0; start < segments.length; start += 8) {
+      const members = segments.slice(start, start + 8);
+      let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+      for (const {a, b} of members) {
+        x0 = Math.min(x0, a.x, b.x); x1 = Math.max(x1, a.x, b.x);
+        z0 = Math.min(z0, a.z, b.z); z1 = Math.max(z1, a.z, b.z);
+      }
+      const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1);
+      runs.push({members, x0, z0, x1, z1, centerDistance: dx * dx + dz * dz});
+    }
+    runs.sort((a, b) => a.centerDistance - b.centerDistance);
+    bins.set(key, runs);
+  }
   const nearest=(x,z)=>{
-    const candidates=bins.get(Math.floor(x/cell)+','+Math.floor(z/cell));if(!candidates)return null;
-    let best=null,dist=Infinity,qx,qz,t;
-    for(const segment of candidates){
-      const {a,dx,dz,lengthSquared}=segment;
-      const fraction=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/lengthSquared));
-      const px=a.x+dx*fraction,pz=a.z+dz*fraction,d=Math.hypot(x-px,z-pz);
-      if(d>=dist)continue;
-      best=segment;dist=d;qx=px;qz=pz;t=fraction;
+    const runs=bins.get(Math.floor(x/cell)+','+Math.floor(z/cell));if(!runs)return null;
+    let best=null,dist=Infinity,limitSquared=Infinity,qx,qz,t;
+    for (const run of runs) {
+      const bx = Math.max(run.x0 - x, 0, x - run.x1), bz = Math.max(run.z0 - z, 0, z - run.z1);
+      if (bx * bx + bz * bz > limitSquared) continue;
+      for (const segment of run.members) {
+        const {a,dx,dz,lengthSquared}=segment;
+        const fraction=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/lengthSquared));
+        const px=a.x+dx*fraction,pz=a.z+dz*fraction,rx=x-px,rz=z-pz;
+        if (rx * rx + rz * rz > limitSquared) continue;
+        const d = Math.hypot(rx, rz);
+        // A shared stream vertex may project equally onto two segments with
+        // different tangents. Retain the original upstream tie break.
+        if (d > dist || (d === dist && segment.i >= best.i)) continue;
+        best=segment;dist=d;qx=px;qz=pz;t=fraction;
+        // Only the broad-phase limit is expanded, to cover floating-point
+        // rounding when a projection lands exactly on a run's bounding box.
+        limitSquared = (d + 1e-9) ** 2;
+      }
     }
     if(!best)return null;
     const {i,a,b,dx,dz,inv}=best;

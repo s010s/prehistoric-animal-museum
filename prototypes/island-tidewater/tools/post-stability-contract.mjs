@@ -20,6 +20,15 @@ export function postStabilityContract() {
     name: 'museum-post-stability-contract',
     enforce: 'pre',
     transform(code, id) {
+      if (id.endsWith('/vendor/tidewater/src/post/AirHaze.js')) {
+        // ForestAir supplies both passes. Do not compile native versions only
+        // to discard them before their first draw.
+        code = replaceOnce(code, 'const march = new FullscreenPass(', 'const march = this.createMarchPass?.() ?? new FullscreenPass(');
+        code = replaceOnce(code, 'const temporal = [ 0, 1 ].map( ( src ) => new FullscreenPass(',
+          'const temporal = [ 0, 1 ].map( ( src ) => this.createTemporalPass?.( src ) ?? new FullscreenPass(');
+        return { code, map: null };
+      }
+
       if (id.endsWith('/vendor/tidewater/src/post/PostFX.js')) {
         code = replaceOnce(
           code,

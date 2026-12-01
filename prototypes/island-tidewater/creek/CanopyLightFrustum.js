@@ -3,6 +3,10 @@ import {CANOPY_LIGHT_LIMITS,auditCanopyLightMaterial,measureCanopyTemplate,canop
 export {CANOPY_LIGHT_LIMITS,canopyInstanceEnvelope,canopyLightReject} from './CanopyLightBounds.js';
 const LIMIT=32*1024*1024,same=(a,b)=>!!a&&a.length===b.length&&a.every((v,i)=>v===b[i]);
 const sourceOf=a=>a.isInterleavedBufferAttribute?a.data:a;
+function matchesSlot(previous,slot,current,index,width){
+ for(let i=0;i<width;i++)if(previous[slot*width+i]!==current[index*width+i])return false;
+ return true;
+}
 function attributeSignature(geo){return Object.entries(geo.attributes).filter(([k])=>k!=='iPos'&&k!=='iDat').flatMap(([k,a])=>{const s=sourceOf(a);return [k,a,s.array,s.version];}).concat([geo.index,geo.index?.array,geo.index?.version]);}
 function geometryBytes(geo){
  const seen=new Set();let bytes=geo.index?.array.byteLength??0;
@@ -34,7 +38,8 @@ export async function attachCanopyLightFrustum(app,{enabled=true,maxBytes=LIMIT,
    vertex:material.vertex,shadow:material.shadow,beforeRender:mesh.onBeforeRender,attributes:attributeSignature(geo),packets:[],envelopeKey:null,envelopes:null};
  });
  const cascadeCount=shadows.cascades.length;
- const allocatedBytes=entries.reduce((n,e)=>n+cascadeCount*(geometryBytes(e.geo)+e.capacity*96),0);
+ const allocatedBytes=entries.reduce((n,e)=>n+cascadeCount*(geometryBytes(e.geo)+e.capacity*96)+
+  (e.index===4&&app.terrainData?._boundsHardened?e.capacity*96:0),0);
  let active=!!enabled,disposed=false,nativeFallback=allocatedBytes>maxBytes,reason=nativeFallback?'32MiB budget fallback':null;
  let frame=-1,passes=0,packetBuilds=0,packetHits=0,sourceFallbacks=0,windFallbacks=0,usedFallbacks=0,envelopeBuilds=0,envelopeHits=0;
  const latest=Array.from({length:cascadeCount},()=>null),nativeRender=mr.render;
@@ -64,16 +69,46 @@ export async function attachCanopyLightFrustum(app,{enabled=true,maxBytes=LIMIT,
   return entries.every(e=>{const w=e.audit.review.fields.wind.value,g=e.audit.params.fields.gustOffset.value;return Number.isFinite(w)&&Math.abs(w)<=limits.reviewWindAbsMax&&
    [g.x,g.y].every(Number.isFinite)&&Math.max(Math.abs(g.x),Math.abs(g.y))<=1e7;});
  }
+ const terrain=app.terrainData;
+ const terrainBounds=terrain?._boundsHardened?(x0,z0,x1,z1)=>{
+  const [lo,hi]=terrain.boundsFor(x0,z0,x1,z1);
+  // terrainHeightAt returns -90 beyond the island texture domain. The two
+  // metres match the composed-height guard used for terrain shadow casters.
+  const outside=x0< -16376||z0< -16376||x1>16376||z1>16376;
+  return [Math.min(lo,outside?-90:lo)-2,Math.max(hi,outside?-90:hi)+2];
+ }:null;
+ function envelopesFor(e,n,M,B,world){
+  const key=[n,M,e.instanceMatrix.version,B,e.iBuffer.version,...world];
+  if(!same(e.envelopeKey,key)){
+   // Giant roots query the composed terrain; the 650m pool moves every 12m.
+   // Retain only its previous selection. An ID is a lookup hint; every packed
+   // draw input and the object transform must still match before a box is reused.
+   const giants=e.index===4&&terrainBounds;
+   if(giants&&!e.previousGiantPool)e.previousGiantPool={slots:new Map(),matrix:new Float32Array(e.capacity*16),packed:new Float32Array(e.capacity*8)};
+   const previous=giants?e.previousGiantPool:null,slots=giants?new Map():null;
+   const canReuse=previous&&same(previous.world,world);
+   const envelopes=Array.from({length:n},(_,k)=>{
+    if(previous){
+     const id=e.type.ids[k],slot=canReuse?previous.slots.get(id):undefined;
+     slots.set(id,k);
+     if(slot!==undefined&&matchesSlot(previous.matrix,slot,M,k,16)&&matchesSlot(previous.packed,slot,B,k,8))return e.envelopes[slot];
+    }
+    return canopyInstanceEnvelope(e.template,M.subarray(k*16,k*16+16),B.subarray(k*8,k*8+4),B.subarray(k*8+4,k*8+8),world,limits,terrainBounds);
+   });
+   if(previous){
+    previous.matrix.set(M.subarray(0,n*16));previous.packed.set(B.subarray(0,n*8));
+    previous.slots=slots;previous.world=key.slice(-16);
+   }
+   e.envelopes=envelopes;
+   e.envelopeKey=key;envelopeBuilds++;
+  }else envelopeHits++;
+  return e.envelopes;
+ }
  function planEntry(e,view){
   const n=e.mesh.count,M=e.instanceMatrix.array,B=e.iBuffer.array,world=Float32Array.from(e.mesh.matrixWorld.elements),kept=[],removed=[],unknown={};
   // The full-wind world envelope is independent of the light view and time.
   // Reuse it across cascades and camera motion until its instance inputs change.
-  const envelopeKey=[n,M,e.instanceMatrix.version,B,e.iBuffer.version,...world];
-  if(!same(e.envelopeKey,envelopeKey)){
-   e.envelopes=Array.from({length:n},(_,k)=>canopyInstanceEnvelope(e.template,M.subarray(k*16,k*16+16),B.subarray(k*8,k*8+4),B.subarray(k*8+4,k*8+8),world,limits));
-   e.envelopeKey=envelopeKey;envelopeBuilds++;
-  }else envelopeHits++;
-  const envelopes=e.envelopes,testLight=prepareCanopyLightTest(view,shadows.size,limits);
+  const envelopes=envelopesFor(e,n,M,B,world),testLight=prepareCanopyLightTest(view,shadows.size,limits);
   for(let k=0;k<n;k++){
    const envelope=envelopes[k],plane=testLight(envelope);
    if(plane<0){kept.push(k);if(!envelope.known)unknown[envelope.reason]=(unknown[envelope.reason]??0)+1;}else removed.push({sourceSlot:k,plane});
@@ -83,12 +118,7 @@ export async function attachCanopyLightFrustum(app,{enabled=true,maxBytes=LIMIT,
  }
  function fastPlanInto(e,view,idsOut){
   const n=e.mesh.count,M=e.instanceMatrix.array,B=e.iBuffer.array,world=Float32Array.from(e.mesh.matrixWorld.elements),unknown={};
-  const envelopeKey=[n,M,e.instanceMatrix.version,B,e.iBuffer.version,...world];
-  if(!same(e.envelopeKey,envelopeKey)){
-   e.envelopes=Array.from({length:n},(_,k)=>canopyInstanceEnvelope(e.template,M.subarray(k*16,k*16+16),B.subarray(k*8,k*8+4),B.subarray(k*8+4,k*8+8),world,limits));
-   e.envelopeKey=envelopeKey;envelopeBuilds++;
-  }else envelopeHits++;
-  const envelopes=e.envelopes,testLight=prepareCanopyLightTest(view,shadows.size,limits);
+  const envelopes=envelopesFor(e,n,M,B,world),testLight=prepareCanopyLightTest(view,shadows.size,limits);
   let kept=0;
   for(let k=0;k<n;k++){
    const envelope=envelopes[k];
@@ -147,7 +177,7 @@ export async function attachCanopyLightFrustum(app,{enabled=true,maxBytes=LIMIT,
    allocatedBytes:nativeFallback&&allocatedBytes>maxBytes?0:allocatedBytes,budgetBytes:maxBytes,cascadeGeometries:entries.reduce((n,e)=>n+e.packets.length,0),
    originalRestored:entries.every(e=>e.mesh.geometry===e.geo&&e.mesh.instanceMatrix===e.instanceMatrix&&e.mesh.count===e.type.near.count),
    selected:entries.reduce((n,e)=>n+e.type.near.count,0),cascadePackets:latest,limits,
-   caveat:'mathematical sine amplitude + fixed1% guard; device vertex enclosure and final depth0 acceptance required; all giants retained'};},
+   caveat:'full-wind envelopes, composed terrain bounds for giant roots, unknown inputs retained'};},
   audit(index){
    if(disposed||!shadows.cascades[index]||!entries.every(sourceValid))throw Error('Canopy audit source/cascade changed');
    app.scene.updateMatrixWorld();const view=readView(shadows.cascades[index]);return {cascade:index,view:Array.from(view),supportedWind:supportedWind(),entries:entries.map(e=>planEntry(e,view))};

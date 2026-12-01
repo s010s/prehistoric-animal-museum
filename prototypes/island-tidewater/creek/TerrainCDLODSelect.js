@@ -5,6 +5,37 @@ const _frustum = new Frustum();
 const _vp = new Matrix4();
 const _box = new Box3();
 
+// All three CDLOD selections read the same immutable terrain. Keep recent
+// quadtree nodes across passes and frames, evicting one at a time on travel.
+export function createTerrainLodHeightBounds(terrain) {
+  const cache = new Map();
+  const keys = new Array(4096);
+  let next = 0;
+  return (x0, z0, x1, z1) => {
+    const size = x1 - x0;
+    const side = terrain.size / size;
+    const col = (x0 - terrain.origin) / size;
+    const row = (z0 - terrain.origin) / size;
+    const onTree = z1 - z0 === size && Number.isInteger(side) && side >= 1 && side <= 32768 && (side & (side - 1)) === 0
+      && Number.isInteger(col) && col >= 0 && col < side && Number.isInteger(row) && row >= 0 && row < side;
+    // Each power-of-two grid occupies [side², 2*side²). Off-grid rectangles
+    // take the original conservative path, with no rounding into a nearby node.
+    const key = onTree ? side * side + row * side + col : null;
+    const previous = key === null ? undefined : cache.get(key);
+    if (previous) return previous;
+    const pad = Math.max(.125, size / 32);
+    const [lo, hi] = terrain.boundsFor(x0 - pad, z0 - pad, x1, z1);
+    const bounds = [lo - .5, hi + .5];
+    if (onTree) {
+      if (cache.size === keys.length) cache.delete(keys[next]);
+      cache.set(key, bounds);
+      keys[next] = key;
+      next = (next + 1) % keys.length;
+    }
+    return bounds;
+  };
+}
+
 // Pad every composed terrain layer's boundsFor query by -texel on -X/-Z so
 // TerrainData.boundsFor covers the -0.5 bilinear texel tap without editing
 // vendor TerrainData.js or cartography-locked terrain authoring inputs.

@@ -200,23 +200,29 @@ export function createCoastalOcean(app,data){
   .replace('surfMask = vec2f( sw.face, sw.roller );','surfMask = vec2f(sw.face,sw.roller)*resolved;');
  surface.shoreReview=shoreReview;
  const seam='var o: WaterSurfaceVertex;';if(!oceanModule.code.includes(seam))throw Error('Native sea vertex seam changed');
- oceanModule.code=oceanModule.code.replace(seam,`let estuaryK=museumEstuaryBlend(worldXZ);
- y=mix(y,creekMeanAt(worldXZ),estuaryK);total.x*=1.0-estuaryK;total.z*=1.0-estuaryK;total.y=y-frame.seaLevel;
+ // The inland atlas bounds the tidal blend out to 2.2 m from a bank.
+ // Return its height with the weight so normals can reuse the centre tap.
+ oceanModule.code=`fn museumWaveHandoff(p:vec2f)->vec2f{
+#if MUSEUM_OCEAN_HYDROLOGY
+  if(!museumMayHaveInlandWater(p)){return vec2f(0.0);}
+  let field=creekFieldAt(p);return vec2f(museumEstuaryBlendForField(field),field.x);
+#else
+  return vec2f(museumEstuaryBlend(p),creekMeanAt(p));
+#endif
+ }
+`+oceanModule.code;
+ oceanModule.code=oceanModule.code.replace(seam,`let handoff=museumWaveHandoff(worldXZ);let estuaryK=handoff.x;
+ y=mix(y,handoff.y,estuaryK);total.x*=1.0-estuaryK;total.z*=1.0-estuaryK;total.y=y-frame.seaLevel;
  var estuaryShoreN=vec3f(0.0,1.0,0.0);
- if(estuaryK>.001){let eg=creekGradient(worldXZ);estuaryShoreN=normalize(vec3f(-eg.x,1.0,-eg.y));}
+ if(estuaryK>.001){let eg=creekGradientAtHeight(worldXZ,handoff.y);estuaryShoreN=normalize(vec3f(-eg.x,1.0,-eg.y));}
  shoreN=normalize(mix(shoreN,estuaryShoreN,estuaryK));
  var o: WaterSurfaceVertex;`);
  oceanModule.code=oceanModule.code.replace('o.normal = normal;',`
-#if MUSEUM_OCEAN_HYDROLOGY
- var estuaryFade=0.0;var estuaryGrad=vec2f(0.0);
- if(museumMayHaveInlandWater(lagXZ)){estuaryFade=museumEstuaryBlend(lagXZ);estuaryGrad=creekGradient(lagXZ);}
-#else
- let estuaryFade=museumEstuaryBlend(lagXZ);let estuaryGrad=creekGradient(lagXZ);
-#endif
-
+ let handoff=museumWaveHandoff(lagXZ);let estuaryFade=handoff.x;
  var rainSlopes=slopes;
  var rainNormal=normal;
  if(estuaryFade>0.001){
+  let estuaryGrad=creekGradientAtHeight(lagXZ,handoff.y);
   rainSlopes=mix(slopes,estuaryGrad,estuaryFade);
   rainNormal=normalize(mix(normal,normalize(vec3f(-estuaryGrad.x,1.0,-estuaryGrad.y)),estuaryFade));
  }

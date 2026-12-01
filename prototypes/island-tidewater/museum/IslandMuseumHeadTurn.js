@@ -64,6 +64,7 @@ export function makeAquaticSteering(id, nodes, skin) {
   const branches = chain.map((name, i) => headBranch(nodes, skin, name, limit * shares[i]));
   const angles = new Float64Array(chain.length);
   return {
+    get active() { return angles.some(Boolean); },
     follow(yawRate, dt) {
       if (!dt) { angles.fill(0); return; }
       let desired = Math.max(-limit, Math.min(limit, yawRate * response));

@@ -6,6 +6,9 @@ import { writeBuildInfo } from './tools/write-build-info.mjs';
 import { submergedShadingContract } from './tools/submerged-shading-contract.mjs';
 import { cloudViewContract } from './tools/cloud-view-contract.mjs';
 import { meshJitterContract } from './tools/mesh-jitter-contract.mjs';
+import { lodUploadContract } from './tools/lod-upload-contract.mjs';
+import { skinPaletteContract } from './tools/skin-palette-contract.mjs';
+import { shoreArrivalContract } from './tools/shore-arrival-contract.mjs';
 import { temporalCoverageContract } from './tools/temporal-coverage-contract.mjs';
 import { postStabilityContract } from './tools/post-stability-contract.mjs';
 import { timeWeatherContract } from './tools/time-weather-contract.mjs';
@@ -67,7 +70,7 @@ function serveLocalReview(server){
 }
 export default defineConfig({
   root: path('./'), base: './', publicDir: path('vendor/tidewater/public'),
-  plugins: [submergedShadingContract(),cloudViewContract(),meshJitterContract(),temporalCoverageContract(),postStabilityContract(),timeWeatherContract(),verifyLazyModules(),{name:'private-native-review',configureServer:serveLocalReview,configurePreviewServer:serveLocalReview}],
+  plugins: [submergedShadingContract(),cloudViewContract(),meshJitterContract(),lodUploadContract(),skinPaletteContract(),shoreArrivalContract(),temporalCoverageContract(),postStabilityContract(),timeWeatherContract(),verifyLazyModules(),{name:'private-native-review',configureServer:serveLocalReview,configurePreviewServer:serveLocalReview}],
   build: { target: 'esnext', outDir: '.review-dist', chunkSizeWarningLimit: 4000, assetsInlineLimit: 0, rollupOptions: { input: { home: path('index.html'), island: path('island/index.html'), reference: path('reference/index.html'), museum: path('museum/index.html'), creek: path('creek/index.html') } } },
   server: { host: '127.0.0.1', port: 4402, strictPort: true, hmr: false },
 });

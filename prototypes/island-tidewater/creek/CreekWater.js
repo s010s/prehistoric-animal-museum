@@ -1,6 +1,7 @@
 // Application adapters for Tidewater's native WaterSurface, refraction and
 // underwater contracts (4811ba48, MIT, DRG Software Solutions LLC).
 import { BufferGeometry, Float32BufferAttribute, Mesh, Sphere, Vector3 } from '../vendor/tidewater/src/engine/index.js';
+import { G } from '../vendor/tidewater/src/core/Globals.js';
 import { ShaderModule, UniformBlock } from '../vendor/tidewater/src/engine/gpu/Shader.js';
 import {makeRefractedFloor} from './RefractedFloor.js';
 import {refractionProjection} from './RefractionFrustum.js';
@@ -83,6 +84,26 @@ export class CreekRefraction extends MuseumRefractionPass {
     }
     return Math.min(this.maxWaterY+.05,hi+48);
   }
+  submergedNodes(nodes,count) {
+    const {lod}=this.terrain;
+    const mayHaveInland=this.field.mayHaveInlandWater;
+    if(!mayHaveInland || !lod.heightBounds) return count;
+    const seaClip=G.seaLevel.value+.4;
+    let kept=0;
+    for(let i=0;i<count;i++) {
+      const j=i*4, x=nodes[j], z=nodes[j+1], size=nodes[j+2];
+      // CDLOD can morph odd lattice vertices one spacing towards -X/-Z.
+      // Keep the outer strip where terrainHeightAt substitutes the deep floor.
+      const spacing=lod.uSpacing.array[nodes[j+3]];
+      const left=x-spacing, bottom=z-spacing, right=x+size, top=z+size;
+      if(left>=-16376 && bottom>=-16376 && right<=16376 && top<=16376 &&
+          !mayHaveInland(left,bottom,right,top) &&
+          lod.heightBounds(x,z,right,top)[0]>seaClip) continue;
+      if(kept!==i) nodes.copyWithin(kept*4,j,j+4);
+      kept++;
+    }
+    return kept;
+  }
   render(){
     const ceiling=this.localWaterCeiling();
     if(!this.floor)return super.render(ceiling);
@@ -92,8 +113,9 @@ export class CreekRefraction extends MuseumRefractionPass {
     const nodeAttr=this.floor.attributes.nodeData;
     refractionProjection(this.camera,this._camera.projectionMatrix);
     const count=selectTerrainNodesForFrustum(this.terrain,this._camera,uViewPos.value,nodeAttr.array,this._floorOrder);
-    this.floor.instanceCount=count;
-    if(count>0){nodeAttr.clearUpdateRanges();nodeAttr.addUpdateRange(0,count*4);nodeAttr.needsUpdate=true;}
+    const submerged=this.submergedNodes(nodeAttr.array,count);
+    this.floor.instanceCount=submerged;
+    if(submerged>0){nodeAttr.clearUpdateRanges();nodeAttr.addUpdateRange(0,submerged*4);nodeAttr.needsUpdate=true;}
     mesh.geometry=this.floor;
     try{return super.render(ceiling);}
     finally{mesh.geometry=geometry;}
@@ -156,6 +178,24 @@ class RiverWaterMaterial extends MuseumWaterMaterial {
  }
 }
 
+// Each segment only influences points within its interpolated channel width.
+// Preserve authored order within each 8 m row, including at overlaps and ties.
+function indexCreekFlowRows(runs) {
+ const rows=new Map();
+ for(const run of runs)for(let i=1;i<run.length;i++) {
+  const a=run[i-1], b=run[i], reach=Math.max(a.width,b.width)+.8;
+  const first=Math.floor((Math.min(a.z,b.z)-reach)/8);
+  const last=Math.floor((Math.max(a.z,b.z)+reach)/8);
+  const segment=[a,b];
+  for(let z=first;z<=last;z++){
+   let row=rows.get(z);
+   if(!row){row=[];rows.set(z,row);}
+   row.push(segment);
+  }
+ }
+ return rows;
+}
+
 export function createCreekWater({scene,sky,clouds,sceneRenderer,field,terrain,refraction,query,foamTexture}) {
  const geometry=new BufferGeometry(),positions=[],nodes=[],indices=[],vertexMap=new Map();
  const n=field.g.waterRes,step=field.g.waterSize/n,half=field.g.waterSize/2;
@@ -167,6 +207,7 @@ export function createCreekWater({scene,sky,clouds,sceneRenderer,field,terrain,r
  if(field.headwater){const end=field.headwater.points.at(-1);let best=Infinity;
   const run=field.northRuns[0];for(let i=1;i<run.length;i++){const a=run[i-1],b=run[i],dx=b.x-a.x,dz=b.z-a.z,L2=dx*dx+dz*dz,t=Math.max(0,Math.min(1,((end.x-a.x)*dx+(end.z-a.z)*dz)/L2)),d=Math.hypot(end.x-a.x-dx*t,end.z-a.z-dz*t);if(d<best){best=d;sourceTravelOffset=a._travel+(b._travel-a._travel)*t-end._travel;}}
  }
+ const springRows=indexCreekFlowRows([spring]), northRows=indexCreekFlowRows(field.northRuns??[]);
  const flowAt=(x,z)=>{
   const local=field.continuousSample;if(local&&local.sample(x,z)[1]<44)return local.flowAt(x,z);
   const mi=Math.max(0,Math.min(runs[0].length-1,Math.round((z-runs[0][0].z)/.5))),p=field.riverAt(z)??runs[0][mi];
@@ -177,8 +218,8 @@ export function createCreekWater({scene,sky,clouds,sceneRenderer,field,terrain,r
   // texture: travel time advects the pattern through bends and steep steps.
   const north=field.sourceCenter&&Math.max(Math.abs(x-field.sourceCenter[0]),Math.abs(z-field.sourceCenter[1]))<128;
   if(!north&&(Math.abs(x)>140||z< -140||z>20))return c;
-  for(const run of north?field.northRuns:[spring])for(let i=1;i<run.length;i++){
-   const a=run[i-1],b=run[i],dx=b.x-a.x,dz=b.z-a.z,L2=dx*dx+dz*dz;
+  for(const [a,b] of (north?northRows:springRows).get(Math.floor(z/8))??[]){
+   const dx=b.x-a.x,dz=b.z-a.z,L2=dx*dx+dz*dz;
    const t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/Math.max(.0001,L2))),qx=a.x+dx*t,qz=a.z+dz*t;
    const d=Math.hypot(x-qx,z-qz),w=a.width+(b.width-a.width)*t;
    if(d<best&&d<w+.8){best=d;c=[((x-qx)*dz-(z-qz)*dx)/Math.sqrt(Math.max(.0001,L2)),a._travel+(b._travel-a._travel)*t,1,a.depth+(b.depth-a.depth)*t];}
@@ -186,7 +227,17 @@ export function createCreekWater({scene,sky,clouds,sceneRenderer,field,terrain,r
   if(north&&field.headwater){const h=field.headwater,r=h.at(z);if(r&&Math.abs(x-r.x)<r.width+.8){const t=Math.max(0,Math.min(1,(z-h.origin.z-5.3)/1.2)),w=1-t*t*(3-2*t);c=[c[0]*(1-w)+(x-r.x)*w,c[1]*(1-w)+(r.travel+sourceTravelOffset)*w,1,c[3]*(1-w)+.09*w];}}
   return c;
  };
- const vertex=(i,j)=>{const key=j*n+i;if(vertexMap.has(key))return vertexMap.get(key);const x=-half+(i+.5)*step,z=-half+(j+.5)*step,k=positions.length/3;positions.push(x,0,z);nodes.push(...flowAt(x,z));vertexMap.set(key,k);return k;};
+ let coreMinY=Infinity,coreMaxY=-Infinity;
+ const vertex=(i,j)=>{
+  const key=j*n+i;
+  if(vertexMap.has(key))return vertexMap.get(key);
+  const x=-half+(i+.5)*step,z=-half+(j+.5)*step,k=positions.length/3;
+  // Both coordinates are fine-field texel centres; the vertex shader
+  // displaces only Y, directly to this texel's water level.
+  const h=field.data[key*4];
+  coreMinY=Math.min(coreMinY,h);coreMaxY=Math.max(coreMaxY,h);
+  positions.push(x,0,z);nodes.push(...flowAt(x,z));vertexMap.set(key,k);return k;
+ };
  const wet=(i,j)=>{const k=(j*n+i)*4;if(field.data[k+1]>.8)return false;const x=-half+(i+.5)*step,z=-half+(j+.5)*step;return field.data[k]>field.terrain.heightAt(x,z)-.15;};
  for(let j=1;j<n-2;j++)for(let i=1;i<n-2;i++)if(wet(i,j)||wet(i+1,j)||wet(i,j+1)||wet(i+1,j+1)){
   const a=vertex(i,j),b=vertex(i+1,j),c=vertex(i,j+1),d=vertex(i+1,j+1);indices.push(a,c,b,b,c,d);
@@ -325,7 +376,14 @@ fn waterSurfaceFragment(lagXZ:vec2f,footprint:f32,depth:f32,vertexFoam:f32,shore
  const surface={terrain,module,params};
  const material=new RiverWaterMaterial({surface,sky,sceneCopy:sceneRenderer.opaqueCopy,sceneDepthHalf:sceneRenderer.opaqueDepthHalf.texture,refraction});
  material.clouds=clouds;material.cameraWaterHeightNode=query.cameraState().x;material.params.ssr.value=1;material.params.roughness.value=.035;
- const mesh=new Mesh(geometry,material);mesh.name='Museum continuous creek and descending spring';mesh.frustumCulled=false;mesh.receiveShadow=true;mesh.staticVelocity=true;mesh.layers.set(LAYERS.WATER);scene.add(mesh);
+ const mesh=new Mesh(geometry,material);mesh.name='Museum continuous creek and descending spring';
+ if(fineVertices){
+  geometry.computeBoundingSphere();
+  const sphere=geometry.boundingSphere;
+  sphere.center.y=(coreMinY+coreMaxY)*.5;
+  sphere.radius=Math.hypot(sphere.radius,(coreMaxY-coreMinY)*.5)+.01;
+ }
+ mesh.receiveShadow=true;mesh.staticVelocity=true;mesh.layers.set(LAYERS.WATER);scene.add(mesh);
  // Cull the long river in 512m sections. Bounds use the displaced water height,
  // rather than the flat input grid at y=0; shared materials add no pipelines.
  const chunks=new Map();

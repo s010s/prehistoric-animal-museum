@@ -1,5 +1,5 @@
 import { GPU } from '../vendor/tidewater/src/engine/gpu/GPU.js';
-import { composeShader } from '../vendor/tidewater/src/engine/gpu/Shader.js';
+import { composeShader, createShaderModule, group0 } from '../vendor/tidewater/src/engine/gpu/Shader.js';
 import { buildMeshShader } from '../vendor/tidewater/src/engine/render/MeshShader.js';
 import { DEPTH_FORMAT, LAYERS, SCENE_FORMATS } from '../vendor/tidewater/src/engine/render/SceneRenderer.js';
 import { SceneLighting } from '../vendor/tidewater/src/engine/render/wgsl/lighting.js';
@@ -24,7 +24,12 @@ async function waitForCompilation(jobs, signal) {
 
 export function markStreamedFaunaMaterials(model, assetId) {
   const materials = [...new Set(model.meshes.flatMap(mesh => mesh.material))];
-  for (const [index, material] of materials.entries()) material.userData.streamedFauna = `${assetId}:${index}`;
+  for (const [index, material] of materials.entries()) {
+    material.userData.streamedFauna = `${assetId}:${index}`;
+    // One material block per mesh shader. Its instance id normally appears
+    // in the WGSL type name, even when every field and offset is identical.
+    material.uniformBlock.structName = 'StreamedFaunaMaterialParams';
+  }
 }
 
 // The native renderer pairs each pipeline with a material's actual bindings.
@@ -44,20 +49,25 @@ export function attachStreamedFaunaPipelines(renderer, mainPassDefines) {
     if (!own) instances.set(material, own = new Map());
     const cached = own.get(scope);
     if (cached?.version === material.version && !cached.pipeline.handle.failed) return cached.pipeline;
-    // Version and numeric material id vary between reacquisitions. The remaining
-    // native key covers fixed-function state. The hooks and defines distinguish
-    // the reversible wing review shader variants using that same asset slot.
+    // A streamed ReefBatch reconstructs its shader modules around new storage
+    // buffers. Look up the material slot and fixed state, then compare the
+    // actual native shader module and group layout before reusing a pipeline.
     const variant = JSON.stringify([asset, scope, material.pipelineKey().replace(/^\d+\.\d+\./, ''),
-      material.modules.map(module => module.id), material.defines, material.lit,
-      material.vertex, material.surface, material.output, material.shadow]);
-    let compiled = variants.get(variant);
+      pass.depthBias || 0, pass.depthBiasSlopeScale || 0, material.vertex, material.surface, material.output, material.shadow]);
+    const compiled = variants.get(variant);
     let bound;
     if (compiled && !compiled.handle.failed) {
       const source = buildMeshShader(material, layout.layout, pass);
       const composed = composeShader({ ...source, stage: 'render', label: material.name });
-      bound = { ...compiled, bindings: composed.bindings };
-      reused++;
-    } else {
+      // The native shader-module cache keys by complete composed WGSL, and
+      // the bind-group layout cache keys by its WebGPU descriptor.
+      if (compiled.shader === createShaderModule(composed.code, material.name) && compiled.layout === composed.bindings.layout &&
+          compiled.frameLayout === composed.group0.layout && compiled.drawLayout === this.drawLayout) {
+        bound = { handle: compiled.handle, label: compiled.label, completion: compiled.completion, bindings: composed.bindings };
+        reused++;
+      }
+    }
+    if (!bound) {
       const transient = `streamed-fauna:${material.id}`;
       const pendingBefore = GPU._pending.size;
       try { bound = this._createPipeline(material, layout, pass, transient); }
@@ -65,9 +75,12 @@ export function attachStreamedFaunaPipelines(renderer, mainPassDefines) {
       // The pinned mesh renderer enqueues one native compile promise when it
       // creates a pipeline. Capture that promise, independently of world jobs.
       const completion = GPU._pending.size > pendingBefore ? Array.from(GPU._pending).at(-1) : Promise.resolve();
-      compiled = { handle: bound.handle, label: bound.label, completion };
+      // _createPipeline enqueues the compile in a microtask. Capture the
+      // module now before GPU releases the descriptor when the job resolves.
+      variants.set(variant, { handle: bound.handle, label: bound.label, completion,
+        shader: bound.handle.desc?.vertex.module, layout: bound.bindings.layout,
+        frameLayout: group0('render').layout, drawLayout: this.drawLayout });
       bound.completion = completion;
-      variants.set(variant, compiled);
     }
     own.set(scope, { version: material.version, pipeline: bound });
     return bound;

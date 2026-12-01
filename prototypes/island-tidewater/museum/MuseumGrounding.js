@@ -27,27 +27,53 @@ export function seatMuseumModel(model, metadata, site, contactCenter = [0, 0], m
   model.group.position.set(site.x - offset.x, site.y - offset.y, site.z - offset.z);
 }
 
-export function museumTrunkClear(app, site, metadata, contactCenter, pad = .65) {
+function trunkFootprint(metadata, contactCenter) {
   const half = [metadata.dimensions[0] * metadata.scale / 2, metadata.dimensions[2] * metadata.scale / 2];
   const center = [(metadata.bounds.min[0] + metadata.bounds.max[0]) * metadata.scale / 2 - contactCenter[0] * metadata.scale, (metadata.bounds.min[2] + metadata.bounds.max[2]) * metadata.scale / 2 - contactCenter[1] * metadata.scale];
-  for (const r of app.vegetation?.records ?? []) {
-    if (Math.hypot(r.x - site.x, r.z - site.z) > Math.hypot(...half) + Math.hypot(...center) + 6) continue;
-    const [lx, lz] = museumXZ(r.x - site.x, r.z - site.z, -site.yaw), trunk = .12 + (r.H ?? 10) * (r.variant === 4 ? .033 : .011);
+  return { half, center, reach: Math.hypot(...half) + Math.hypot(...center) + 6 };
+}
+
+function clearsTrunks(records, site, { half, center, reach }, pad) {
+  for (const r of records) {
+    const dx = r.x - site.x, dz = r.z - site.z;
+    if (Math.abs(dx) > reach || Math.abs(dz) > reach || Math.hypot(dx, dz) > reach) continue;
+    const [lx, lz] = museumXZ(dx, dz, -site.yaw), trunk = .12 + (r.H ?? 10) * (r.variant === 4 ? .033 : .011);
     if (Math.abs(lx - center[0]) < half[0] + trunk + pad && Math.abs(lz - center[1]) < half[1] + trunk + pad) return false;
   }
   return true;
 }
 
+export function museumTrunkClear(app, site, metadata, contactCenter, pad = .65) {
+  return clearsTrunks(app.vegetation?.records ?? [], site, trunkFootprint(metadata, contactCenter), pad);
+}
+
 export function findMuseumGround(app, metadata, { preferred, yaw = 0, supportHalf, contactCenter = [0, 0], radius = 32, maxSlope = .27, maxResidual = .07 }) {
-  let best = null;
+  const footprint = trunkFootprint(metadata, contactCenter);
+  const [x, z] = preferred;
+  // Any trunk accepted by the exact footprint test must reach the search box.
+  const trees = (app.vegetation?.records ?? []).filter(tree =>
+    tree.x - (x + radius) <= footprint.reach && (x - radius) - tree.x <= footprint.reach &&
+    tree.z - (z + radius) <= footprint.reach && (z - radius) - tree.z <= footprint.reach);
+  const offsets = [];
   for (let dz = -radius; dz <= radius; dz += 2) for (let dx = -radius; dx <= radius; dx += 2) {
-    if (Math.hypot(dx, dz) > radius) continue;
+    const distance = Math.hypot(dx, dz);
+    if (distance <= radius) offsets.push({ dx, dz, distance, order: offsets.length });
+  }
+  // Distance bounds the score because slope, residual and turn penalties are
+  // nonnegative. Visit near offsets first, keeping row order for equal scores.
+  offsets.sort((a, b) => a.distance - b.distance);
+  let best = null, bestOrder = Infinity;
+  for (const { dx, dz, distance, order } of offsets) {
+    if (best && distance > best.score) break;
     for (const turn of [0, -.4, .4, -.8, .8, -1.2, 1.2, 1.6]) {
-      const site = museumGroundSupport(app.terrainData, app.creekData.field, preferred[0] + dx, preferred[1] + dz, yaw + turn, supportHalf);
+      if (best && distance + Math.abs(turn) * .8 > best.score) continue;
+      const site = museumGroundSupport(app.terrainData, app.creekData.field, x + dx, z + dz, yaw + turn, supportHalf);
       if (site.clear < .22 || site.edge < .3 || site.slope > maxSlope || site.residual > maxResidual) continue;
-      const score = Math.hypot(dx, dz) + site.slope * 24 + site.residual * 45 + Math.abs(turn) * .8;
-      if (best && score >= best.score || !museumTrunkClear(app, site, metadata, contactCenter)) continue;
+      const score = distance + site.slope * 24 + site.residual * 45 + Math.abs(turn) * .8;
+      if (best && (score > best.score || (score === best.score && order >= bestOrder))) continue;
+      if (!clearsTrunks(trees, site, footprint, .65)) continue;
       best = { ...site, score, contactCenter, supportHalf, available: true };
+      bestOrder = order;
     }
   }
   if (!best) throw Error(`No dry, supported, trunk-free site for ${metadata.id}`);

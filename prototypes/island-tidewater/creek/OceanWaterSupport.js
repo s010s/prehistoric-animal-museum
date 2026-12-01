@@ -97,6 +97,20 @@ export function packOceanWaterSupport(field, world, packed, width, firstFreeTexe
   // Keep the complete native field for the eastern tributary's cubic reach.
   const points = field.tributarySource.points;
   const south = points[0].z - padding, north = points.at(-1).z + padding;
+  // The refraction terrain uses these same conservative intervals for whole
+  // patches. Copy just the bands so the query need not retain the upload atlas.
+  const limits = packed.slice(firstFreeTexel * 4, (firstFreeTexel + rowCount) * 4);
+  field.mayHaveInlandWater = (left, bottom, right, top) => {
+    if (bottom <= north && top >= south) return true;
+    const first = Math.max(0, Math.floor((bottom - minZ) / step));
+    const last = Math.min(rowCount - 1, Math.floor((top - minZ) / step));
+    for (let row = first; row <= last; row++) {
+      const i = row * 4;
+      if ((limits[i] <= limits[i + 1] && right >= limits[i] && left <= limits[i + 1]) ||
+          (limits[i + 2] <= limits[i + 3] && right >= limits[i + 2] && left <= limits[i + 3])) return true;
+    }
+    return false;
+  };
   const atlasRow = Math.floor(firstFreeTexel / width);
   return `fn museumMayHaveInlandWater(p:vec2f)->bool{
  if(p.y>=${south.toFixed(1)}&&p.y<=${north.toFixed(1)}){return true;}

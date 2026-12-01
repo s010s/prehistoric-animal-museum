@@ -142,7 +142,7 @@ export class CreekForest {
     this.atlas=new MuseumImpostorAtlas([group,{variants:shrubVariants,...shrubBounds}],{albedo:bakeMaterial(false),normal:bakeMaterial(true)});
     const rootContact=new ShaderModule({name:'museumGiantRootContact',deps:[terrainGPU.module],code:`
 fn creekRootContact(p:vec3f,base:vec3f,wood:f32,seed:f32)->vec3f{
- var q=p;if(seed>=4.0&&wood<.5){let w=1.0-smoothstep(.8,6.0,max(0.0,p.y-base.y));q.y+=(terrainHeightAt(p.xz)-base.y-.06)*w;}return q;
+ var q=p;if(seed>=4.0&&wood<.5&&p.y-base.y<6.0){let w=1.0-smoothstep(.8,6.0,max(0.0,p.y-base.y));q.y+=(terrainHeightAt(p.xz)-base.y-.06)*w;}return q;
 }
 fn creekRootNormal(p:vec3f,base:vec3f,n:vec3f,wood:f32,seed:f32)->vec3f{
  let h=p.y-base.y;if(seed<4.0||wood>.5||h>=6.0){return n;}
@@ -319,7 +319,7 @@ let oldThin=smoothstep(140.0,320.0,length(frame.prevCameraPos-base))*museumCanop
     if(!corePreserved)throw Error('Ecology adaptation changed accepted creek core');
     this.ecologyAudit={corePreserved,coreOriginalTrees:protectedCore.length,coreCurrentTrees:adaptedCore.length,fixedStandTransitionMetres:[512,612],cameraThinning:false};
     for(const r of records){r.stableGeometry=!!field.continuousSample&&(r.sample||sampleForestWeight(r.x,r.z)>.02);if(r.stableGeometry)r.l=-Math.abs(r.sy);}
-    const makeCanopy=(name,items,geometry,range=RANGE)=>new VegType(name,items,{nearRange:range,margin:range===GROVE.near?GROVE.margin:16,refreshDistance:6,sortNear:true,sortFar:false,farRefresh:64,near:[{geometry,material:near,castShadow:true,name:name+'-near'}],far:{parts:[{geometry:buildImpostorQuad(),material:far,name:name+'-far'}],fade:[3200,4000]}});
+    const makeCanopy=(name,items,geometry,range=RANGE)=>new VegType(name,items,{nearRange:range,margin:range===GROVE.near?GROVE.margin:16,refreshDistance:6,sortNear:true,sortFar:false,farRefresh:64,near:[{geometry,material:near,castShadow:false,name:name+'-near'}],far:{parts:[{geometry:buildImpostorQuad(),material:far,name:name+'-far'}],fade:[3200,4000]}});
     // Keep the accepted two-template core pool intact. Extra forms have their
     // own near geometry, rather than adding their vertices to every old tree.
     this.canopies=[makeCanopy('museum conifers',records.filter(r=>r.variant<2),nearGeometry),... [2,3,4].map(i=>makeCanopy('museum '+speciesNames[i],records.filter(r=>r.variant===i),variants[i],i===4?190:RANGE))];
@@ -372,9 +372,17 @@ let oldThin=smoothstep(140.0,320.0,length(frame.prevCameraPos-base))*museumCanop
     // blades neither pollute half-res opaqueDepth GTAO nor waste refraction draws,
     // while retaining depth occlusion against water, exact velocity, haze, and shadows.
     for(const mesh of this.grass.meshes){mesh.underwaterLighting='none';mesh.layers.set(LAYERS.TRANSPARENT);mesh.renderOrder=-1;this.group.add(mesh);}
-    this.group.updateMatrixWorld(true);scene.add(this.group);this.position=new Vector3();this.materials=[near,mid,far];this.records=records;this.review=review;this.reviewShadows=true;
+    this.group.updateMatrixWorld(true);scene.add(this.group);this.position=new Vector3();this.materials=[near,mid,far];this.records=records;this.review=review;this.reviewShadows=true;this.nearCastsShadow=false;
+  }
+  syncNearShadowCasting() {
+    // The near shadow shader discards every fragment when the dedicated casters are active.
+    const enabled = this.reviewShadows && !(Math.fround(this.review.fields.fixedShadows.value) > .5);
+    if (enabled === this.nearCastsShadow) return;
+    for (const type of this.canopies) for (const mesh of type.near.meshes) mesh.castShadow = enabled;
+    this.nearCastsShadow = enabled;
   }
   update(dt,camera){
+    this.syncNearShadowCasting();
     if(!this.atlas.baked)this.atlas.bake(true);
     camera.updateMatrixWorld();camera.getWorldPosition(this.position);uCamPos.value.copy(this.position);
     const pixels=camera.projectionMatrix.elements[5]*this.engine.height*.5;review.fields.pixelScale.value=pixels;for(const t of this.geometryCanopies)t.pixelScale=pixels;
@@ -384,6 +392,6 @@ let oldThin=smoothstep(140.0,320.0,length(frame.prevCameraPos-base))*museumCanop
     this.grass.update(camera);
   }
   giantWindow(p){const t=this.canopies.find(t=>t.nearRange===GROVE.near);return this.heroes.map(h=>{let id=-1;for(let i=0;i<t.inst.count;i++)if(Math.abs(t.inst.px[i]-h.x)<.02&&Math.abs(t.inst.pz[i]-h.z)<.02){id=i;break;}let inPool=false;for(let k=0;k<t.near.count;k++)if(t.nearIds[k]===id)inPool=true;return {root:[h.x,h.z],distance:Math.hypot(p.x-h.x,p.y-t.inst.py[id],p.z-h.z),horizontal:Math.hypot(p.x-h.x,p.z-h.z),inPool,queryRadius:t.queryRadius,visualEnd:GROVE.near*1.14};});}
-  setReview({mode,wind,parallax,thinning,solo,target,shadows,shade,coverage}){if(coverage!==undefined)review.fields.coverage.value=Number(coverage);if(mode!==undefined){review.fields.mode.value=Number(mode);for(const t of this.canopies){t.queryRadius=Number(mode)===1?t.nearRange*1.5+6:t.nearRange+(t.nearRange===GROVE.near?GROVE.margin:16);t.inst.qr2.fill(t.queryRadius*t.queryRadius);t.lastX=Infinity;}}if(shade!==undefined)review.fields.shade.value=Number(shade);if(wind!==undefined)review.fields.wind.value=wind?1:0;if(parallax!==undefined)review.fields.parallax.value=parallax?1:0;if(thinning!==undefined)review.fields.thinning.value=thinning?1:0;if(solo!==undefined)review.fields.solo.value=solo?1:0;if(target)review.fields.probeXZ.value.set(...target);if(shadows!==undefined&&shadows!==this.reviewShadows){this.reviewShadows=shadows;review.fields.shadows.value=shadows?1:0;for(const type of [...this.canopies,...this.canopyShadows])for(const mesh of type.near.meshes)mesh.castShadow=shadows;for(const m of this.materials){m.receiveShadows=shadows;m.needsUpdate=true;}}}
+  setReview({mode,wind,parallax,thinning,solo,target,shadows,shade,coverage}){if(coverage!==undefined)review.fields.coverage.value=Number(coverage);if(mode!==undefined){review.fields.mode.value=Number(mode);for(const t of this.canopies){t.queryRadius=Number(mode)===1?t.nearRange*1.5+6:t.nearRange+(t.nearRange===GROVE.near?GROVE.margin:16);t.inst.qr2.fill(t.queryRadius*t.queryRadius);t.lastX=Infinity;}}if(shade!==undefined)review.fields.shade.value=Number(shade);if(wind!==undefined)review.fields.wind.value=wind?1:0;if(parallax!==undefined)review.fields.parallax.value=parallax?1:0;if(thinning!==undefined)review.fields.thinning.value=thinning?1:0;if(solo!==undefined)review.fields.solo.value=solo?1:0;if(target)review.fields.probeXZ.value.set(...target);if(shadows!==undefined&&shadows!==this.reviewShadows){this.reviewShadows=shadows;review.fields.shadows.value=shadows?1:0;this.syncNearShadowCasting();for(const type of this.canopyShadows)for(const mesh of type.near.meshes)mesh.castShadow=shadows;for(const m of this.materials){m.receiveShadows=shadows;m.needsUpdate=true;}}}
   stats(){return {geometryCanopy:this.geometryCanopies.map(t=>t.stats()),canopyShadows:this.canopyShadows.map(t=>t.stats()),canopyReview:{coverage:review.fields.coverage.value,shade:review.fields.shade.value,shadows:this.reviewShadows,mode:review.fields.mode.value,wind:review.fields.wind.value,parallax:review.fields.parallax.value,thinning:review.fields.thinning.value,solo:review.fields.solo.value,target:review.fields.probeXZ.value.toArray()},bounds:{center:this.bounds.center.toArray(),radius:this.bounds.radius,rh:this.bounds.rh,hv:this.bounds.hv,measured:this.bounds.measured},trees:this.records.length,pocketWoodland:this.pocketWoodland,grove:this.groveAudit,ecologyAudit:this.ecologyAudit,species:this.species,atlasBudget:this.atlasBudget,nearInstances:this.canopies.reduce((n,t)=>n+t.near.count,0),farInstances:this.canopies.reduce((n,t)=>n+t.far.count,0),nearTriangles:this.canopies.reduce((n,t)=>n+t.near.triangles,0),farTriangles:this.canopies.reduce((n,t)=>n+t.far.triangles,0),grass:this.grass.stats?.()??{patchTriangles:this.grass.patchTris},sameTemplateAtlas:true,colourSource:"original sRGB needle/bark and cool-warm palette; own analytic fan leaf; full RGB near/far",atlasBaked:this.atlas.baked,windVelocity:'rooted hf² bend shared with near geometry; reconstructed hit previous pose',atlasViewBlend:[150,220],needleCoverageMips:coniferTextures.needles.coverageMips,shadowFade:'whole island: continuous fixed 3D canopy shadows; no camera-LOD dither',palms:0};}
 }

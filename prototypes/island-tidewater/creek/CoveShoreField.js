@@ -1,7 +1,7 @@
 // Native wave propagation at native local detail, alongside the coarse island
 // field. Both layers share ONE texture binding; no new simulation render pass.
 import {coastalClimateWGSL, coastalExposure} from './CoastalWaveClimate.js';
-import {computeShoreField} from '../vendor/tidewater/src/world/ShoreField.js';
+import {computeShoreField} from '../vendor/tidewater/src/world/ShoreField.js?island-shore';
 import {Texture} from '../vendor/tidewater/src/engine/gpu/Texture.js';
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 function sample(f,x,z,out){
@@ -39,12 +39,17 @@ export function refineCoveShoreField(gpu,terrain,field,cove){
  outlet.layer=canPack?host.layer:1+locals.length;
  if(canPack)outlet.xy=[ox,oz];
  const layers=1+locals.length+(canPack?0:1);
- const bytes=new Float32Array(field.data.length*layers);bytes.set(field.data);
- locals.forEach(f=>bytes.set(f.local.data,field.data.length*f.layer));
- const [tx,tz]=outlet.xy;
- for(let j=0;j<side;j++)bytes.set(outlet.local.data.subarray(j*side*4,(j+1)*side*4),field.data.length*outlet.layer+((tz+j)*n+tx)*4);
+ // The CPU sampler already owns the exact layer arrays. Upload them in
+ // place and patch the outlet rectangle after its host layer is populated.
+ const texture=new Texture({label:'Island and coastal wave propagation',width:n,height:n,depth:layers,dimension:'2d-array',format:'rgba32float',usage:['sample','copyDst']});
+ texture.upload(field.data,{width:n,height:n,layer:0,layers:1});
+ for(const f of locals)texture.upload(f.local.data,{width:n,height:n,layer:f.layer,layers:1});
+ texture.upload(outlet.local.data,{x:outlet.xy[0],y:outlet.xy[1],width:side,height:side,layer:outlet.layer,layers:1});
  locals.push(outlet);
- const old=gpu.shoreTexture;gpu.shoreTexture=new Texture({label:'Island and coastal wave propagation',width:n,height:n,depth:layers,dimension:'2d-array',format:'rgba32float',data:bytes,usage:['sample','copyDst']});gpu.shoreTexture.getGPU();old.destroy();
+ gpu.shoreTexture.destroy();
+ gpu.shoreTexture=texture;
+ gpu.shoreRes=n;
+ gpu.uniforms.fields.shoreRes.value=n;
  const oldFn=/fn terrainShoreSample\([\s\S]*?\n}/;
  if(!oldFn.test(gpu.module.code))throw Error('Pinned native wave field seam changed');
  gpu.module.code=gpu.module.code.replace(oldFn,`

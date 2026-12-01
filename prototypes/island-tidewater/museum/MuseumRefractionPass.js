@@ -1,3 +1,4 @@
+import { G } from '../vendor/tidewater/src/core/Globals.js';
 import { LAYERS } from '../vendor/tidewater/src/core/SceneRenderer.js';
 import { RefractionPass } from '../vendor/tidewater/src/ocean/RefractionPass.js';
 
@@ -15,6 +16,7 @@ export class MuseumRefractionPass extends RefractionPass {
           ...pass,
           layerMask: opaqueLayer | transparentLayer,
           filter: object => ((object.layers.mask & opaqueLayer) !== 0 || object.userData.museumBlend === true)
+            && !(object.parent?.userData?.dryRefractionFloor > G.seaLevel.value + .4)
             && pass.filter(object),
         });
       },

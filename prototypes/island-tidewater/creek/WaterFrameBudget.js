@@ -28,6 +28,9 @@ export class WaterFrameBudget {
     this.lastChange = -Infinity;
     this.waterInView = false;
     this.windowStart = null;
+    this.lastSubmitted = null;
+    this.longestGap = 0;
+    this.transientWindows = 0;
     this.blocked = 0;
     this.frames = 0;
     this.deficitWindows = 0;
@@ -208,13 +211,13 @@ fn main(@builtin(local_invocation_index) i:u32) {
   // TAA, bloom and presentation still process the whole output after the
   // scene itself reaches its pixel budget. Resize those targets only if the
   // GPU queue keeps missing refreshes at that scene floor. UI stays native.
-  balanceOutput(now, fps, blocked, nominal) {
+  balanceOutput(now, fps, blocked, nominal, sustainedFps) {
     const engine = this.app.engine;
     if (this.requestedDensity !== 1) return false;
     const density = engine.renderScale;
     const minimum = this.minimumDensity(this.outputWindow());
     if (minimum === 1 && density === 1) return false;
-    const misses = this.scale <= this.viewMinimumScale && fps < 57 && blocked >= 2;
+    const misses = this.scale <= this.viewMinimumScale && sustainedFps < 57 && blocked >= 2;
     this.outputDebt = misses ? this.outputDebt + 1 : 0;
     const headroom = density < 1 && !blocked && fps >= 59 && this.completionMs > 0 && this.completionMs < 14;
     this.outputHeadroomSince = headroom ? (this.outputHeadroomSince ?? now) : null;
@@ -241,15 +244,32 @@ fn main(@builtin(local_invocation_index) i:u32) {
     if (!this.automatic) return;
     if (this.windowStart === null || now - this.windowStart > 1500) {
       this.windowStart = now;
+      this.lastSubmitted = now;
+      this.longestGap = 0;
+      this.transientWindows = 0;
       this.frames = 0;
       this.blocked = 0;
     }
     if (queueFull) this.blocked++;
-    else this.frames++;
+    else {
+      this.longestGap = Math.max(this.longestGap, now - Math.max(this.windowStart, this.lastSubmitted));
+      this.lastSubmitted = now;
+      this.frames++;
+    }
     const span = now - this.windowStart;
     if (span < 600) return;
     const fps = this.frames * 1000 / span, blocked = this.blocked;
+    // A single upload or browser scheduling pause can consume most of a window.
+    // Test the remaining throughput before resizing the whole render graph.
+    // A pause may straddle two windows. If it keeps recurring, include its
+    // full cost so periodic slow frames can still trigger a lower scale.
+    const gap = Math.max(this.longestGap, now - Math.max(this.windowStart, this.lastSubmitted));
+    const transient = fps < 59.5 && this.frames >= 8 && gap > 50;
+    this.transientWindows = transient ? this.transientWindows + 1 : 0;
+    const sustainedFps = transient && this.transientWindows <= 2
+      ? this.frames * 1000 / (span - gap + 1000 / 60) : fps;
     this.windowStart = now;
+    this.longestGap = 0;
     this.frames = 0;
     this.blocked = 0;
     const wet = this.coverage >= .13 || this.app.camera.position.y < this.app.cameraWaterHeight - .08;
@@ -265,7 +285,7 @@ fn main(@builtin(local_invocation_index) i:u32) {
       if (!openWaterDominant && Math.abs(params.sharpen.value - .6) < .001) params.sharpen.value = this.fullDetail.sharpen;
       this.app.refraction.scale = wet ? this.refractionDensity(this.scale) : this.fullDetail.refraction;
     }
-    if (this.balanceOutput(now, fps, blocked, nominal)) return;
+    if (this.balanceOutput(now, fps, blocked, nominal, sustainedFps)) return;
     if (this.scale < this.viewMinimumScale) {
       this.apply(this.viewMinimumScale, now);
       return;
@@ -275,11 +295,11 @@ fn main(@builtin(local_invocation_index) i:u32) {
     // backpressure. A single model upload or tab transition is temporary.
     const deeper = this.scale <= nominal && this.viewMinimumScale < nominal;
     const gpuOverBudget = blocked > 0 || (fps < 57.5 && this.completionMs > 15.8);
-    const deficit = fps < (deeper ? 57.5 : 59.5) && gpuOverBudget;
+    const deficit = sustainedFps < (deeper ? 57.5 : 59.5) && gpuOverBudget;
     this.deficitWindows = deficit ? this.deficitWindows + 1 : 0;
     if (this.scale > this.viewMinimumScale && deficit && ((wet && !deeper) || this.deficitWindows >= 2) && (blocked >= 2 || this.deficitWindows >= 2 || this.completionMs > 17.5)) {
-      const step = deeper && fps < 50 ? .1 : .05;
-      const next = this.scale === 1 ? (fps < 53 ? .85 : .9) : this.scale - step;
+      const step = deeper && sustainedFps < 50 ? .1 : .05;
+      const next = this.scale === 1 ? (sustainedFps < 53 ? .85 : .9) : this.scale - step;
       this.apply(Math.max(this.viewMinimumScale, Math.round(next * 20) / 20), now);
       this.raiseAfter = now + 14000;
       this.deficitWindows = 0;

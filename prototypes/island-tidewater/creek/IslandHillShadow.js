@@ -135,12 +135,26 @@ fn main(@builtin(global_invocation_id) gid:vec3u){
   if (shadowStart < 0) throw Error('Native hill shadow receiver seam changed');
   mod.code = mod.code.slice(0, shadowStart) + `
 fn terrainSunShadowAt(P:vec3f)->f32{
+#if MUSEUM_HAZE_MARCH
+ // A zero global weight leaves only the near map. Keep the original four-tap
+ // receiver shared by all scene materials outside this march specialization.
+ if(terrainParams.sunBaked==0.0){return 1.0;}
+ let hzNear=(P.xz-terrainParams.nearOrigin)/terrainParams.nearSize;
+ let hzCore=terrainParams.nearBaked>.5 && all(abs(hzNear-.5)<=vec2f(.36));
+ var sg=vec2f(0.0);
+ if(!hzCore){
+#endif
  let N=f32(textureDimensions(terrainSunShadowTex).x);
  let st=clamp(terrainUvOf(P.xz)*N-.5,vec2f(0.0),vec2f(N-1.001));
  let i=vec2i(floor(st));let t=fract(st);
  let g0=mix(textureLoad(terrainSunShadowTex,i,0).xy,textureLoad(terrainSunShadowTex,i+vec2i(1,0),0).xy,t.x);
  let g1=mix(textureLoad(terrainSunShadowTex,i+vec2i(0,1),0).xy,textureLoad(terrainSunShadowTex,i+vec2i(1,1),0).xy,t.x);
+#if MUSEUM_HAZE_MARCH
+  sg=mix(g0,g1,t.y);
+ }
+#else
  let sg=mix(g0,g1,t.y);
+#endif
  let receiverHeight=P.y-terrainHeightAt(P.xz);
  let wg=sg.y*.012+.35;
  var vis=smoothstep(-wg,wg,receiverHeight-sg.x);

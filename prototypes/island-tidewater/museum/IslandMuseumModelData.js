@@ -22,6 +22,13 @@ function floatAccessor(json, buffer, binOffset, index) {
   return result;
 }
 
+function hasDefaultVertexColor(attribute) {
+  if (!(attribute?.array instanceof Float32Array) || (attribute.itemSize !== 3 && attribute.itemSize !== 4)) return false;
+  const values = attribute.array;
+  for (let i = 0; i < values.length; i++) if (values[i] !== 1) return false;
+  return true;
+}
+
 export function parseIslandMuseumModel(buffer) {
   const model = parseGLB(buffer);
   const json = model.json;
@@ -30,6 +37,9 @@ export function parseIslandMuseumModel(buffer) {
   for (const [meshIndex, mesh] of model.meshes.entries()) {
     for (const [i, primitive] of mesh.entries()) {
       const source = json.meshes[meshIndex].primitives[i];
+      // All mesh passes supply vec4f(1) when a color stream is absent.
+      // Keep authored RGB and alpha whenever any vertex differs from that default.
+      if (hasDefaultVertexColor(primitive.attributes.COLOR_0)) delete primitive.attributes.COLOR_0;
       primitive.targets = (source.extras?.islandMorphTargets ?? []).map(target => ({
         position: target.POSITION === undefined ? null : read(target.POSITION),
         normal: target.NORMAL === undefined ? null : read(target.NORMAL),
@@ -129,6 +139,45 @@ export function islandModelPieces(gltf) {
     inverse.push(...identity);
   }
   return { pieces, skin: { joints, inverseBindMatrices: Float32Array.from(inverse) } };
+}
+
+// Some multi-mesh GLBs carry the entire rig in each mesh's bind space. Most of
+// those (joint, inverse bind) pairs never appear in the final vertex buffers.
+export function compactIslandSkin(pieces, skin, legRig) {
+  const count = skin.joints.length;
+  const used = new Uint8Array(count);
+  // Preserve even zero-weight shader operands and the rigid-only dummy row.
+  used[0] = 1;
+  for (const { influences } of pieces) for (const { joints } of influences) {
+    for (let i = 0; i < joints.length; i++) used[joints[i]] = 1;
+  }
+  // A derived leg row can read an authored row that no vertex uses directly.
+  for (const chain of legRig?.chains ?? []) for (const { rows } of chain.palette) {
+    for (const [source, derived] of rows) used[source / 16] = used[derived / 16] = 1;
+  }
+  if (!used.includes(0)) return;
+
+  const remap = new Uint16Array(count);
+  const joints = [];
+  for (let row = 0; row < count; row++) if (used[row]) {
+    remap[row] = joints.length;
+    joints.push(skin.joints[row]);
+  }
+  const inverse = new Float32Array(joints.length * 16);
+  for (let row = 0; row < count; row++) if (used[row]) {
+    inverse.set(skin.inverseBindMatrices.subarray(row * 16, (row + 1) * 16), remap[row] * 16);
+  }
+  for (const { influences } of pieces) for (const { joints } of influences) {
+    for (let i = 0; i < joints.length; i++) joints[i] = remap[joints[i]];
+  }
+  for (const chain of legRig?.chains ?? []) for (const { rows } of chain.palette) {
+    for (const pair of rows) {
+      pair[0] = remap[pair[0] / 16] * 16;
+      pair[1] = remap[pair[1] / 16] * 16;
+    }
+  }
+  skin.joints = joints;
+  skin.inverseBindMatrices = inverse;
 }
 
 export function createIslandModelPose(gltf, skin) {

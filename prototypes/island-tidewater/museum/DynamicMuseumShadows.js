@@ -67,7 +67,7 @@ export function attachDynamicMuseumShadows(app, { enabled = true } = {}) {
   const nativeRender = shadows.render;
   let enabledReview = !!enabled, disposed = false;
   let finalTexture = shadows.texture, staticBase = null, restorePasses = [], layers = [];
-  let resourceSize = 0, resourceCount = 0, previousPeriods = null, previousSun = null;
+  let resourceSize = 0, resourceCount = 0, previousPeriods = null;
   let dynamic = new Map();
   let staticRefreshes = 0, dynamicDraws = 0, restoredPixels = 0, fullRestores = 0;
   let frameRestoredPixels = 0, frameDynamicDraws = 0, activeCasters = 0;
@@ -139,10 +139,10 @@ export function attachDynamicMuseumShadows(app, { enabled = true } = {}) {
       for (const mesh of dynamic.keys()) if (isChainVisible(mesh)) visibleDynamic.push(mesh);
       const dynamicProxy = { visible: true, children: visibleDynamic, updateMatrixWorld() {} };
       const periods = [...this.periods];
-      const sun = this.lastSun ? [this.lastSun.x, this.lastSun.y, this.lastSun.z] : null;
       if (previousPeriods && !sameValues(previousPeriods, periods)) invalidate(false);
-      if (previousSun && sun && !sameValues(previousSun, sun)) invalidate(false);
-      previousPeriods = periods; previousSun = sun;
+      // Each depth layer belongs to its fitted matrix. The lighting uniform
+      // can advance between fits while this layer and its projection stay paired.
+      previousPeriods = periods;
       const cached = this.cascades.map((_, i) => i).filter(i => periods[i] > 1);
       const nativeIndices = indices.filter(i => !(periods[i] > 1));
       const refresh = cached.filter(i => indices.includes(i) || !layers[i].valid || !sameValues(layers[i].matrix, this.cascades[i].viewProj.elements));

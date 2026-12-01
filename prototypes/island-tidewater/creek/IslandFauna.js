@@ -87,6 +87,13 @@ function place(app, actor, point, dt, groundGait = 0) {
   model.setSwimTurn?.(yawRate, dt);
   model.group.quaternion.copy(attitude);
   model.group.position.set(rootX, rootY, rootZ);
+  // The animation envelope follows the actor's body centre through yaw,
+  // pitch and banking. Only exclude refraction when the entire envelope is
+  // outside the conservative inland-water support and above the ocean clip.
+  const radius = body.sphere.radius * body.scale;
+  const mayHaveInland = app.creekData.field.mayHaveInlandWater;
+  model.group.userData.dryRefractionFloor = mayHaveInland && !mayHaveInland(x-radius, z-radius, x+radius, z+radius)
+    ? y - radius : -Infinity;
   actor.x = x; actor.y = y; actor.z = z; actor.yaw = yaw; actor.pathY = defaultY;
   actor.bank = bank; actor.pitch = pitch;
   actor.bottomClearance = y - half[1] - margin - fit.bottom;

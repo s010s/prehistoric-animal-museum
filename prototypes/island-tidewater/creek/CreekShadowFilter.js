@@ -91,7 +91,30 @@ export function installCreekShadowFilter() {
 // (eliminating shadow texel swimming and static shadow cache invalidation when
 // turning or pitching the view). Keep vendor Shadows.js untouched.
 export function stabilizeSunShadows(shadows) {
+  const fittedDirections = shadows.cascades.map(() => new Vector3());
+  const nativeUpdate = shadows.update;
+  shadows.update = function updateSunCascades(camera, sunDir) {
+    if (this.enabled) {
+      const settled = this.lastSun.equals(sunDir);
+      for (let i = 0; i < this.count; i++) {
+        const cascade = this.cascades[i];
+        const fitted = fittedDirections[i];
+        if (this.periods[i] === 1 || fitted.equals(sunDir)) continue;
+        // Bound the lateral light-ray shift even for casters at the opposite
+        // end of this orthographic volume. The slow cascades use filtered PCF.
+        // Allow two depth texels, within the diameter of their PCF filter.
+        const depth = 2 * cascade.radius + this.lightMargin;
+        const tolerance = 2 * (2 * cascade.radius / this.size) / depth;
+        if (settled || fitted.distanceToSquared(sunDir) > tolerance * tolerance) cascade.dirty = true;
+      }
+      // Keep native period, dirty and capture handling. The per-map bound
+      // above replaces its single angular trigger for the whole shadow array.
+      this.lastSun.copy(sunDir);
+    }
+    return nativeUpdate.call(this, camera, sunDir);
+  };
   shadows._fit = function fitEuclideanCascade(i, camera, sunDir) {
+    fittedDirections[i].copy(sunDir);
     const c = this.cascades[i];
     const x = i === 0 ? 0 : this.splits[i - 1];
     const y = this.splits[i];

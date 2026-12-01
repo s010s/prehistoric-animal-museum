@@ -7,7 +7,7 @@ import { decodeImage } from '../vendor/tidewater/src/engine/loaders/GLTF.js';
 import { Material } from '../vendor/tidewater/src/engine/render/Material.js';
 import { LAYERS } from '../vendor/tidewater/src/engine/render/SceneRenderer.js';
 import { applyIslandHeadTurn, makeIslandHeadTurn, makeAquaticSteering } from './IslandMuseumHeadTurn.js';
-import { createIslandModelPose, islandModelPieces, islandMorphWeights, museumSrgbTextures, museumTextureUsages, parseIslandMuseumModel } from './IslandMuseumModelData.js';
+import { compactIslandSkin, createIslandModelPose, islandModelPieces, islandMorphWeights, museumSrgbTextures, museumTextureUsages, parseIslandMuseumModel } from './IslandMuseumModelData.js';
 import { applyIslandAquaticMotion, loadIslandAquaticClips } from './IslandAquaticMotion.js';
 import { applyIslandFlightMotion, loadIslandFlightClip } from './IslandFlightMotion.js';
 import { islandLegRigExtraGpuBytes, syncIslandLegRigPalette } from './IslandMuseumLegRig.js';
@@ -253,6 +253,7 @@ async function buildSpecies(id, signal) {
   const { pieces, skin } = islandModelPieces(gltf);
   const legRig = prepareGroundSpecimen(id, gltf, pieces, skin, metadata);
   augmentIslandMediumRig(id, gltf, pieces, skin, metadata);
+  compactIslandSkin(pieces, skin, legRig);
   const headTurn = makeIslandHeadTurn(id, gltf.nodes, skin);
   const rig = { nodes: gltf.nodes, roots: gltf.roots, animations: gltf.animations };
   const draws = [], geometries = [], immutable = new Set(), texturesByImage = new Map();
@@ -380,13 +381,17 @@ function instantiateSpecies(asset, release) {
     }
   };
   const update = (dt, motion) => {
-    pose.update(dt);
+    // Plain clips upload immediately. Procedural animation finishes the same
+    // CPU palette synchronously before any pass can draw this specimen.
+    const turnHead = headTurn && headYaw;
+    const finishPalette = Boolean(legRig || (groundMotion && motion?.terrain) || steering?.active || turnHead);
+    pose.update(dt, !finishPalette);
     const grounded = motion && groundMotion?.apply(pose, { ...motion, dt, lookYaw: headTurn ? 0 : headYaw });
-    const steered = steering?.apply(pose);
-    if (headTurn && headYaw) applyIslandHeadTurn(pose, headTurn, headYaw);
+    steering?.apply(pose);
+    if (turnHead) applyIslandHeadTurn(pose, headTurn, headYaw);
     footGrounded = !!grounded;
     if (legRig) syncIslandLegRigPalette(pose, legRig, dt === 0, footGrounded);
-    if (legRig || grounded || steered || (headTurn && headYaw)) {
+    if (finishPalette) {
       if (dt === 0) pose.jointData.copyWithin(pose.joints * 16, 0, pose.joints * 16);
       pose.jointBuffer.write(pose.jointData);
     }

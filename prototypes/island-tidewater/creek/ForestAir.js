@@ -42,11 +42,23 @@ fn groveAirErf(x:f32)->f32{
 fn groveAirSigma(p:vec3f)->f32{let q=(p-forestAir.center)/forestAir.radius;return forestAir.sigma*forestAir.enabled*exp(-dot(q,q));}
 // Analytic integral of the same ellipsoidal Gaussian, shared by the marcher,
 // its normalization and full-resolution extinction. No terrain texture taps.
-fn groveAirTau(cam:vec3f,dir:vec3f,d:f32)->f32{
- if(forestAir.enabled<.5||forestAir.sigma<=1e-6){return 0.0;}
+// Along one ray only the integration endpoint d changes. Compute the Gaussian
+// amplitude, rate and lower erf bound once for every march through the medium.
+fn groveAirIntegral(cam:vec3f,dir:vec3f)->vec4f{
+ if(forestAir.enabled<.5||forestAir.sigma<=1e-6){return vec4f(0.0);}
  let q=(cam-forestAir.center)/forestAir.radius;let v=dir/forestAir.radius;
- let a=max(dot(v,v),1e-10);let b=dot(q,v);let c=dot(q,q);if(c-b*b/a>12.0){return 0.0;}let sa=sqrt(a);
- return max(0.0,forestAir.sigma*forestAir.enabled*exp(-max(c-b*b/a,0.0))*.886226925/sa*(groveAirErf(sa*d+b/sa)-groveAirErf(b/sa)));
+ let a=max(dot(v,v),1e-10);let b=dot(q,v);let c=dot(q,q);let perpendicular=c-b*b/a;
+ if(perpendicular>12.0){return vec4f(0.0);}
+ let sa=sqrt(a);let offset=b/sa;
+ let amplitude=forestAir.sigma*forestAir.enabled*exp(-max(perpendicular,0.0))*.886226925/sa;
+ return vec4f(amplitude,sa,offset,groveAirErf(offset));
+}
+fn groveAirRayTau(integral:vec4f,d:f32)->f32{
+ if(integral.x==0.0){return 0.0;}
+ return max(0.0,integral.x*(groveAirErf(integral.y*d+integral.z)-integral.w));
+}
+fn groveAirTau(cam:vec3f,dir:vec3f,d:f32)->f32{
+ return groveAirRayTau(groveAirIntegral(cam,dir),d);
 }
 fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
  if(forestAir.enabled<.5||forestAir.sigma<=1e-6){return vec2f(0.0);}
@@ -130,33 +142,42 @@ fn groveAirInScatter(cam:vec3f,dir:vec3f,d:f32)->f32{
     return m;
   }
 
-  _build() {
-    super._build();
+  createMarchPass() {
     // Native 16 global samples plus 8 samples restricted to the local medium's
     // intersection, in the existing march pass. No extra render targets/pass.
-    this._passes.march = new FullscreenPass({
+    return new FullscreenPass({
       label: 'haze march',
       modules: [this.module],
-      defines: this._defines(),
+      defines: { ...this._defines(), MUSEUM_HAZE_MARCH: 1 },
       colorFormats: ['rgba16float'],
       code: `
 fn fragment(in:FSIn)->vec4f{
  let R=hazeRay(in.uv);var out=vec4f(0.0,0.0,R.dist,0.0);
  if(hazeParams.enabled>.5&&frame.cameraUnderwater<.5&&hazeParams.shafts>0.0){
   let cam=underwaterParams.camPos;let tMax=min(R.dist,2500.0);
+  let localIntegral=groveAirIntegral(cam,R.dir);
   let jitter=fract(interleavedGradientNoise(in.pos.xy)+hazeParams.frame*.61803398875);
   let sigM=HZ_MARINE_SIGMA*hazeParams.density;let sigA=HZ_AEROSOL_SIGMA*hazeParams.density;
   var lit=0.0;var all=0.0;var localLit=0.0;var localAll=0.0;var tau=0.0;var tPrev=0.0;
   var sc0:array<vec4f,4>;var scd:array<vec4f,4>;
-  for(var c=0;c<i32(shadowParams.count);c++){sc0[c]=shadowParams.matrices[c]*vec4f(cam,1.0);scd[c]=shadowParams.matrices[c]*vec4f(R.dir,0.0);}
+  let last=i32(shadowParams.count)-1;
+  var shadowReach=0.0;
+  if(shadowParams.enabled>.5){
+   for(var c=0;c<=last;c++){
+    sc0[c]=shadowParams.matrices[c]*vec4f(cam,1.0);
+    scd[c]=shadowParams.matrices[c]*vec4f(R.dir,0.0);
+    let b=shadowParams.blend[c];
+    let margin=max(max(b.z,b.w),1e-5);
+    shadowReach=max(shadowReach,select(b.y+margin*.5,b.y,c==last));
+   }
+  }
   for(var i=0;i<16;i++){
    let u=(f32(i)+jitter)/16.0;let t=u*u*tMax;let dt=u*.125*tMax;let P=cam+R.dir*t;
    let h=max(P.y-frame.seaLevel,0.0);let sig=exp(h/-HZ_MARINE_H)*sigM+exp(h/-HZ_AEROSOL_H)*sigA;
-   tau+=sig*(t-tPrev);tPrev=t;let Tr=exp(-tau-groveAirTau(cam,R.dir,t));let w=sig*Tr*dt;
+   tau+=sig*(t-tPrev);tPrev=t;let Tr=exp(-tau-groveAirRayTau(localIntegral,t));let w=sig*Tr*dt;
    var v=1.0;
-   if(shadowParams.enabled>.5){
-    let d=length(P-frame.cameraPos);
-    let last=i32(shadowParams.count)-1;
+   let d=length(P-frame.cameraPos);
+   if(shadowParams.enabled>.5 && d<=shadowReach){
     for(var c=0;c<=last;c++){
      let b=shadowParams.blend[c];
      let center=(b.x+b.y)*.5;
@@ -175,29 +196,28 @@ fn fragment(in:FSIn)->vec4f{
     }
     v=max(v,0.0);
    }
-   if(v>0.0){
 #if HZ_TERRAIN
-    v*=terrainSunShadowAt(P);
+   if(v>0.0){v*=terrainSunShadowAt(P);}
 #endif
 #if HZ_CLOUDS
+   if(v>0.0 && cloudsParams.shadowStrength!=0.0){
     let L=frame.sunDir;
     let g=P.xz-L.xz*(max(P.y,0.0)/max(L.y,.08));
     v*=cloudsShadow(g);
-#endif
    }
+#endif
    lit+=w*v;all+=w;
   }
   let seg=groveAirSegment(cam,R.dir,tMax);let step=(seg.y-seg.x)/8.0;
   if(step>.001){
    let hc=max(cam.y-frame.seaLevel,0.0);
-   let last=i32(shadowParams.count)-1;
    for(var i=0;i<8;i++){
     let t=seg.x+(f32(i)+jitter)*step;let P=cam+R.dir*t;
     let globalTau=(hazeLayerDepth(HZ_MARINE_SIGMA,HZ_MARINE_H,hc,R.dir.y,t)+hazeLayerDepth(HZ_AEROSOL_SIGMA,HZ_AEROSOL_H,hc,R.dir.y,t))*hazeParams.density;
-    let w=groveAirSigma(P)*exp(-globalTau-groveAirTau(cam,R.dir,t))*step;
+    let w=groveAirSigma(P)*exp(-globalTau-groveAirRayTau(localIntegral,t))*step;
     var lv=1.0;
-    if(shadowParams.enabled>.5){
-     let d=length(P-frame.cameraPos);
+    let d=length(P-frame.cameraPos);
+    if(shadowParams.enabled>.5 && d<=shadowReach){
      for(var c=0;c<=last;c++){
       let b=shadowParams.blend[c];
       let center=(b.x+b.y)*.5;
@@ -216,16 +236,16 @@ fn fragment(in:FSIn)->vec4f{
      }
      lv=max(lv,0.0);
     }
-    if(lv>0.0){
 #if HZ_TERRAIN
-     lv*=terrainSunShadowAt(P);
+    if(lv>0.0){lv*=terrainSunShadowAt(P);}
 #endif
 #if HZ_CLOUDS
+    if(lv>0.0 && cloudsParams.shadowStrength!=0.0){
      let L=frame.sunDir;
      let g=P.xz-L.xz*(max(P.y,0.0)/max(L.y,.08));
      lv*=cloudsShadow(g);
-#endif
     }
+#endif
     localLit+=w*lv;localAll+=w;
    }
   }
@@ -235,10 +255,12 @@ fn fragment(in:FSIn)->vec4f{
 }
 `,
     });
-    const mod = this.module;
-    this._passes.temporal = [0, 1].map(src => new FullscreenPass({
+  }
+
+  createTemporalPass(src) {
+    return new FullscreenPass({
       label: 'haze shafts temporal',
-      modules: [mod],
+      modules: [this.module],
       defines: this._defines(),
       bindings: { hzCur: { texture: () => this.low.texture }, hzPrev: { texture: () => this.hist[src].texture } },
       colorFormats: ['rgba16float'],
@@ -257,7 +279,7 @@ fn fragment(in:FSIn)->vec4f{
  return out;
 }
 `,
-    }));
+    });
   }
 
   render() {

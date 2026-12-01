@@ -6,6 +6,7 @@ import {UniformBlock} from '../vendor/tidewater/src/engine/gpu/Uniforms.js';
 import { terrainShadingModule, srgb } from '../vendor/tidewater/src/world/terrain/TerrainShading.js';
 import { groundNoiseModule } from './GroundNoise.js';
 import { worldEnvModule } from './WorldEnvironment.js';
+import { createTerrainLodHeightBounds } from './TerrainCDLODSelect.js';
 
 const naturalStrand = () => new ShaderModule({name:'museumNaturalStrand',deps:[groundNoiseModule()],code:`
 struct StrandSurface {
@@ -96,7 +97,7 @@ export class CreekTerrain extends Terrain {
   constructor({scene,data,terrainGPU}) {
     super({scene,terrainData:data.terrain,terrainGPU,gridSize:64,rangeFactor:3});
     const old=this.lod;
-    this.lod=new CDLOD({gridSize:64,leafSize:8,levels:Math.ceil(Math.log2(data.terrain.size/8))+1,rangeFactor:3,maxInstances:3000,prefix:'terrainLod',heightBounds:(x0,z0,x1,z1)=>{const pad=Math.max(.125,(x1-x0)/32);const [lo,hi]=data.terrain.boundsFor(x0-pad,z0-pad,x1,z1);return [lo-.5,hi+.5];},center:{x:data.terrain.origin,z:data.terrain.origin,size:data.terrain.size}});
+    this.lod=new CDLOD({gridSize:64,leafSize:8,levels:Math.ceil(Math.log2(data.terrain.size/8))+1,rangeFactor:3,maxInstances:3000,prefix:'terrainLod',heightBounds:createTerrainLodHeightBounds(data.terrain),center:{x:data.terrain.origin,z:data.terrain.origin,size:data.terrain.size}});
     this.mesh.geometry=this.lod.geometry;old.geometry.dispose?.();
     const mat=this.material;
     mat.modules=[terrainGPU.module,terrainShadingModule(),this.lod.module,terrainGPU.sunModulationModule,data.field.module,data.appearance.module];
