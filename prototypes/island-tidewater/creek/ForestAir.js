@@ -1,8 +1,6 @@
 // Native Tidewater AirHaze/AirMotes integration (4811ba48, MIT; see NOTICE).
-// Uses declarative biome microclimate parameters from WorldEnvironment /
-// BiomeClimateRegistry instead of hardcoded island coordinates, and packs
-// overcast mist blending into the existing forestAir uniform block (zero extra
-// texture, sampler, or UBO bindings in the 31/32-texture beauty pass).
+// BiomeClimateRegistry supplies the local mist volume. CanopySunlight resolves
+// its direct illumination against the island's shadow maps.
 import { AirHaze } from '../vendor/tidewater/src/post/AirHaze.js';
 import { AirMotes } from '../vendor/tidewater/src/fx/AirMotes.js';
 import { ShaderModule, UniformBlock } from '../vendor/tidewater/src/engine/gpu/Shader.js';
@@ -10,6 +8,7 @@ import { FullscreenPass } from '../vendor/tidewater/src/engine/render/Fullscreen
 import { MathUtils, Vector3 } from '../vendor/tidewater/src/engine/index.js';
 import { G } from '../vendor/tidewater/src/core/Globals.js';
 import { groveModule, groveWeight } from './GroveDesign.js';
+import { CanopySunlight } from './CanopySunlight.js';
 import { worldEnvModule } from './WorldEnvironment.js';
 
 export class ForestAir extends AirHaze {
@@ -28,6 +27,7 @@ export class ForestAir extends AirHaze {
       overcastMist: ['f32', 0],
       mistColor: ['vec3f', new Vector3(0.45, 0.50, 0.56)],
       canopyShelter: ['f32', 0],
+      canopyLight: ['f32', 0],
     }, { label: 'world-fixed regional local atmosphere' });
     this.localModule = new ShaderModule({
       name: 'museumForestAir',
@@ -70,6 +70,7 @@ fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
 }
 `,
     });
+    this.canopySun = new CanopySunlight(this);
   }
 
   get module() {
@@ -84,6 +85,7 @@ fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
   get compositeModule() {
     const m = super.compositeModule;
     if (!this._forestComposite) {
+      m.deps.push(this.canopySun.module);
       const raySeam = 'let dist = R.dist; let dir = R.dir; let sky = R.sky;';
       const fogAtmoSeam = 'var fog = atmosphereSkyLuminance( vh );';
       const globalDepth = '( hazeLayerDepth( HZ_MARINE_SIGMA, HZ_MARINE_H, camH, dir.y, dist ) + hazeLayerDepth( HZ_AEROSOL_SIGMA, HZ_AEROSOL_H, camH, dir.y, dist ) ) * hazeParams.density';
@@ -115,7 +117,8 @@ fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
         var sheltered = c.rgb;
         var shelter = 0.0;`)
         .replace(geometry, `
-        let tauLocal = groveAirTau(underwaterParams.camPos, dir, dist);
+        let localIntegral = groveAirIntegral(underwaterParams.camPos, dir);
+        let tauLocal = groveAirRayTau(localIntegral, dist);
         var tauGlobal = 0.0;
         var tauBackground = 0.0;
         if (!sky) {
@@ -133,6 +136,8 @@ fn groveAirSegment(cam:vec3f,dir:vec3f,d:f32)->vec2f{
           let mist = mix(fog, skyFill + sunFill, sat(hazeParams.shafts)) * forestAir.tint;
           let background = mix(fog, c.rgb, exp(-tauBackground));
           sheltered = mix(mist, background, exp(-tauLocal));
+          let beam = canopySunScatter(uv, dir, dist, localIntegral, tauLocal);
+          sheltered += Ep * forestAir.tint * hazeParams.shafts * beam;
           if (shelter >= 1.0) { return vec4f(sheltered, c.a); }
         }
         ` + geometry)
@@ -335,6 +340,11 @@ fn fragment(in: FSIn) -> vec4f {
     });
   }
 
+  setSize(width, height) {
+    super.setSize(width, height);
+    this.canopySun.setSize(width, height);
+  }
+
   update() {
     super.update();
     const { x, y, z } = this.uw.camPos.value;
@@ -349,10 +359,12 @@ fn fragment(in: FSIn) -> vec4f {
 
   render() {
     if (!this._passes) this._build();
-    // The sheltered composite uses no shaft textures. Re-enter the open-air
-    // march with fresh history after the camera crosses the canopy or water.
-    if (this.localAir.fields.canopyShelter.value >= 1 || this.enabled.value <= 0.5 ||
-        this.shafts.value <= 0 || (G.cameraUnderwater?.value ?? 0) > 0.5) {
+    const shelter = this.localAir.fields.canopyShelter.value;
+    const shafts = this.enabled.value > 0.5 && this.shafts.value > 0 && G.cameraUnderwater.value < 0.5;
+    this.canopySun.update(shelter > 0 && shafts && G.sunDir.value.y > 0);
+    // The canopy samples the shallow light buffer directly. Re-enter the
+    // open-air march with fresh history after crossing the canopy or water.
+    if (shelter >= 1 || !shafts) {
       this._histValid = false;
       return;
     }
@@ -454,8 +466,9 @@ fn fragment(in: FSIn) -> vec4f {
       radius: this.localAir.fields.radius.value.toArray(),
       sigma: this.localAir.fields.sigma.value,
       tint: this.localAir.fields.tint.value.toArray(),
-      pass: shelter >= 1 ? 'full-resolution analytic canopy mist' : 'native haze march + temporal + depth-aware composite',
+      pass: shelter >= 1 ? 'analytic mist with filtered canopy sunlight' : 'native haze march + temporal + depth-aware composite',
       canopyShelter: shelter,
+      canopySunlight: this.canopySun.stats(),
       steps: {
         global: this._histValid ? 16 : 0,
         local: this._histValid && this.localAir.fields.enabled.value ? 8 : 0,
